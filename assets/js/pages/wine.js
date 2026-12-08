@@ -2,14 +2,14 @@
 // the grape strips, the map of the wine regions, the formats of a tasting and the
 // Wine Day counts. site.js has already wired the shared parts (plots, tiles, prints).
 
-import '../site.js';
+import '../site.js?v=cede9893';
 import {
   reduced, ROOT, clamp, anim, press, onEnter, tween, drill, cropPass, hex, mix, $, $$, PASS, BAND,
-} from '../core.js';
-import { mountCellar } from '../3d/cellar.js';
-import { OUTLINE, BOUNDS } from '../data/moldova-outline.js';
-import { RIVERS } from '../data/moldova.js';
-import { DESTINATIONS } from '../data/destinations.js';
+} from '../core.js?v=cede9893';
+import { mountCellar } from '../3d/cellar.js?v=cede9893';
+import { OUTLINE, BOUNDS } from '../data/moldova-outline.js?v=cede9893';
+import { RIVERS } from '../data/moldova.js?v=cede9893';
+import { DESTINATIONS } from '../data/destinations.js?v=cede9893';
 
 const TAU = Math.PI * 2;
 const thousands = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');

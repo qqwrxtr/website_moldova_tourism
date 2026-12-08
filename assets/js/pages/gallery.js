@@ -8,11 +8,11 @@
 
 import {
   reduced, ROOT, anim, wait, onEnter, loop, spring, clamp, $, $$, BAND, passIn, passOut, cropPass, drill,
-} from '../core.js';
-import { initUI, openSheet } from '../site.js';
-import { GALLERY, GALLERY_THEMES, GALLERY_SEASONS, photoKey } from '../data/gallery.js';
-import { THEME_TAG, destinationById } from '../data/destinations.js';
-import { toursAt } from '../data/tours.js';
+} from '../core.js?v=cede9893';
+import { initUI, openSheet } from '../site.js?v=cede9893';
+import { GALLERY, GALLERY_THEMES, GALLERY_SEASONS, photoKey } from '../data/gallery.js?v=cede9893';
+import { THEME_TAG, destinationById } from '../data/destinations.js?v=cede9893';
+import { toursAt } from '../data/tours.js?v=cede9893';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);

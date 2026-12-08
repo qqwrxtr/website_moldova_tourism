@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import url from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { pages as allPages } from './assemble.mjs';
+import { pages as allPages, siteVersion } from './assemble.mjs';
 
 const here = path.dirname(url.fileURLToPath(import.meta.url));
 const SITE = path.resolve(here, '..');
@@ -21,6 +21,7 @@ const BARE_RO = /\b(Chisinau|Destinatii|Traditii|manastir(?:e|ea|i)|Milestii|Cap
 const sprite = read(path.join(SITE, 'assets/icons/sprite.svg'));
 const spriteIds = new Set([...sprite.matchAll(/<symbol[^>]*\bid="([^"]+)"/g)].map((m) => m[1]));
 const idCache = new Map();
+const VERSION = siteVersion();   // the ?v= stamp assemble.mjs puts on scripts, stylesheets and imports
 
 function idsOf(file) {
   if (!idCache.has(file)) idCache.set(file, new Set([...read(file).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])));
@@ -40,6 +41,9 @@ function checkPage(file) {
   const html = raw.replace(/<!--[\s\S]*?-->/g, (m) => (m.startsWith('<!-- @') || m.startsWith('<!-- /@') ? m : ''));
   const noScript = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
   if (/\{ROOT\}/.test(html)) E.push('{ROOT} left in the page: run node tools/assemble.mjs');
+  for (const m of html.matchAll(/(?:src|href)="([^"]*assets\/(?:js|css)\/[^"]+)"/g)) {
+    if (!m[1].endsWith(`?v=${VERSION}`)) { E.push(`${m[1]} lacks the current version stamp ?v=${VERSION}: run node tools/assemble.mjs`); break; }
+  }
   for (const k of ['head', 'header', 'footer']) {
     const m = html.match(new RegExp(`<!-- @${k} -->([\\s\\S]*?)<!-- /@${k} -->`));
     if (!m) E.push(`no <!-- @${k} --> markers`);
@@ -113,11 +117,14 @@ function checkScript(file) {
   if (hexes) E.push(`raw hex colour ${hexes[0]} (use hex('token'), rgba() or mix() from core.js)`);
   const num = code.match(/\b0x(?!000000\b)[0-9a-fA-F]{6}\b/);
   if (num) E.push(`raw colour number ${num[0]} (use ctx.color('token'))`);
-  for (const m of code.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*)(['"])(\.{1,2}\/[^'"]+)\1/g)) {
-    const t = path.resolve(path.dirname(file), m[2]);
-    if (!fs.existsSync(t)) E.push(`imports ${m[2]}, which does not exist`);
-  }
   const browser = file.includes(`${path.sep}assets${path.sep}js${path.sep}`);
+  for (const m of code.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.{1,2}\/[^'"]+)\1/g)) {
+    const [spec, query = ''] = m[2].split('?');
+    const t = path.resolve(path.dirname(file), spec);
+    if (!fs.existsSync(t)) E.push(`imports ${spec}, which does not exist`);
+    // one URL per module: an unstamped or stale import would load a second, older copy
+    else if (browser && !spec.includes('/vendor/') && query !== `v=${VERSION}`) E.push(`imports ${m[2]} without the current version stamp: run node tools/assemble.mjs`);
+  }
   if (browser && /\bwindow\.\w+\s*=|\bglobalThis\b/.test(code)) E.push('no globals (window.x = …, globalThis)');
   if (browser && /\balert\(|\bconfirm\(|\bprompt\(/.test(code)) E.push('no alert, confirm or prompt');
   if (browser && /\bfrom\s*['"]three['"]|import\(\s*['"]three['"]/.test(code)) E.push("import three.js with loadThree() from stage3d.js, not the bare 'three' specifier");
@@ -146,7 +153,7 @@ function moduleClosure(entry, seen = new Set()) {
   seen.add(entry);
   const js = read(entry);
   for (const m of js.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.{1,2}\/[^'"]+)\1/g)) {
-    const t = path.resolve(path.dirname(entry), m[2]);
+    const t = path.resolve(path.dirname(entry), m[2].split('?')[0]);
     if (t.includes(`${path.sep}pages${path.sep}`) || t.includes(`${path.sep}3d${path.sep}`) || t.includes(`${path.sep}data${path.sep}`)) moduleClosure(t, seen);
   }
   return seen;
@@ -154,7 +161,7 @@ function moduleClosure(entry, seen = new Set()) {
 function checkSelectors(page) {
   const W = [];
   const html = read(page);
-  const mods = [...html.matchAll(/<script type="module" src="([^"]*assets\/js\/(?:pages|3d)\/[^"]+)"/g)].map((m) => path.resolve(path.dirname(page), m[1]));
+  const mods = [...html.matchAll(/<script type="module" src="([^"]*assets\/js\/(?:pages|3d)\/[^"]+)"/g)].map((m) => path.resolve(path.dirname(page), m[1].split('?')[0]));
   if (!mods.length) return W;
   const files = new Set(); mods.forEach((m) => moduleClosure(m, files));
   const js = [...files].map(read).join('\n');

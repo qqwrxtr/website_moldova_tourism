@@ -1,15 +1,24 @@
 /* Acasă: the home page. Only what the shared components do not already give. */
 @layer components {
-  /* hero title: about 48 → 104 px, tight leading; narrower cut on small phones */
-  .hero-title { font-size: clamp(48px, 6.6vw, 104px); line-height: .9; }
+  /* hero title: about 48 → 104 px, tight leading; narrower cut on small phones.
+     Never wider than its column: „Moldova,” is about 6.3 em, so the size also
+     stops at 15 % of the column's width (cqi), whatever the window. */
+  .hero-copy { container-type: inline-size; }
+  .hero-title { font-size: min(clamp(48px, 6.6vw, 104px), 15cqi); line-height: .9; }
   @media (max-width: 420px) { .hero-title { font-variation-settings: "wdth" 106; } }
 
-  /* the land: a chalk parcel; the still is the painted land laid back like the board */
-  .land-stage { height: 320px; background: var(--c-chalk); }
+  /* the hero photograph: Orheiul Vechi, one picture a season; the new season
+     fades in over the old one, which leaves once it is covered */
+  .land-stage { position: relative; overflow: hidden; height: 320px; background: var(--c-stubble); }
   @media (min-width: 640px) { .land-stage { height: 440px; } }
   @media (min-width: 1024px) { .land-stage { height: 580px; } }
-  .land-still { overflow: hidden; perspective: 620px; perspective-origin: 50% 8%; }
-  .land-still canvas { position: absolute; left: -32%; bottom: -4%; width: 164%; height: auto; aspect-ratio: 1; transform-origin: 50% 100%; transform: rotateX(54deg); }
+  .land-photo { position: absolute; inset: 0; display: none; }
+  .land-photo.is-on, .land-photo.was-on { display: block; }
+  .land-photo.is-on { z-index: 1; }
+  .land-photo.is-in { animation: og-land-in .6s linear both; }
+  .land-photo[data-season="autumn"] > img { object-position: 70% 50%; }
+  @keyframes og-land-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .land-photo.is-in { animation: none; } }
 
   /* the dioramas: a chalk sheet on the forest band, about 5:4 */
   .model-stage { aspect-ratio: 5 / 4; background: var(--c-chalk); }

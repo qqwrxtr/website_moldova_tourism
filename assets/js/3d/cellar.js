@@ -10,8 +10,8 @@
 //
 // The camera eases toward the scroll target with a critically damped follow.
 
-import { stage3d } from '../stage3d.js';
-import { clamp, lerp, rand, reduced } from '../core.js';
+import { stage3d } from '../stage3d.js?v=cede9893';
+import { clamp, lerp, rand, reduced } from '../core.js?v=cede9893';
 
 const HW = 2.9;                       // half the width of the gallery, m
 const WALL = 2.1;                     // the walls under the vault

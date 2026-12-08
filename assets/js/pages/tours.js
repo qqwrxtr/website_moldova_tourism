@@ -3,7 +3,7 @@
 // the count ticks over like a seed drill. The filters live in the URL
 // (?durata=o-zi&tema=vin), so a filtered list can be shared or linked to.
 
-import { $, $$, anim, wait, drill, passIn, passOut, reduced, BAND, PASS } from '../core.js';
+import { $, $$, anim, wait, drill, passIn, passOut, reduced, BAND, PASS } from '../core.js?v=cede9893';
 
 const CARD_PASS = 420; // a pass across a card, ms (constant speed)
 const PASS_SHORT = PASS;

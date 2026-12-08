@@ -10,11 +10,11 @@
 // Plane coordinates: x east, z south, one unit = 30 km, longitude scaled by
 // cos 47° (the projection in data/moldova.js).
 
-import { stage3d } from '../stage3d.js';
-import { clamp, lerp, reduced, mix } from '../core.js';
-import { paint } from '../paint.js';
-import { OUTLINE, BOUNDS } from '../data/moldova-outline.js';
-import { RIVERS, TOWNS, PROJ } from '../data/moldova.js';
+import { stage3d } from '../stage3d.js?v=cede9893';
+import { clamp, lerp, reduced, mix } from '../core.js?v=cede9893';
+import { paint } from '../paint.js?v=cede9893';
+import { OUTLINE, BOUNDS } from '../data/moldova-outline.js?v=cede9893';
+import { RIVERS, TOWNS, PROJ } from '../data/moldova.js?v=cede9893';
 
 const KM = 30;
 const LAT0 = (BOUNDS.north + BOUNDS.south) / 2;

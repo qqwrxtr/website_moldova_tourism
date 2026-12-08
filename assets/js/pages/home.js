@@ -1,16 +1,16 @@
-// Acasă: the land and its seasons, the survey models, the seed-drill facts,
-// the season parcels and the van on the Drumul vinului day.
+// Acasă: Orheiul Vechi in its four seasons, the survey models, the seed-drill
+// facts, the season parcels and the van on the Drumul vinului day.
 // site.js is imported first so every [data-plots] row is already wired (row.plots).
 
-import { reduced, $, $$, anim, onEnter, drill, wait, chisinau, passReveal, PASS, ROOT } from '../core.js';
-import '../site.js';
-import { SEASON_KEYS } from '../paint.js';
-import { mountLand } from '../3d/land.js';
-import { mountDioramas } from '../3d/dioramas.js';
-import { MODELS } from '../3d/models.js';
-import { destinationById, kmLabel } from '../data/destinations.js';
+import { reduced, $, $$, anim, onEnter, drill, wait, chisinau, passReveal, PASS, ROOT } from '../core.js?v=cede9893';
+import '../site.js?v=cede9893';
+import { SEASON_KEYS } from '../paint.js?v=cede9893';
+import { mountDioramas } from '../3d/dioramas.js?v=cede9893';
+import { MODELS } from '../3d/models.js?v=cede9893';
+import { destinationById, kmLabel } from '../data/destinations.js?v=cede9893';
 
 const VAN_MS_PER_STOP = 600;   // the van drives at a constant speed: one stop every 600 ms
+const LAND_FADE_MS = 600;      // the hero's season change, as long as og-land-in in acasa.css
 
 // select the plot whose data-value is key; the row's own pick event does the rest
 function pickPlot(row, key) {
@@ -21,18 +21,45 @@ function pickPlot(row, key) {
   return items[i];
 }
 
-// ── 1 · hero: the land from above, four seasons ───────────────────────────
+// ── 1 · hero: Orheiul Vechi in four seasons, one photograph each ──────────
 function initLand() {
   const stage = $('#land-stage'); const row = $('#season-plots');
   if (!stage || !row) return;
-  const land = mountLand(stage, { still: $('.s3-fallback canvas', stage), season: 'summer' });
+  const shots = $$('.land-photo', stage);
+  let on = shots.find((s) => s.classList.contains('is-on')) || shots[0];
+  let asked = 0;
+  // load a season's photograph before it is shown, so the frame never goes empty
+  const ready = async (shot) => {
+    const img = $('img', shot);
+    if (!img) return;
+    img.loading = 'eager';
+    try { await img.decode(); } catch (_) { /* shown as it is; the frame keeps its ground colour */ }
+  };
+  const show = async (key) => {
+    const next = shots.find((s) => s.dataset.season === key);
+    if (!next || next === on) return;
+    asked += 1;
+    const mine = asked;
+    await ready(next);
+    if (mine !== asked) return;   // a later pick won
+    const prev = on; on = next;
+    prev.classList.remove('is-on', 'is-in'); prev.classList.add('was-on');
+    next.classList.remove('was-on'); next.classList.add('is-on', 'is-in');
+    await wait(reduced ? 0 : LAND_FADE_MS);
+    next.classList.remove('is-in');
+    if (on !== prev) prev.classList.remove('was-on');
+  };
+  // the other three start loading once the reader reaches for the seasons
+  const warm = () => shots.forEach((s) => { const img = $('img', s); if (img) img.loading = 'eager'; });
+  row.addEventListener('pointerenter', warm, { once: true });
+  row.addEventListener('focusin', warm, { once: true });
   row.addEventListener('pick', (e) => {
     const key = e.detail && e.detail.value;
-    if (SEASON_KEYS.includes(key)) land.setSeason(key);
+    if (SEASON_KEYS.includes(key)) show(key);
   });
   const select = (key) => {
     const plot = pickPlot(row, key);
-    if (!row.plots && SEASON_KEYS.includes(key)) land.setSeason(key);
+    if (!row.plots && SEASON_KEYS.includes(key)) show(key);
     return plot;
   };
   // „Acum în Moldova”: the real season in Chișinău

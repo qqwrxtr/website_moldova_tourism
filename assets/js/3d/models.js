@@ -6,7 +6,7 @@
 //   const m = await buildModel('soroca', THREE);
 //   // → { group, edges: Float32Array (xyz pairs), height, tris: Float32Array (xyz triples) }
 
-import { hex, mix } from '../core.js';
+import { hex, mix } from '../core.js?v=cede9893';
 
 const NB = ' ';
 export const MODELS = {

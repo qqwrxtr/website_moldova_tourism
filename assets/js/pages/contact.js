@@ -3,10 +3,10 @@
 // date; ?tur=, ?loc= and &data= preset the form; the answer block repeats what was
 // asked. The form itself (rules, select, stepper, send) is wired by site.js.
 
-import '../site.js';
-import { $, $$, el, anim, drill, press, cropPass } from '../core.js';
-import { tourBySlug, durationLabel } from '../data/tours.js';
-import { destinationById } from '../data/destinations.js';
+import '../site.js?v=cede9893';
+import { $, $$, el, anim, drill, press, cropPass } from '../core.js?v=cede9893';
+import { tourBySlug, durationLabel } from '../data/tours.js?v=cede9893';
+import { destinationById } from '../data/destinations.js?v=cede9893';
 
 // The questions under the form: a fallow parcel that goes in crop when open
 // (the same parcels as the 20 questions of the guide, styled by ghid.css).

@@ -3,8 +3,8 @@
 // packing list is remembered in this browser, and the question parcels open.
 // The contact page has its own, smaller copy of the question parcels.
 
-import '../site.js';
-import { reduced, anim, tween, press, toggle, onEnter, cropPass, drill, chisinau, $, $$, PASS, BAND } from '../core.js';
+import '../site.js?v=cede9893';
+import { reduced, anim, tween, press, toggle, onEnter, cropPass, drill, chisinau, $, $$, PASS, BAND } from '../core.js?v=cede9893';
 
 const MINUS = '−';
 // tenths of a degree or a percent, written the Romanian way: −4,2

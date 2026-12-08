@@ -7,9 +7,9 @@
 //
 //   initPrints(root)   // every .print[data-print] under root, once
 
-import { loadThree } from './stage3d.js';
-import { onEnter, anim, svg, reduced } from './core.js';
-import { MODELS, buildModel } from './3d/models.js';
+import { loadThree } from './stage3d.js?v=cede9893';
+import { onEnter, anim, svg, reduced } from './core.js?v=cede9893';
+import { MODELS, buildModel } from './3d/models.js?v=cede9893';
 
 const VW = 400; const VH = 300;
 const PADX = VW * 0.06; const PADY = VH * 0.06;

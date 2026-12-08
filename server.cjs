@@ -1,8 +1,9 @@
 // Lina's Tour: a small static server with no dependencies.
 //   node server.cjs           then open http://localhost:3000
 //   PORT=8080 node server.cjs
-// The site uses ES modules, an import map and an external icon sprite, so it
-// has to be served over http; opening the files straight from disk will not work.
+// The site uses ES modules and an external icon sprite, so it has to be served
+// over http; opening the files straight from disk will not work. Everything is
+// sent no-cache, so a reload always shows the files as they are on disk.
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -19,7 +20,7 @@ const PRIVATE = ['design', 'tools', 'node_modules', '.git'];
 
 function send(res, status, file) {
   const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
-  res.writeHead(status, { 'Content-Type': type, 'Cache-Control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' });
+  res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
   fs.createReadStream(file).pipe(res);
 }
 

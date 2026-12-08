@@ -8,10 +8,10 @@
 //   host.addEventListener('model', (e) => e.detail.key);
 //   d.show('cricova');
 
-import { stage3d } from '../stage3d.js';
-import { reduced, clamp } from '../core.js';
-import { paint, river, TILE } from '../paint.js';
-import { MODELS, buildModel } from './models.js';
+import { stage3d } from '../stage3d.js?v=cede9893';
+import { reduced, clamp } from '../core.js?v=cede9893';
+import { paint, river, TILE } from '../paint.js?v=cede9893';
+import { MODELS, buildModel } from './models.js?v=cede9893';
 
 const TAU = Math.PI * 2;
 const HALF = 1.3;            // the plinth is 2.6 × 2.6, its top at y = 0

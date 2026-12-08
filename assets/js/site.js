@@ -4,9 +4,9 @@
 import {
   reduced, ROOT, anim, wait, press, hold, toggle, radio, onEnter, clock, el, $, $$, icon,
   hex, ease, PASS, BAND, passIn, passOut, cropPass, cropRadio, drill,
-} from './core.js';
-import { initTiles } from './paint.js';
-import { PHOTOS } from './data/photos.js';
+} from './core.js?v=cede9893';
+import { initTiles } from './paint.js?v=cede9893';
+import { PHOTOS } from './data/photos.js?v=cede9893';
 
 // ── header: the current page is in crop; the menu is ploughed in band by band ──
 function initHeader() {
@@ -285,7 +285,7 @@ export function initUI(root = document) {
   initButtons(root);
   initForms(root);
   initPasses(root);
-  if (root.querySelector('[data-print]')) import('./prints.js').then((m) => m.initPrints(root)).catch((err) => console.warn('[prints]', err));
+  if (root.querySelector('[data-print]')) import('./prints.js?v=cede9893').then((m) => m.initPrints(root)).catch((err) => console.warn('[prints]', err));
 }
 
 initHeader();
