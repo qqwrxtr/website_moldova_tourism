@@ -1,0 +1,71 @@
+{
+  "shell": {
+    "colors": [
+      { "name": "page", "hex": "#F1F0EB", "role": "Board ground." },
+      { "name": "card", "hex": "#FBFAF7", "role": "Board panels." },
+      { "name": "ink", "hex": "#17181A", "role": "Board text." },
+      { "name": "mute", "hex": "#5F5F5A", "role": "Board secondary text." },
+      { "name": "line", "hex": "#D6D4CB", "role": "Board hairlines." }
+    ],
+    "pairs": [["ink", "page", 7], ["mute", "page", 4.5], ["mute", "card", 4.5]]
+  },
+  "d1": {
+    "name": "Urzeală",
+    "en": "The Loom",
+    "lead": "Red",
+    "fonts": { "display": "Yeseva One", "sans": "Epilogue" },
+    "fontStacks": { "display": "\"Yeseva One\", Georgia, serif", "sans": "\"Epilogue\", system-ui, sans-serif" },
+    "colors": [
+      { "name": "wool", "hex": "#F3EBDC", "role": "Undyed wool. Page ground, lettering on dark and on rose." },
+      { "name": "fleece", "hex": "#E7DBC4", "role": "Darker wool. Secondary bands, alternate rows." },
+      { "name": "ash", "hex": "#B9AB96", "role": "Secondary lettering on soot, bare warp threads." },
+      { "name": "bark", "hex": "#54443A", "role": "Secondary lettering on wool." },
+      { "name": "soot", "hex": "#1B1512", "role": "Black wool. Carpet ground, dark bands, main ink." },
+      { "name": "rose", "hex": "#C92A4B", "role": "The carpet rose. The one action colour." },
+      { "name": "madder", "hex": "#8E1B2E", "role": "Deep red. Pressed rose, destructive." },
+      { "name": "blush", "hex": "#F2A9B0", "role": "Petal pink. Accent lettering on soot only." },
+      { "name": "leaf", "hex": "#2E6B4A", "role": "Leaf green. Included, confirmed, sent." },
+      { "name": "ochre", "hex": "#DDA63A", "role": "Yellow thread. Ratings and last-seats flags only." }
+    ],
+    "pairs": [["wool", "rose", 4.5], ["soot", "wool", 7], ["bark", "wool", 4.5], ["bark", "fleece", 4.5], ["ash", "soot", 4.5], ["wool", "madder", 4.5], ["wool", "leaf", 4.5], ["soot", "ochre", 4.5], ["blush", "soot", 4.5], ["soot", "fleece", 7]]
+  },
+  "d2": {
+    "name": "Ogor",
+    "en": "The Field",
+    "lead": "Yellow",
+    "fonts": { "display": "Anybody", "sans": "Wix Madefor Text" },
+    "fontStacks": { "display": "\"Anybody\", \"Arial Black\", sans-serif", "sans": "\"Wix Madefor Text\", system-ui, sans-serif" },
+    "colors": [
+      { "name": "chalk", "hex": "#FAF8EE", "role": "Limewash white. Page ground, lettering on vine, forest and poppy." },
+      { "name": "stubble", "hex": "#E2D5AE", "role": "Harvested field. Neutral surfaces, fallow." },
+      { "name": "wheat", "hex": "#EDC55C", "role": "Ripe wheat. Ratings, ripe state." },
+      { "name": "sun", "hex": "#F7B500", "role": "Sunflower. The one action colour, with forest lettering." },
+      { "name": "sprout", "hex": "#8DBB5A", "role": "Young crop. Light fields, growing state." },
+      { "name": "vine", "hex": "#2F7D45", "role": "Vine green. In crop: selected, active." },
+      { "name": "forest", "hex": "#13261B", "role": "Codru green-black. Main ink, margins, dark ground." },
+      { "name": "furrow", "hex": "#5A4636", "role": "Ploughed black soil. Secondary ink, ploughed state." },
+      { "name": "poppy", "hex": "#CF3520", "role": "Field poppy. Last seats, destructive." }
+    ],
+    "pairs": [["forest", "sun", 7], ["forest", "chalk", 7], ["chalk", "vine", 4.5], ["forest", "wheat", 7], ["forest", "sprout", 4.5], ["forest", "stubble", 7], ["furrow", "chalk", 4.5], ["furrow", "stubble", 4.5], ["chalk", "poppy", 4.5], ["chalk", "furrow", 4.5]]
+  },
+  "d3": {
+    "name": "Cianotipie",
+    "en": "The Sun Print",
+    "lead": "Blue",
+    "fonts": { "display": "Newsreader", "sans": "IBM Plex Sans", "hand": "Playwrite RO" },
+    "fontStacks": { "display": "\"Newsreader\", Georgia, serif", "sans": "\"IBM Plex Sans\", system-ui, sans-serif", "hand": "\"Playwrite RO\", cursive" },
+    "colors": [
+      { "name": "paper", "hex": "#F6F3EA", "role": "Watercolour paper. Page ground, the whites of every print." },
+      { "name": "haze", "hex": "#8FB0D8", "role": "Pale blue. Light tones, secondary lettering on midnight." },
+      { "name": "blueprint", "hex": "#2156A6", "role": "Mid blue. A print still exposing." },
+      { "name": "prussian", "hex": "#0F3566", "role": "Prussian blue. A washed print: the action, the brand." },
+      { "name": "midnight", "hex": "#071B38", "role": "Deepest blue. Peroxide-deep prints, ink on sensitizer." },
+      { "name": "sensitizer", "hex": "#C9D36A", "role": "Unexposed coat. Pending, focus, secondary action." },
+      { "name": "bleach", "hex": "#EBDDA8", "role": "Bleached print. Cancelled, destructive." },
+      { "name": "bronze", "hex": "#62707F", "role": "Bronzed: a coat left too long in the sun. Disabled, sold out." },
+      { "name": "graphite", "hex": "#2B2E35", "role": "Pencil. Body text and annotations on paper." },
+      { "name": "rust", "hex": "#AD4D25", "role": "Iron stain. Last seats, errors." }
+    ],
+    "pairs": [["paper", "prussian", 7], ["paper", "blueprint", 4.5], ["midnight", "sensitizer", 7], ["graphite", "paper", 7], ["midnight", "haze", 4.5], ["graphite", "bleach", 7], ["paper", "bronze", 4.5], ["paper", "rust", 4.5], ["haze", "midnight", 4.5], ["paper", "midnight", 7]]
+  }
+}

@@ -1,0 +1,6 @@
+# Not part of the website: design boards, research, build tools, the local server.
+design/
+tools/
+server.cjs
+*.md
+.DS_Store

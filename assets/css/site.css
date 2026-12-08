@@ -1,0 +1,427 @@
+/* Lina's Tour · Ogor
+   Moldova from above: every block is a parcel with one raked edge and a flat
+   hedge shadow, rows run along its long side, machines cross it in straight
+   passes at a constant speed. Landmarks stand as survey models and prints.
+   Tokens live here; Tailwind's @theme (in every page head) points at them. */
+
+@layer theme, base, components, utilities;
+
+:root {
+  color-scheme: light;
+  --c-chalk: #FAF8EE;    /* limewash white: ground, lettering on vine, forest, poppy */
+  --c-stubble: #E2D5AE;  /* harvested field: neutral surfaces */
+  --c-wheat: #EDC55C;    /* ripe wheat: ratings, ripe state */
+  --c-sun: #F7B500;      /* sunflower: the one action colour, forest lettering */
+  --c-sprout: #8DBB5A;   /* young crop */
+  --c-vine: #2F7D45;     /* in crop: selected, active */
+  --c-forest: #13261B;   /* Codru green-black: main ink, margins, dark ground */
+  --c-furrow: #5A4636;   /* ploughed soil: secondary ink */
+  --c-poppy: #CF3520;    /* last seats, errors, destructive */
+  --c-field: color-mix(in srgb, var(--c-stubble) 46%, var(--c-chalk));
+
+  --f-display: "Anybody", "Arial Black", sans-serif;
+  --f-text: "Wix Madefor Text", system-ui, sans-serif;
+  --f-hand: "Playwrite RO", cursive;
+
+  --rk: 9px;           /* the raked edge of a parcel */
+  --hs: 3px;           /* hedge shadow offset */
+  --pass: 260ms;       /* a machine pass across a button */
+  --band: 90ms;        /* one band of a boustrophedon reveal */
+  --rel: linear;       /* soil give release, replaced by a spring in core.js */
+  --rel-ms: 380ms;
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1320px;
+}
+
+@property --cl { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --cr { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --rw { syntax: "<length>"; inherits: false; initial-value: 3px; }
+
+/* page to page: the new page is laid over the old in one pass */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: og-page-pass 420ms linear both; }
+@keyframes og-page-pass { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+@layer components {
+  /* ── base ─────────────────────────────────────────────────────────────── */
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+  body { margin: 0; background: var(--c-chalk); color: var(--c-forest); font: 400 17px/1.55 var(--f-text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  :where(a) { color: inherit; }
+  :where(button) { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+  :where(h1, h2, h3, h4) { text-wrap: balance; }
+  :where(p) { text-wrap: pretty; }
+  :focus-visible { outline: 2px dashed var(--c-forest); outline-offset: 4px; }
+  .on-dark :focus-visible { outline-color: var(--c-chalk); }
+  .ic { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; flex: none; }
+  .sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 12px; top: 12px; z-index: 100; padding: 10px 16px; background: var(--c-sun); color: var(--c-forest); font-weight: 700; }
+  .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+  /* type */
+  .display { font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 130; letter-spacing: -.015em; line-height: .94; }
+  .display-wide { font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; }
+  .display-mid { font-family: var(--f-display); font-weight: 800; font-variation-settings: "wdth" 115; letter-spacing: -.005em; }
+  .eyebrow { font: 700 13px/1.4 var(--f-text); letter-spacing: .12em; text-transform: uppercase; color: var(--c-furrow); }
+  .hand { font-family: var(--f-hand); font-weight: 300; font-size: max(15px, 1em); line-height: 1.7; }
+  .lede { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: color-mix(in srgb, var(--c-forest) 82%, transparent); max-width: 52ch; }
+  .prose p { margin: 0 0 1em; max-width: 66ch; }
+  .prose h3 { font: 800 22px/1.15 var(--f-display); font-variation-settings: "wdth" 115; margin: 1.6em 0 .5em; }
+
+  /* ── parcel shapes: four-sided, one raked edge, surveyed corners ─────── */
+  .lean-r, .hedge-r::before { clip-path: polygon(0 0, 100% 0, calc(100% - var(--rk)) 100%, 0 100%); }
+  .lean-l, .hedge-l::before { clip-path: polygon(var(--rk) 0, 100% 0, 100% 100%, 0 100%); }
+  .lean-t, .hedge-t::before { clip-path: polygon(0 var(--rk), 100% 0, 100% 100%, 0 100%); }
+  .lean-u, .hedge-u::before { clip-path: polygon(0 0, 100% var(--rk), 100% 100%, 0 100%); }
+  .lean-p { clip-path: polygon(var(--rk) 0, 100% 0, calc(100% - var(--rk)) 100%, 0 100%); }
+  /* the fallow inside of a parcel: chalk, 2 px in from the forest margin */
+  .fallow-r, .fallow-t, .fallow-p { position: absolute; inset: 0; background: var(--c-chalk); }
+  .fallow-r { clip-path: polygon(2px 2px, calc(100% - 2.4px) 2px, calc(100% - var(--rk) - 2.4px) calc(100% - 2px), 2px calc(100% - 2px)); }
+  .fallow-t { clip-path: polygon(2px calc(var(--rk) + 2px), calc(100% - 2px) 2.2px, calc(100% - 2px) calc(100% - 2px), 2px calc(100% - 2px)); }
+  .fallow-p { clip-path: polygon(calc(var(--rk) + 1.6px) 2px, calc(100% - 2.4px) 2px, calc(100% - var(--rk) - 1.6px) calc(100% - 2px), 2.4px calc(100% - 2px)); }
+
+  /* ── hedge shadow and soil give ───────────────────────────────────────── */
+  .hedge { position: relative; display: inline-flex; border: 0; padding: 0; background: none; color: inherit; text-align: left; text-decoration: none; }
+  :is(button, a).hedge { cursor: pointer; }
+  .hedge::before { content: ""; position: absolute; inset: 0; background: var(--c-forest); transform: translate(var(--hs), var(--hs)); transition: transform var(--rel-ms) var(--rel); }
+  .on-dark .hedge::before, .hedge.hedge-chalk::before { background: var(--c-chalk); }
+  .hedge > .face { position: relative; flex: 1; min-width: 0; transition: transform var(--rel-ms) var(--rel); }
+  :is(button, a).hedge:active:not(:has(.hedge:active))::before,
+  :is(button, a).hedge:active:not(:has(.hedge:active)) > .face { transform: translate(2px, 2px); transition: transform 70ms linear; }
+  .hedge-4 { --hs: 4px; }
+  .hedge-0::before { display: none; }
+
+  /* ── rows: one hatch per crop, only ever in a band beside the lettering ─ */
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; clip-path: inset(0 100% 0 0); transition: clip-path var(--pass) linear; pointer-events: none; }
+  .rows-wheat { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-furrow) 60%, transparent) 0 1px, transparent 1px 4px); }
+  .rows-furrow { background: repeating-linear-gradient(0deg, var(--c-furrow) 0 3px, color-mix(in srgb, var(--c-furrow) 58%, var(--c-forest)) 3px 6px); }
+  .rows-sown { background: radial-gradient(circle, var(--c-furrow) 1.2px, transparent 1.7px) 2px 1px / 9px 6px; }
+  .rows-stubble { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-furrow) 34%, transparent) 0 1px, transparent 1px 4px); }
+  .rows-vine { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-chalk) 62%, var(--c-vine)) 0 1.5px, transparent 1.5px 4px); }
+  .rows-sprout { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-vine) 55%, transparent) 0 2px, transparent 2px 7px); }
+  .band-on { clip-path: inset(0 0 0 0); }
+
+  /* ── in crop: the vine layer every selectable parcel shares ───────────── */
+  .crop { position: absolute; inset: 0; z-index: -1; background: var(--c-chalk); }
+  .crop::before, .crop::after { content: ""; position: absolute; inset: 0; clip-path: inset(0 100% 0 0); }
+  .crop::before { background: var(--c-stubble); }
+  .crop::after { background-color: var(--c-vine); background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-chalk) 62%, var(--c-vine)) 0 1.5px, transparent 1.5px 4px); background-size: 100% 12px; background-position: left 0 bottom 5px; background-repeat: no-repeat; }
+  [aria-selected="true"] .crop::after, [aria-checked="true"] .crop::after, [aria-pressed="true"] .crop::after, [aria-current="page"] .crop::after { clip-path: inset(0 0 0 0); }
+
+  /* ── buttons: primary (sunflower), secondary (fallow), tertiary (field track) ── */
+  .btn { font: 700 16px/1 var(--f-display); font-variation-settings: "wdth" 110; white-space: nowrap; max-width: 100%; }
+  .btn > .face { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 32px 12px 22px; overflow: hidden; }
+  .btn-label { position: relative; }
+  .btn-sun > .face { background: var(--c-sun); color: var(--c-forest); }
+  .btn-fallow > .face { background: var(--c-forest); color: var(--c-forest); }
+  .btn-chalk > .face { background: var(--c-chalk); color: var(--c-forest); }
+  .btn-poppy > .face { background: var(--c-poppy); color: var(--c-chalk); padding-bottom: 0; }
+  .btn-sm { font-size: 14px; }
+  .btn-sm > .face { height: 42px; padding: 0 26px 12px 16px; }
+  .btn-flat > .face { padding-bottom: 0; }
+  .btn:hover .band, .btn:focus-visible .band { clip-path: inset(0 0 0 0); }
+  .btn-off { cursor: not-allowed; }
+  .btn-off::before { display: none; }
+  .btn-off > .face { background: color-mix(in srgb, var(--c-stubble) 60%, var(--c-chalk)); color: var(--c-furrow); }
+  .btn-off .band { clip-path: none; }
+  /* loading → done: sown, grown, ripe, harvested with three bales */
+  .btn-send > .face { justify-content: flex-start; gap: 8px; padding: 0 20px 12px; }
+  .btn-send .grow, .btn-send .harvest { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); }
+  .btn-send .grow { background-color: var(--c-sprout); background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-forest) 40%, transparent) 0 var(--rw), transparent var(--rw) 4px); background-size: 100% 12px; background-position: left bottom; background-repeat: no-repeat; }
+  .btn-send .harvest { background: var(--c-stubble); }
+  .btn-send .bale { position: absolute; top: 13px; right: 16px; }
+  .btn-send .bale:nth-child(2) { right: 40px; }
+  .btn-send .bale:nth-child(3) { right: 64px; }
+  .btn-send .btn-ok { position: relative; display: none; font-size: 19px; }
+  .btn-send[data-state="load"] .grow, .btn-send[data-state="done"] .grow, .btn-send[data-state="done"] .harvest { clip-path: inset(0 0 0 0); }
+  .btn-send[data-state="done"] .btn-ok { display: block; }
+  .btn-send[data-state="load"] .band, .btn-send[data-state="done"] .band { display: none; }
+  /* hold to cancel: the poppy parcel is ploughed under */
+  .plough { position: absolute; left: 0; right: 0; height: calc(100% / 6 + .6px); background: var(--c-furrow); clip-path: inset(0 100% 0 0); }
+  .hold-hint { font: 600 13px/1 var(--f-text); letter-spacing: .04em; color: var(--c-furrow); }
+  .bale { display: block; width: 20px; height: 20px; flex: none; }
+
+  /* tertiary: a field track of two dashed ruts that runs on and ends in an arrow */
+  .track { position: relative; display: inline-flex; border: 0; background: none; padding: 6px 44px 14px 0; font: 700 15px/1.25 var(--f-text); color: var(--c-forest); cursor: pointer; text-align: left; text-decoration: none; }
+  .on-dark .track { color: var(--c-chalk); }
+  .track-label { position: relative; display: inline-block; }
+  .track-label::after, .track-run { background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 0 0 / 100% 2px no-repeat, repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 5px 4px / 100% 2px no-repeat; }
+  .track-label::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 6px; }
+  .track-run { position: absolute; left: 100%; bottom: -10px; width: 24px; height: 6px; clip-path: inset(-6px 100% -6px 0); transition: clip-path 90ms linear; }
+  .track-run::after { content: ""; position: absolute; left: 100%; top: -4px; width: 10px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .track:hover .track-run, .track:focus-visible .track-run { clip-path: inset(-6px -12px -6px 0); }
+  .track:active .track-label { transform: translateY(2px); }
+
+  /* ── selectable parcels in a row: nav, filters, seasons, radios ───────── */
+  .plots { display: flex; flex-wrap: wrap; row-gap: 3px; padding-left: 6px; }
+  .plot { position: relative; isolation: isolate; display: inline-flex; align-items: center; border: 0; background: none; height: 46px; padding: 0 20px 16px; margin-left: -6px; font: 650 15px/1 var(--f-text); color: var(--c-forest); cursor: pointer; white-space: nowrap; text-decoration: none; }
+  .plot > .crop { background: linear-gradient(var(--c-forest), var(--c-forest)) left bottom / 100% 2px no-repeat, var(--c-chalk); }
+  .plot[aria-selected="true"], .plot[aria-checked="true"], .plot[aria-pressed="true"], .plot[aria-current="page"] { color: var(--c-chalk); }
+  .plot:active { transform: translateY(2px); }
+
+  /* tags: tiny parcels coloured by theme */
+  .tag { display: inline-flex; align-items: center; height: 28px; padding: 0 15px; font: 700 13px/1 var(--f-text); letter-spacing: .02em; white-space: nowrap; color: var(--c-forest); --rk: 6px; }
+  .tag-stubble { background: var(--c-stubble); }
+  .tag-wheat { background: var(--c-wheat); }
+  .tag-sun { background: var(--c-sun); }
+  .tag-sprout { background: var(--c-sprout); }
+  .tag-vine { background: var(--c-vine); color: var(--c-chalk); }
+  .tag-forest { background: var(--c-forest); color: var(--c-chalk); }
+  .tag-poppy { background: var(--c-poppy); color: var(--c-chalk); font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 3px 0; padding-left: 3px; }
+  .tags > .tag { margin-left: -3px; }
+
+  /* toggles and switch */
+  .toggle { color: var(--c-forest); }
+  .toggle[aria-pressed="true"] { color: var(--c-chalk); }
+  .toggle > .face { display: grid; place-items: center; width: 48px; height: 48px; padding-right: 6px; background: var(--c-forest); isolation: isolate; font-size: 22px; }
+  .toggle .crop::after { background-image: none; }
+  .switch { position: relative; flex: none; width: 64px; height: 30px; border: 0; padding: 0; background: none; cursor: pointer; }
+  .switch-frame { position: absolute; inset: 0; background: var(--c-forest); --rk: 6px; }
+  .switch-off { position: absolute; inset: 2px 50% 2px 2px; background: var(--c-chalk); }
+  .switch-on { position: absolute; inset: 2px 2px 2px 50%; background: var(--c-vine); }
+  .switch .bale { position: absolute; left: 5px; top: 5px; }
+  .switch[aria-checked="true"] .bale { transform: translateX(32px) rotate(183deg); }
+
+  /* ── header: the first row of fields ──────────────────────────────────── */
+  .site-header { position: sticky; top: 0; z-index: 60; background: var(--c-chalk); }
+  .site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: repeating-linear-gradient(90deg, var(--c-forest) 0 7px, transparent 7px 11px); opacity: .9; }
+  .site-header-in { display: flex; align-items: stretch; height: 72px; }
+  .lockup { display: flex; align-items: center; gap: 11px; margin-right: auto; padding-right: 20px; white-space: nowrap; text-decoration: none; color: var(--c-forest); }
+  .lockup-sun { width: 24px; height: 24px; border-radius: 50%; background: var(--c-sun); box-shadow: 3px 3px 0 var(--c-forest); flex: none; }
+  .lockup-text { font: 900 18px/1 var(--f-display); font-variation-settings: "wdth" 150; letter-spacing: .01em; }
+  .lockup-img { display: block; height: 44px; width: auto; }
+  .nav-plots { display: flex; align-items: flex-end; padding-left: 6px; }
+  .nav-plots .plot { height: 72px; align-items: flex-end; padding: 0 17px 22px; }
+  .site-header .btn { align-self: center; margin-left: 18px; }
+  .menu-btn { display: none; align-items: center; justify-content: center; width: 56px; margin-right: -10px; border: 0; background: none; color: var(--c-forest); cursor: pointer; }
+  .menu-btn-ic { display: grid; gap: 5px; transform: rotate(-12deg); }
+  .menu-btn-ic i { display: block; width: 24px; height: 3px; background: currentColor; transition: transform var(--band) linear; }
+  .menu-btn[aria-expanded="true"] .menu-btn-ic i:nth-child(2) { transform: translateX(6px); }
+  @media (max-width: 1100px) {
+    .nav-plots .plot { padding-inline: 12px; font-size: 14px; }
+  }
+  @media (max-width: 980px) {
+    .nav-plots { display: none; }
+    .menu-btn { display: inline-flex; }
+  }
+  @media (max-width: 560px) {
+    .site-header .btn { display: none; }
+    .lockup-text { font-size: 16px; }
+  }
+  /* the menu: the fields are ploughed in, one band a link */
+  .menu-bands { position: fixed; inset: 75px 0 0; z-index: 59; display: none; flex-direction: column; background: var(--c-chalk); }
+  .menu-bands[data-open="true"] { display: flex; }
+  .menu-band { flex: 1; display: flex; align-items: flex-end; border-bottom: 3px solid var(--c-chalk); padding: 0 var(--gutter) 16px; background: var(--c-stubble); color: var(--c-forest); font: 800 clamp(24px, 6vw, 40px)/1 var(--f-display); font-variation-settings: "wdth" 120; text-decoration: none; clip-path: inset(0 var(--cr) 0 var(--cl)); }
+  .menu-band:nth-child(2), .menu-band:nth-child(6) { background: var(--c-sprout); }
+  .menu-band:nth-child(3) { background: var(--c-wheat); }
+  .menu-band:nth-child(4) { background: var(--c-vine); color: var(--c-chalk); }
+  .menu-band:nth-child(7) { background: var(--c-sun); border-bottom: 0; }
+  .menu-band[aria-current="page"]::after { content: ""; width: 14px; height: 14px; margin: 0 0 8px 14px; border-radius: 50%; background: var(--c-sun); box-shadow: 2px 2px 0 var(--c-forest); }
+  .menu-band:nth-child(7)[aria-current="page"]::after { background: var(--c-chalk); }
+
+  /* ── page head: a title band for the inner pages ─────────────────────── */
+  .page-head { padding-block: clamp(40px, 7vw, 96px) clamp(28px, 4vw, 48px); }
+  .page-title { margin: 14px 0 0; font: 900 clamp(44px, 8vw, 120px)/.9 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.02em; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px 10px; font: 600 14px/1.4 var(--f-text); color: var(--c-furrow); }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* section rhythm */
+  .section { padding-block: clamp(56px, 8vw, 120px); }
+  .section-title { margin: 0; font: 900 clamp(32px, 4.6vw, 64px)/.95 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.015em; }
+  .on-dark { background: var(--c-forest); color: var(--c-chalk); }
+  .on-dark .eyebrow { color: var(--c-wheat); }
+  .on-dark .lede { color: color-mix(in srgb, var(--c-chalk) 82%, transparent); }
+
+  /* the live strip: now in Chișinău */
+  .live { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font: 500 14px/1.6 var(--f-text); color: var(--c-furrow); }
+  .live b { font: 800 15px/1 var(--f-display); font-variation-settings: "wdth" 130; color: var(--c-forest); }
+  .on-dark .live { color: var(--c-stubble); }
+  .on-dark .live b { color: var(--c-chalk); }
+  .live-sun { width: 12px; height: 12px; border-radius: 50%; background: var(--c-sun); box-shadow: 2px 2px 0 var(--c-forest); margin-right: 4px; flex: none; }
+
+  /* facts on small parcels */
+  .facts { display: flex; flex-wrap: wrap; row-gap: 3px; padding-left: 6px; }
+  .fact { display: inline-flex; align-items: baseline; gap: 7px; height: 50px; padding: 13px 22px 0; margin-left: -6px; font: 600 14px/1 var(--f-text); white-space: nowrap; }
+  .fact b { font: 900 24px/1 var(--f-display); font-variation-settings: "wdth" 150; }
+
+  /* ── aerial tiles and photographs ─────────────────────────────────────── */
+  .aerial { position: relative; display: block; overflow: hidden; background: var(--c-stubble); }
+  .aerial > canvas, .aerial > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .aerial-4x3 { aspect-ratio: 4 / 3; }
+  .aerial-16x9 { aspect-ratio: 16 / 9; }
+  .aerial-1x1 { aspect-ratio: 1; }
+  .aerial-3x4 { aspect-ratio: 3 / 4; }
+  .survey { position: absolute; left: 0; bottom: 0; z-index: 2; padding: 4px 10px 4px 12px; background: var(--c-chalk); color: var(--c-forest); font: 600 13px/1.25 var(--f-text); }
+  .cloud { position: absolute; z-index: 1; top: -20%; left: 0; width: 70%; height: 140%; background: radial-gradient(closest-side, var(--c-forest), transparent); opacity: .14; transform: translateX(-110%); pointer-events: none; }
+  :is(.dest-card, .aerial-hover):hover .cloud { animation: og-cloud 2.4s linear 1; }
+  @keyframes og-cloud { from { transform: translateX(-110%); } to { transform: translateX(160%); } }
+  /* a quilt of photographs cut to parcels, 3 px margins */
+  .quilt { display: grid; gap: 3px; }
+  .quilt > * { position: relative; overflow: hidden; --rk: 10px; }
+
+  /* ── prints: a landmark drawn line by line on a parcel sheet (from the sun-print direction) ── */
+  .print { display: grid; gap: 10px; margin: 0; min-width: 0; }
+  .print-sheet { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--c-vine); color: var(--c-chalk); --rk: 11px; }
+  .print-sheet.tone-forest { background: var(--c-forest); color: var(--c-wheat); }
+  .print-sheet.tone-furrow { background: var(--c-furrow); color: var(--c-chalk); }
+  .print-sheet.tone-wheat { background: var(--c-wheat); color: var(--c-forest); }
+  .print-sheet.tone-sun { background: var(--c-sun); color: var(--c-forest); }
+  .print-sheet.tone-chalk { background: var(--c-chalk); color: var(--c-forest); box-shadow: inset 0 0 0 2px var(--c-forest); }
+  .print-sheet::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: repeating-linear-gradient(0deg, color-mix(in srgb, currentColor 30%, transparent) 0 1.5px, transparent 1.5px 4px); pointer-events: none; }
+  .print-art { position: absolute; inset: 6% 6% 12%; width: 88%; height: 82%; overflow: visible; }
+  .print-art path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .print-art .ground { stroke-width: 1; opacity: .55; }
+  .print-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 14px; font: 300 15px/1.5 var(--f-hand); color: var(--c-furrow); }
+  .print-cap > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .on-dark .print-cap { color: var(--c-stubble); }
+
+  /* ── 3D stages ────────────────────────────────────────────────────────── */
+  .s3 { position: relative; overflow: hidden; touch-action: pan-y; }
+  .s3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s linear; }
+  .s3[data-3d="on"] > .s3-canvas { opacity: 1; }
+  .s3-fallback { position: absolute; inset: 0; transition: opacity .6s linear; }
+  .s3[data-3d="on"] > .s3-fallback { opacity: 0; }
+  .s3-grab { cursor: grab; }
+  .s3-grab:active { cursor: grabbing; }
+
+  /* ── cards ────────────────────────────────────────────────────────────── */
+  .dest-card { position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; border: 0; padding: 0; background: var(--c-field); color: var(--c-forest); text-align: left; text-decoration: none; cursor: pointer; --rk: 11px; transition: transform var(--rel-ms) var(--rel); }
+  .dest-card:active { transform: translateY(2px); transition: transform 70ms linear; }
+  .dest-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 20px 22px; }
+  .dest-name { font: 800 24px/1.05 var(--f-display); font-variation-settings: "wdth" 120; }
+  .dest-km { font: 600 14px/1.3 var(--f-text); color: var(--c-furrow); }
+  .dest-line { margin: 4px 0 10px; font: 400 15px/1.5 var(--f-text); }
+
+  .tour-card { display: flex; width: 100%; --rk: 11px; container-type: inline-size; }
+  .tour-card > .face { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); background: var(--c-forest); }
+  .tour-pic { position: relative; display: block; min-height: 250px; margin: 2px 0 2px 2px; overflow: hidden; }
+  .tour-body { position: relative; display: grid; align-content: start; gap: 16px; padding: 26px 34px 26px 26px; }
+  .tour-name { margin: 0; font: 800 22px/1.14 var(--f-display); font-variation-settings: "wdth" 112; }
+  .tour-inc { margin: 0; font: 400 15px/1.5 var(--f-text); color: var(--c-furrow); }
+  .tour-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 18px; margin-top: 4px; }
+  .tour-price { display: grid; gap: 4px; margin: 0; font: 600 14px/1 var(--f-text); color: var(--c-furrow); }
+  .tour-price b { font: 900 44px/.95 var(--f-display); font-variation-settings: "wdth" 150; color: var(--c-forest); white-space: nowrap; }
+  @container (max-width: 560px) {
+    .tour-card > .face { grid-template-columns: minmax(0, 1fr); }
+    .tour-pic { min-height: 0; aspect-ratio: 16 / 9; margin: 2px 2.6px 0 2px; }
+    .tour-body { padding: 20px 22px 26px 20px; }
+  }
+
+  .review-card { display: flex; width: 100%; --rk: 12px; }
+  .review-card > .face { margin: 0; padding: 40px 28px 26px; background: var(--c-wheat); color: var(--c-forest); }
+  .review-q { margin: 0 0 22px; font: 500 19px/1.5 var(--f-text); }
+  .review-by { display: flex; align-items: center; gap: 13px; font: 500 14px/1.4 var(--f-text); }
+  .review-by b { font-weight: 750; }
+  .tree-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--c-vine); box-shadow: 3px 3px 0 var(--c-forest); flex: none; }
+
+  .stat-card { display: grid; gap: 3px; container-type: inline-size; }
+  .stat-top { display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 34px 30px 18px 24px; background: var(--c-sun); --rk: 12px; }
+  .stat-num { font: 900 clamp(52px, 24cqw, 84px)/.9 var(--f-display); font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; }
+  .stat-unit { font: 800 28px/1 var(--f-display); font-variation-settings: "wdth" 130; }
+  .stat-label { margin: 0; padding: 12px 28px 13px 24px; background: var(--c-stubble); font: 600 15px/1.3 var(--f-text); }
+
+  .deps { display: grid; gap: 3px; container-type: inline-size; }
+  .dep { position: relative; display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; align-items: center; gap: 0 18px; min-height: 68px; border: 0; padding: 0 28px 12px 0; background: var(--c-field); color: var(--c-forest); text-align: left; text-decoration: none; cursor: pointer; font-family: var(--f-text); --rk: 8px; transition: transform var(--rel-ms) var(--rel); }
+  .dep:active { transform: translateY(2px); transition: transform 70ms linear; }
+  .dep-date { align-self: stretch; display: grid; align-content: center; gap: 4px; margin-bottom: -12px; padding: 0 12px 0 16px; background: var(--c-forest); color: var(--c-chalk); font: 500 14px/1.1 var(--f-text); }
+  .dep-date b { font: 800 15px/1.1 var(--f-display); font-variation-settings: "wdth" 108; }
+  .dep-title { padding-top: 10px; font: 700 16px/1.25 var(--f-text); }
+  .dep .tag { margin-top: 10px; }
+  .dep .band { left: 124px; transition-duration: 420ms; }
+  .dep:hover .band, .dep:focus-visible .band { clip-path: inset(0 0 0 0); }
+  @container (max-width: 480px) {
+    .dep { grid-template-columns: 108px minmax(0, 1fr); padding-right: 18px; }
+    .dep-date { grid-row: 1 / 3; }
+    .dep .tag { grid-column: 2; justify-self: start; margin: 6px 0 8px; }
+    .dep .band { left: 108px; }
+  }
+
+  /* ── forms: every field a seed row ───────────────────────────────────── */
+  .form { display: grid; gap: 26px; }
+  .field { position: relative; display: grid; gap: 6px; min-width: 0; }
+  .field-label { font: 700 13px/1.3 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--c-furrow); }
+  .field input, .field textarea, .select-btn { width: 100%; min-height: 42px; border: 0; border-radius: 0; padding: 4px 34px 4px 0; background: none; font: 500 17px/1.3 var(--f-text); color: var(--c-forest); outline: 0; text-align: left; }
+  .field textarea { min-height: 110px; resize: vertical; padding-top: 8px; }
+  .field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--c-furrow) 70%, transparent); }
+  .select-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 2px; cursor: pointer; }
+  .select-btn .ic { font-size: 20px; }
+  .select-btn[aria-expanded="true"] .ic { transform: rotate(180deg); }
+  .field-line { position: relative; display: block; height: 4px; margin-top: -4px; background: linear-gradient(var(--c-forest), var(--c-forest)) left bottom / 100% 2px no-repeat; }
+  .field-line::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--c-sun), var(--c-sun)) left top / 100% 3px no-repeat, var(--c-forest); clip-path: inset(0 100% 0 0); transition: clip-path 180ms linear; }
+  .field:focus-within .field-line::after { clip-path: inset(0 0 0 0); }
+  .field[data-err="true"] .field-line { background: linear-gradient(var(--c-poppy), var(--c-poppy)) left bottom / 100% 2px no-repeat; }
+  .field-msg { display: none; margin: 2px 0 0; font: 600 14px/1.3 var(--f-text); color: var(--c-poppy); }
+  .field[data-err="true"] .field-msg { display: block; }
+  .field-ok { position: absolute; right: 2px; bottom: 5px; width: 24px; height: 24px; transform-origin: 50% 100%; transform: scale(0); pointer-events: none; }
+  .field[data-ok="true"] .field-ok { transform: none; }
+  .field[data-err="true"] .field-ok { transform: scale(0); }
+  .select-list { display: none; gap: 3px; margin-top: 10px; }
+  .select-list[data-open="true"] { display: grid; }
+  .option { position: relative; isolation: isolate; border: 0; background: none; padding: 12px 26px 20px 14px; font: 600 15px/1.3 var(--f-text); color: var(--c-forest); text-align: left; cursor: pointer; }
+  .option > .crop { background: var(--c-field); }
+  .option[aria-checked="true"] { color: var(--c-chalk); }
+  .option:active { transform: translateY(2px); }
+  .stepper { display: flex; align-items: center; gap: 16px; padding-top: 4px; }
+  .key > .face { display: grid; place-items: center; width: 44px; height: 44px; padding-right: 5px; background: var(--c-stubble); color: var(--c-forest); font-size: 20px; }
+  .key:disabled { cursor: not-allowed; opacity: .45; }
+  .stepper-num { min-width: 2.2ch; text-align: center; font: 900 34px/1 var(--f-display); font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; }
+  .check-row { display: flex; align-items: center; gap: 14px; font: 500 17px/1.3 var(--f-text); }
+  .check-row label { cursor: pointer; }
+  .check { position: relative; flex: none; width: 32px; height: 32px; border: 0; padding: 0; background: none; color: var(--c-chalk); cursor: pointer; }
+  .check-frame { position: absolute; inset: 0; display: grid; place-items: center; padding-right: 3px; background: var(--c-forest); isolation: isolate; --rk: 5px; }
+  .check .crop::after { background-image: none; }
+  .check-ok { font-size: 19px; opacity: 0; }
+  .check[aria-pressed="true"] .check-ok { opacity: 1; }
+  .form-sent { display: none; }
+  .form[data-sent="true"] .form-sent { display: grid; }
+
+  /* ── itinerary, seats, prices ─────────────────────────────────────────── */
+  .itinerary { position: relative; display: grid; list-style: none; margin: 0; padding: 0; }
+  .itinerary::before { content: ""; position: absolute; left: 8px; top: 4px; bottom: 10px; width: 6px; background: repeating-linear-gradient(0deg, var(--c-forest) 0 7px, transparent 7px 11px) 0 0 / 2px 100% no-repeat, repeating-linear-gradient(0deg, var(--c-forest) 0 7px, transparent 7px 11px) 4px 5px / 2px 100% no-repeat; }
+  .itinerary > li { position: relative; display: grid; grid-template-columns: 54px 66px minmax(0, 1fr); align-items: start; min-height: 58px; padding-bottom: 14px; font: 400 16px/1.45 var(--f-text); }
+  .post { display: block; width: 14px; height: 30px; margin-left: 30px; }
+  .itin-time { padding-top: 3px; font: 800 17px/1.3 var(--f-display); font-variation-settings: "wdth" 112; font-variant-numeric: tabular-nums; }
+  .itin-text { padding-top: 3px; }
+  .itinerary > li[data-now="true"] .itin-text { font-weight: 750; }
+  .van { position: absolute; left: 0; top: 0; width: 22px; height: 30px; }
+  .seats-field { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; height: 88px; --rk: 8px; }
+  .seats-field i { position: relative; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-furrow) 46%, transparent) 0 1px, transparent 1px 4px), var(--c-wheat); }
+  .seats-field .cut { background: var(--c-stubble); }
+  .seats-field .cut::after { content: ""; position: absolute; left: 50%; top: 22%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--c-wheat); box-shadow: inset 0 0 0 1.5px var(--c-forest); }
+  .seats-field .cut:nth-child(2n)::after { top: 58%; }
+  .seats-field .cut:nth-child(3n)::after { top: 40%; }
+
+  /* ── dioramas: a landmark as a survey model on a plinth of land ──────── */
+  .diorama { position: relative; display: grid; gap: 0; }
+  .diorama-stage { position: relative; aspect-ratio: 5 / 4; background: var(--c-chalk); }
+  .diorama-dims { display: flex; flex-wrap: wrap; gap: 3px; padding-left: 3px; }
+  .diorama-dims > span { margin-left: -3px; }
+
+  /* drawers, lightbox, cookie banner: sheets that are ploughed in */
+  .sheet-scrim { position: fixed; inset: 0; z-index: 80; background: color-mix(in srgb, var(--c-forest) 42%, transparent); }
+  .sheet { position: fixed; z-index: 81; top: 0; right: 0; bottom: 0; width: min(100%, 640px); overflow-y: auto; overscroll-behavior: contain; background: var(--c-chalk); color: var(--c-forest); clip-path: inset(0 var(--cr) 0 var(--cl)); }
+  .sheet[hidden], .sheet-scrim[hidden] { display: none; }
+  .cookie { position: fixed; z-index: 90; left: var(--gutter); right: var(--gutter); bottom: 16px; max-width: 720px; margin-inline: auto; display: grid; gap: 14px; padding: 22px 24px 20px; background: var(--c-forest); color: var(--c-chalk); --rk: 12px; clip-path: polygon(0 var(--rk), 100% 0, 100% 100%, 0 100%); }
+  .cookie[hidden] { display: none; }
+  .cookie p { margin: 0; font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--c-chalk) 86%, transparent); }
+  .cookie a { color: var(--c-wheat); }
+
+  /* ── footer: the last field before the road ───────────────────────────── */
+  .site-footer { position: relative; margin-top: clamp(48px, 8vw, 120px); background: var(--c-forest); color: var(--c-chalk); }
+  .site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; background: repeating-linear-gradient(90deg, var(--c-forest) 0 34px, var(--c-vine) 34px 37px, var(--c-forest) 37px 61px, var(--c-furrow) 61px 64px); clip-path: polygon(0 100%, 0 40%, 100% 0, 100% 100%); }
+  .site-footer a { color: inherit; text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .footer-h { margin: 0 0 14px; font: 700 13px/1.4 var(--f-text); letter-spacing: .12em; text-transform: uppercase; color: var(--c-wheat); }
+  .footer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+
+  /* reveal: a block arrives in one machine pass (only when it starts below the fold) */
+  .pass-l { clip-path: inset(0 var(--cr) 0 var(--cl)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-new(root) { animation: none; }
+    :is(.dest-card, .aerial-hover):hover .cloud { animation: none; }
+    .band, .track-run, .field-line::after, .menu-btn-ic i { transition: none; }
+  }
+}

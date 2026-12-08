@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ro" data-root="../">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8EE">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&family=Playwrite+RO:wght@100..400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@theme inline {
+  --color-*: initial;
+  --color-chalk: var(--c-chalk);
+  --color-stubble: var(--c-stubble);
+  --color-wheat: var(--c-wheat);
+  --color-sun: var(--c-sun);
+  --color-sprout: var(--c-sprout);
+  --color-vine: var(--c-vine);
+  --color-forest: var(--c-forest);
+  --color-furrow: var(--c-furrow);
+  --color-poppy: var(--c-poppy);
+  --color-field: var(--c-field);
+  --font-sans: var(--f-text);
+  --font-display: var(--f-display);
+  --font-hand: var(--f-hand);
+}
+</style>
+<script type="module" src="../assets/js/site.js"></script>
+<!-- /@head -->
+<title>Tururi · Lina’s Tour</title>
+<meta name="description" content="Douăsprezece tururi ghidate prin Moldova, din Chișinău: crame, mănăstiri în stâncă, cetăți, sate și natură, în grupuri de cel mult 12 oameni.">
+<link rel="stylesheet" href="../assets/css/pages/tururi.css">
+<script type="module" src="../assets/js/pages/tours.js"></script>
+</head>
+<body data-page="tururi">
+<!-- @header -->
+<a class="skip sr-only-focusable" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap site-header-in">
+    <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text">LINA’S TOUR</span></a>
+    <nav class="nav-plots" aria-label="Meniu principal">
+      <a class="plot" href="../destinatii/" data-nav="destinatii"><span class="crop"></span>Destinații</a>
+      <a class="plot" href="../tururi/" data-nav="tururi"><span class="crop"></span>Tururi</a>
+      <a class="plot" href="../vin/" data-nav="vin"><span class="crop"></span>Drumul vinului</a>
+      <a class="plot" href="../traditii/" data-nav="traditii"><span class="crop"></span>Tradiții</a>
+      <a class="plot" href="../galerie/" data-nav="galerie"><span class="crop"></span>Galerie</a>
+      <a class="plot" href="../despre/" data-nav="despre"><span class="crop"></span>Despre noi</a>
+    </nav>
+    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/"><span class="face lean-r"><span class="btn-label">Rezervă un tur</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu-bands"><span class="menu-btn-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu-bands" id="menu-bands" data-open="false" aria-label="Meniu">
+  <a class="menu-band" href="../destinatii/" data-nav="destinatii">Destinații</a>
+  <a class="menu-band" href="../tururi/" data-nav="tururi">Tururi</a>
+  <a class="menu-band" href="../vin/" data-nav="vin">Drumul vinului</a>
+  <a class="menu-band" href="../traditii/" data-nav="traditii">Tradiții</a>
+  <a class="menu-band" href="../galerie/" data-nav="galerie">Galerie</a>
+  <a class="menu-band" href="../despre/" data-nav="despre">Despre noi</a>
+  <a class="menu-band" href="../contact/" data-nav="contact">Rezervă un tur</a>
+</nav>
+<!-- /@header -->
+<main id="main">
+  <section class="wrap page-head" aria-labelledby="pagina-h">
+    <nav class="crumbs" aria-label="Unde ești"><a href="../">Acasă</a><span aria-hidden="true">/</span><span aria-current="page">Tururi</span></nav>
+    <div class="mt-4 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
+      <div class="min-w-0 lg:col-span-7">
+        <h1 class="page-title" id="pagina-h">Tururi</h1>
+        <p class="lede mt-7">Grupuri mici, într-o dubă. Te luăm dimineața de la hotelul tău din Chișinău și te aducem înapoi seara. La tururile cu duba, în preț intră transportul, ghidul în română, rusă sau engleză, intrările din program și prânzul; la cele de vin, și degustările.</p>
+      </div>
+      <div class="min-w-0 lg:col-span-5 lg:pb-2">
+        <div class="facts">
+          <span class="fact bg-sun lean-p"><b>12</b> tururi</span>
+          <span class="fact bg-sprout lean-p">de la <b>35 €</b></span>
+          <span class="fact bg-stubble lean-p">cel mult <b>12</b> oameni</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pb-[clamp(56px,8vw,120px)]" aria-label="Lista tururilor">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
+      <div class="filter-side min-w-0 lg:col-span-4">
+        <p class="count" aria-hidden="true"><b class="count-num" data-count>12</b><span class="count-word" data-count-word>tururi</span></p>
+        <p class="sr-only" aria-live="polite" data-count-say></p>
+        <p class="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-furrow">Toate pleacă din Chișinău. Prețul e de persoană; turul de 4 zile include și nopțile.</p>
+        <div class="mt-10">
+          <span class="filter-label" aria-hidden="true">Durată</span>
+          <div class="plots" role="tablist" aria-label="Durată" data-plots data-filter="durata">
+            <button class="plot" type="button" aria-selected="true" aria-controls="lista" data-value="toate"><span class="crop"></span>Toate</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="lista" data-value="o-zi"><span class="crop"></span>O zi</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="lista" data-value="cateva-zile"><span class="crop"></span>Câteva zile</button>
+          </div>
+        </div>
+        <div class="mt-8">
+          <span class="filter-label" aria-hidden="true">Temă</span>
+          <div class="plots" role="tablist" aria-label="Temă" data-plots data-filter="tema">
+            <button class="plot" type="button" aria-selected="true" aria-controls="lista" data-value="toate"><span class="crop"></span>Toate</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="lista" data-value="vin"><span class="crop"></span>Vin</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="lista" data-value="manastiri"><span class="crop"></span>Mănăstiri</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="lista" data-value="cetati"><span class="crop"></span>Cetăți</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="lista" data-value="natura"><span class="crop"></span>Natură</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="lista" data-value="sate"><span class="crop"></span>Sate</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="lista" data-value="oras"><span class="crop"></span>Oraș</button>
+          </div>
+        </div>
+        <button class="track mt-9" type="button" data-reset hidden><span class="track-label">Arată toate tururile</span><span class="track-run" aria-hidden="true"></span></button>
+      </div>
+
+      <div class="min-w-0 lg:col-span-8">
+        <ol class="tour-list" id="lista">
+          <li class="tour-cell pass-l" data-days="1" data-themes="vin">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-drumul-vinului">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="84"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 01 · 2 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">8 ore</span><span class="tag tag-stubble lean-p">Sâmbătă</span></span>
+                  <h2 class="tour-name" id="t-drumul-vinului"><a href="drumul-vinului/">Drumul vinului: Cricova și Mileștii Mici</a></h2>
+                  <p class="tour-inc">Două orașe de vin sub pământ într-o singură zi: galeriile Cricovei, străbătute cu trenulețul electric, și Colecția de Aur de la Mileștii Mici.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>115 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=drumul-vinului"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="drumul-vinului/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="manastiri sate">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-orheiul-vechi-si-butuceni">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="31"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 02 · 2 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">9 ore</span><span class="tag tag-stubble lean-p">Duminică</span></span>
+                  <h2 class="tour-name" id="t-orheiul-vechi-si-butuceni"><a href="orheiul-vechi-si-butuceni/">Orheiul Vechi și Butuceni</a></h2>
+                  <p class="tour-inc">Mănăstirea săpată în stâncă deasupra Răutului, satul Butuceni cu porțile lui vechi și un prânz într-o gospodărie.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>85 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=orheiul-vechi-si-butuceni"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="orheiul-vechi-si-butuceni/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="cetati manastiri">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-nordul-cetatilor">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="57"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 03 · 3 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">12 ore</span><span class="tag tag-stubble lean-p">Sâmbătă</span></span>
+                  <h2 class="tour-name" id="t-nordul-cetatilor"><a href="nordul-cetatilor/">Nordul cetăților: Soroca</a></h2>
+                  <p class="tour-inc">Cetatea rotundă de piatră de pe Nistru, Lumânarea Recunoștinței deasupra orașului și o oprire la Saharna pe drum.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>95 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=nordul-cetatilor"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="nordul-cetatilor/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="4" data-themes="vin manastiri cetati sate">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-moldova-in-4-zile">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="7"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 04 · 10 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">4 zile</span><span class="tag tag-stubble lean-p">3 nopți</span><span class="tag tag-stubble lean-p">Joi</span></span>
+                  <h2 class="tour-name" id="t-moldova-in-4-zile"><a href="moldova-in-4-zile/">Moldova în 4 zile</a></h2>
+                  <p class="tour-inc">Vinul de sub pământ, mănăstirile din stâncă, cetatea de pe Nistru și castelul din vii, cu trei nopți la pensiuni de familie.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>590 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=moldova-in-4-zile"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="moldova-in-4-zile/"><span class="track-label">Vezi zilele pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="manastiri natura">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-manastirile-codrilor">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="61"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 05 · 2 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">8 ore</span><span class="tag tag-stubble lean-p">Sâmbătă</span></span>
+                  <h2 class="tour-name" id="t-manastirile-codrilor"><a href="manastirile-codrilor/">Mănăstirile Codrilor: Căpriana și Hâncu</a></h2>
+                  <p class="tour-inc">Două mănăstiri vechi în pădurile din inima Moldovei, cu o plimbare prin Codri și prânz într-un sat de pădure.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>80 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=manastirile-codrilor"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="manastirile-codrilor/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="manastiri natura">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-saharna-si-tipova">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="28"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 06 · 2 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">10 ore</span><span class="tag tag-stubble lean-p">Duminică</span></span>
+                  <h2 class="tour-name" id="t-saharna-si-tipova"><a href="saharna-si-tipova/">Saharna și Țipova: mănăstiri pe Nistru</a></h2>
+                  <p class="tour-inc">Defileul Saharnei cu cascadele lui și mănăstirea săpată în stânca Nistrului de la Țipova, într-o zi de mers pe jos.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>90 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=saharna-si-tipova"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="saharna-si-tipova/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="vin">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-sudul-vinului">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="73"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 07 · 2 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">10 ore</span><span class="tag tag-stubble lean-p">Vineri</span></span>
+                  <h2 class="tour-name" id="t-sudul-vinului"><a href="sudul-vinului/">Sudul vinului: Castel Mimi și Purcari</a></h2>
+                  <p class="tour-inc">Castelul din viile de la Bulboaca și crama de la Purcari, fondată în 1827, cu două degustări și prânz între vii.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>125 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=sudul-vinului"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="sudul-vinului/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="oras">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-chisinau-pe-jos">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="3"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 08 · pe jos</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">Jumătate de zi</span><span class="tag tag-stubble lean-p">4 ore</span><span class="tag tag-stubble lean-p">În fiecare zi</span></span>
+                  <h2 class="tour-name" id="t-chisinau-pe-jos"><a href="chisinau-pe-jos/">Chișinăul pe jos</a></h2>
+                  <p class="tour-inc">Patru ore prin centrul orașului: Catedrala, Arcul de Triumf, parcul, piața și cafeneaua unde ne oprim mereu.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>35 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=chisinau-pe-jos"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="chisinau-pe-jos/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="natura sate">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-prutul-de-jos">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="19"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 09 · 2 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">13 ore</span><span class="tag tag-stubble lean-p">Sâmbătă</span></span>
+                  <h2 class="tour-name" id="t-prutul-de-jos"><a href="prutul-de-jos/">Prutul de Jos: pelicanii de la Beleu</a></h2>
+                  <p class="tour-inc">O zi spre sud, la lacul rămas din limanul Dunării, unde se adună pelicanii, cu prânz găgăuz la Comrat la întoarcere.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>110 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=prutul-de-jos"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="prutul-de-jos/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="natura">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-codrii-si-balanesti">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="37"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 10 · 2 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">9 ore</span><span class="tag tag-stubble lean-p">Duminică</span></span>
+                  <h2 class="tour-name" id="t-codrii-si-balanesti"><a href="codrii-si-balanesti/">Codrii și cel mai înalt deal</a></h2>
+                  <p class="tour-inc">Pădurile Rezervației Codrii, cu muzeul naturii, și urcușul pe Dealul Bălănești, cel mai înalt punct al țării.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>75 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=codrii-si-balanesti"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="codrii-si-balanesti/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="2" data-themes="natura manastiri">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-nordul-indepartat">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="41"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 11 · 4 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">2 zile</span><span class="tag tag-stubble lean-p">o noapte</span><span class="tag tag-stubble lean-p">Sâmbătă</span></span>
+                  <h2 class="tour-name" id="t-nordul-indepartat"><a href="nordul-indepartat/">Nordul îndepărtat: Duruitoarea, Țaul și Rudi</a></h2>
+                  <p class="tour-inc">Două zile în nord: defileul din recifele unei mări vechi, parcul de la Țaul și punctul Struve de la Rudi, în Patrimoniul Mondial UNESCO.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>260 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=nordul-indepartat"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="nordul-indepartat/"><span class="track-label">Vezi zilele pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="tour-cell pass-l" data-days="1" data-themes="sate">
+            <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="t-comrat-si-manuc-bei">
+              <div class="face lean-r"><span class="fallow-r"></span>
+                <span class="tour-pic aerial"><canvas data-tile="route" data-seed="95"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. 12 · 2 opriri</span></span>
+                <div class="tour-body">
+                  <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">10 ore</span><span class="tag tag-stubble lean-p">Vineri</span></span>
+                  <h2 class="tour-name" id="t-comrat-si-manuc-bei"><a href="comrat-si-manuc-bei/">Spre sud: Manuc Bei și Comrat</a></h2>
+                  <p class="tour-inc">Palatul lui Manuc Bei de la Hâncești și o zi la Comrat, în Găgăuzia, cu limba, bucătăria și catedrala ei.</p>
+                  <div class="tour-foot">
+                    <p class="tour-price"><span>de la</span><b>85 €</b><span>de persoană</span></p>
+                    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=comrat-si-manuc-bei"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  </div>
+                  <a class="track" href="comrat-si-manuc-bei/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ol>
+        <div class="empty-plot lean-t" data-empty hidden>
+          <p class="display-mid m-0 text-[clamp(24px,2.6vw,34px)] leading-tight">Niciun tur nu se potrivește cu amândouă filtrele.</p>
+          <p class="m-0 max-w-[52ch] text-[16px]">Spune-ne ce vrei să vezi și în câte zile: facem drumul și doar pentru grupul tău.</p>
+          <div class="mt-2 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/"><span class="face lean-r"><span class="btn-label">Cere un tur doar pentru voi</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+            <button class="track" type="button" data-reset><span class="track-label">Arată toate tururile</span><span class="track-run" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section pt-0" aria-labelledby="cum-h">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-14">
+        <div class="min-w-0 lg:col-span-7">
+          <p class="eyebrow">Oricare ai alege</p>
+          <h2 class="section-title relative mt-3 pb-6" id="cum-h" data-pass>Cum arată un tur cu noi</h2>
+        </div>
+        <p class="lede min-w-0 lg:col-span-5">Patru lucruri care nu se schimbă de la un drum la altul, fie că mergem la crame, la mănăstiri sau la pelicani.</p>
+      </div>
+      <ul class="way mt-12 sm:grid-cols-2 lg:grid-cols-4">
+        <li class="way-plot bg-sun lean-t" data-pass>
+          <svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg>
+          <h3>Grup mic</h3>
+          <p>Cel mult 12 oameni, iar la câteva tururi cel mult 10. Încăpem toți în aceeași dubă și la aceeași masă.</p>
+          <span class="band rows-sown" aria-hidden="true"></span>
+        </li>
+        <li class="way-plot bg-sprout lean-u" data-pass>
+          <svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-van"/></svg>
+          <h3>Te luăm de la hotel</h3>
+          <p>Dimineața te așteptăm la hotelul tău din Chișinău, seara te lăsăm tot acolo. La turul de 4 zile, transferul de la aeroport e inclus.</p>
+          <span class="band rows-sprout" aria-hidden="true"></span>
+        </li>
+        <li class="way-plot way-chalk lean-t" data-pass>
+          <span class="fallow-t"></span>
+          <svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-language"/></svg>
+          <h3>Ghid în română, rusă sau engleză</h3>
+          <p>Alegi limba când rezervi. Ghidul e cu voi toată ziua, de la prima oprire până la întoarcere.</p>
+          <span class="band rows-stubble" aria-hidden="true"></span>
+        </li>
+        <li class="way-plot bg-wheat lean-u" data-pass>
+          <svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-utensils"/></svg>
+          <h3>Prânz la localnici</h3>
+          <p>Zeamă, plăcinte, sarmale, brânză de oi: mâncăm într-o gospodărie, într-un sat de pădure sau între vii.</p>
+          <span class="band rows-wheat" aria-hidden="true"></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="on-dark section" aria-labelledby="final-h">
+    <div class="wrap grid items-end gap-10 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-8">
+        <p class="eyebrow">Un tur doar pentru voi</p>
+        <h2 class="display mt-5 text-[clamp(34px,5.4vw,76px)]" id="final-h">Nu găsești ziua potrivită? Facem drumul și doar pentru grupul tău.</h2>
+      </div>
+      <div class="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-5 lg:col-span-4 lg:justify-end">
+        <a class="hedge hedge-chalk hedge-r btn btn-sun" href="../contact/"><span class="face lean-r"><span class="btn-label">Cere un tur privat</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+        <a class="hedge hedge-chalk hedge-r btn btn-fallow" href="../destinatii/"><span class="face lean-r"><span class="fallow-r"></span><span class="btn-label">Vezi destinațiile</span><span class="band rows-furrow" aria-hidden="true"></span></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @footer -->
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 pt-20 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div class="grid content-start gap-5">
+      <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text text-chalk">LINA’S TOUR</span></a>
+      <p class="m-0 max-w-[36ch] text-[15px] leading-relaxed text-stubble">Tururi ghidate prin Republica Moldova, în grupuri mici, din Chișinău. Crame, mănăstiri în stâncă, cetăți și sate, cu oameni care le știu pe dinăuntru.</p>
+      <p class="live m-0"><span class="live-sun" aria-hidden="true"></span>Acum la Chișinău · <b data-live="time">14:32</b> · <span data-live="sun">apune la 16:15</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Destinații</h2>
+      <ul class="footer-list">
+        <li><a href="../destinatii/#orheiul-vechi">Orheiul Vechi</a></li>
+        <li><a href="../destinatii/#cricova">Cricova</a></li>
+        <li><a href="../destinatii/#cetatea-soroca">Cetatea Soroca</a></li>
+        <li><a href="../destinatii/#milestii-mici">Mileștii Mici</a></li>
+        <li><a href="../destinatii/#capriana">Mănăstirea Căpriana</a></li>
+        <li><a href="../destinatii/">Toate cele 24</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Tururi</h2>
+      <ul class="footer-list">
+        <li><a href="../tururi/drumul-vinului/">Drumul vinului</a></li>
+        <li><a href="../tururi/orheiul-vechi-si-butuceni/">Orheiul Vechi și Butuceni</a></li>
+        <li><a href="../tururi/nordul-cetatilor/">Nordul cetăților: Soroca</a></li>
+        <li><a href="../tururi/moldova-in-4-zile/">Moldova în 4 zile</a></li>
+        <li><a href="../tururi/">Toate tururile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Lina’s Tour</h2>
+      <ul class="footer-list">
+        <li><a href="../despre/">Despre noi</a></li>
+        <li><a href="../ghid/">Ghid practic</a></li>
+        <li><a href="../traditii/">Tradiții și gusturi</a></li>
+        <li><a href="../galerie/">Galerie</a></li>
+        <li><a href="../contact/">Contact și rezervare</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-chalk/15 py-6 text-[14px] text-stubble">
+    <span>© <span data-year>2026</span> Lina’s Tour · Chișinău, Republica Moldova</span>
+    <a href="../termeni/">Termeni și condiții</a>
+    <a href="../confidentialitate/">Confidențialitate</a>
+    <a href="../cookie-uri/">Cookie-uri</a>
+  </div>
+</footer>
+<div class="cookie on-dark" role="dialog" aria-modal="false" aria-labelledby="cookie-h" hidden>
+  <h2 class="m-0 font-display text-[20px] font-extrabold" id="cookie-h" style="font-variation-settings:'wdth' 115">Folosim cookie-uri puține</h2>
+  <p>Doar cele necesare ca site-ul să funcționeze și, dacă ești de acord, cele care țin minte preferințele tale și ne arată ce pagini se citesc. Detalii în <a href="../cookie-uri/">politica de cookie-uri</a>.</p>
+  <div id="cookie-prefs" class="grid gap-3" hidden>
+    <div class="check-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ck-nec-l" disabled><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true" style="transform:translateX(32px) rotate(183deg)"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-nec-l">Necesare, mereu active</span></div>
+    <div class="check-row"><button class="switch" id="ck-pref" type="button" role="switch" aria-checked="false" aria-labelledby="ck-pref-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-pref-l">Preferințe</span></div>
+    <div class="check-row"><button class="switch" id="ck-stat" type="button" role="switch" aria-checked="false" aria-labelledby="ck-stat-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-stat-l">Statistici de vizitare</span></div>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button class="hedge hedge-chalk hedge-r btn btn-sun btn-sm" type="button" data-consent="all"><span class="face lean-r"><span class="btn-label">Accept toate</span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+    <button class="hedge hedge-chalk hedge-r btn btn-chalk btn-sm" type="button" data-consent="none"><span class="face lean-r"><span class="btn-label">Doar necesare</span><span class="band rows-stubble" aria-hidden="true"></span></span></button>
+    <button class="track" type="button" data-consent="manage" aria-expanded="false" aria-controls="cookie-prefs"><span class="track-label">Aleg eu</span><span class="track-run" aria-hidden="true"></span></button>
+    <button class="track" type="button" data-consent="save"><span class="track-label">Salvează alegerea</span><span class="track-run" aria-hidden="true"></span></button>
+  </div>
+</div>
+<!-- /@footer -->
+</body>
+</html>

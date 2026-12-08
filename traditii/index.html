@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ro" data-root="../">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8EE">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&family=Playwrite+RO:wght@100..400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@theme inline {
+  --color-*: initial;
+  --color-chalk: var(--c-chalk);
+  --color-stubble: var(--c-stubble);
+  --color-wheat: var(--c-wheat);
+  --color-sun: var(--c-sun);
+  --color-sprout: var(--c-sprout);
+  --color-vine: var(--c-vine);
+  --color-forest: var(--c-forest);
+  --color-furrow: var(--c-furrow);
+  --color-poppy: var(--c-poppy);
+  --color-field: var(--c-field);
+  --font-sans: var(--f-text);
+  --font-display: var(--f-display);
+  --font-hand: var(--f-hand);
+}
+</style>
+<script type="module" src="../assets/js/site.js"></script>
+<!-- /@head -->
+<title>Tradiții și gusturi · Lina’s Tour</title>
+<meta name="description" content="Scoarțe, ia cu altiță, Mărțișor și colinde: tradițiile Moldovei din patrimoniul UNESCO, douăsprezece feluri de mâncare și sărbătorile anului, lună cu lună.">
+<link rel="stylesheet" href="../assets/css/pages/traditii.css">
+<script type="module" src="../assets/js/pages/traditions.js"></script>
+</head>
+<body data-page="traditii">
+<!-- @header -->
+<a class="skip sr-only-focusable" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap site-header-in">
+    <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text">LINA’S TOUR</span></a>
+    <nav class="nav-plots" aria-label="Meniu principal">
+      <a class="plot" href="../destinatii/" data-nav="destinatii"><span class="crop"></span>Destinații</a>
+      <a class="plot" href="../tururi/" data-nav="tururi"><span class="crop"></span>Tururi</a>
+      <a class="plot" href="../vin/" data-nav="vin"><span class="crop"></span>Drumul vinului</a>
+      <a class="plot" href="../traditii/" data-nav="traditii"><span class="crop"></span>Tradiții</a>
+      <a class="plot" href="../galerie/" data-nav="galerie"><span class="crop"></span>Galerie</a>
+      <a class="plot" href="../despre/" data-nav="despre"><span class="crop"></span>Despre noi</a>
+    </nav>
+    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/"><span class="face lean-r"><span class="btn-label">Rezervă un tur</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu-bands"><span class="menu-btn-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu-bands" id="menu-bands" data-open="false" aria-label="Meniu">
+  <a class="menu-band" href="../destinatii/" data-nav="destinatii">Destinații</a>
+  <a class="menu-band" href="../tururi/" data-nav="tururi">Tururi</a>
+  <a class="menu-band" href="../vin/" data-nav="vin">Drumul vinului</a>
+  <a class="menu-band" href="../traditii/" data-nav="traditii">Tradiții</a>
+  <a class="menu-band" href="../galerie/" data-nav="galerie">Galerie</a>
+  <a class="menu-band" href="../despre/" data-nav="despre">Despre noi</a>
+  <a class="menu-band" href="../contact/" data-nav="contact">Rezervă un tur</a>
+</nav>
+<!-- /@header -->
+<main id="main">
+
+  <!-- ── page head ─────────────────────────────────────────────────────── -->
+  <section class="page-head wrap" aria-labelledby="t-title">
+    <nav class="crumbs" aria-label="Fir de navigare"><a href="../">Acasă</a><span aria-hidden="true">/</span><span aria-current="page">Tradiții și gusturi</span></nav>
+    <div class="mt-2 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
+      <h1 class="page-title" id="t-title">Tradiții și gusturi</h1>
+      <div class="grid min-w-0 gap-7 lg:pb-3">
+        <p class="lede m-0">Ce se țese, se coase, se frământă și se cântă în Moldova: cinci obiceiuri și meșteșuguri în patrimoniul UNESCO, douăsprezece feluri de pus pe masă și un an de sărbători, lună cu lună.</p>
+        <div class="facts" aria-label="Pe scurt">
+          <span class="fact lean-p bg-sun"><b data-drill="5">5</b>elemente UNESCO</span>
+          <span class="fact lean-p bg-sprout"><b data-drill="12">12</b>feluri la masă</span>
+          <span class="fact lean-p bg-stubble"><b data-drill="4">4</b>centre de olărit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── UNESCO ─────────────────────────────────────────────────────────── -->
+  <section class="section pt-6" aria-labelledby="t-unesco">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+        <div class="relative pb-6" data-pass>
+          <p class="eyebrow m-0">Patrimoniu</p>
+          <h2 class="section-title mt-3" id="t-unesco">Ce a intrat în patrimoniul UNESCO</h2>
+        </div>
+        <p class="lede m-0 lg:pb-6">Cinci obiceiuri și meșteșuguri sunt pe Lista reprezentativă a patrimoniului cultural imaterial. Iar un stâlp de cărămidă din nordul țării ține Moldova în Patrimoniul Mondial.</p>
+      </div>
+
+      <ol class="unesco mt-12" role="list" data-unesco>
+        <li class="un-cell pass-l">
+          <article class="un lean-t bg-stubble">
+            <span class="un-rows" aria-hidden="true"></span>
+            <p class="un-year display-wide">2013</p>
+            <h3 class="un-name">Colindatul de ceată bărbătească</h3>
+            <p class="un-line">În Ajunul Crăciunului, cete de flăcăi merg din casă în casă cu colinde, iar gazdele îi răsplătesc cu daruri.</p>
+            <p class="un-kind">Imaterial · cu România</p>
+            <a class="track un-go" href="#calendar"><span class="track-label">În calendar</span><span class="track-run" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="un-cell pass-l">
+          <article class="un lean-t bg-wheat">
+            <span class="un-rows" aria-hidden="true"></span>
+            <p class="un-year display-wide">2016</p>
+            <h3 class="un-name">Tehnicile tradiționale ale scoarțelor</h3>
+            <p class="un-line">Covorul de perete: podoabă, căldură pentru casă și parte din zestrea miresei.</p>
+            <p class="un-kind">Imaterial · cu România</p>
+            <a class="track un-go" href="#scoarta"><span class="track-label">Scoarța</span><span class="track-run" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="un-cell pass-l">
+          <article class="un lean-t bg-sprout">
+            <span class="un-rows" aria-hidden="true"></span>
+            <p class="un-year display-wide">2017</p>
+            <h3 class="un-name">Mărțișorul, obiceiurile de 1 Martie</h3>
+            <p class="un-line">Un șnur roșu și alb, dăruit și purtat până vezi primul pom înflorit, o rândunică sau o barză.</p>
+            <p class="un-kind">Imaterial · cu România, Bulgaria și Macedonia de Nord</p>
+            <a class="track un-go" href="#calendar"><span class="track-label">În calendar</span><span class="track-run" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="un-cell pass-l">
+          <article class="un lean-t bg-field">
+            <span class="un-rows" aria-hidden="true"></span>
+            <p class="un-year display-wide">2022</p>
+            <h3 class="un-name">Arta cămășii cu altiță</h3>
+            <p class="un-line">Bluza albă cusută numai de mână, cu altița pe umăr, un meșteșug al femeilor, dat mai departe în familie.</p>
+            <p class="un-kind">Imaterial · cu România</p>
+            <a class="track un-go" href="#ia"><span class="track-label">Ia cu altiță</span><span class="track-run" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="un-cell pass-l">
+          <article class="un lean-t bg-wheat">
+            <span class="un-rows" aria-hidden="true"></span>
+            <p class="un-year display-wide">2025</p>
+            <h3 class="un-name">Cobza: cunoștințe, abilități și muzică</h3>
+            <p class="un-line">Instrumentul cu coarde în formă de pară care dă ritmul și armonia muzicii populare. Înscrisă pe 10 decembrie 2025.</p>
+            <p class="un-kind">Imaterial · cu România</p>
+            <a class="track un-go" href="#mestesuguri"><span class="track-label">Meșteșuguri</span><span class="track-run" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="un-cell pass-l">
+          <article class="un un-world lean-t bg-forest text-chalk">
+            <span class="un-rows" aria-hidden="true"></span>
+            <p class="un-year display-wide">2005</p>
+            <h3 class="un-name">Arcul Geodezic Struve, punctul „Rudi”</h3>
+            <p class="un-line">Un stâlp de cărămidă măsurat în 1847, unul din cele 34 de puncte ale arcului din 10 țări. Singurul bun al Moldovei în Patrimoniul Mondial.</p>
+            <p class="un-kind">Patrimoniu Mondial</p>
+            <a class="track un-go" href="../destinatii/#rudi"><span class="track-label">Rudi, 190 km</span><span class="track-run" aria-hidden="true"></span></a>
+          </article>
+        </li>
+      </ol>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2 md:gap-10">
+        <p class="un-note m-0"><span class="un-note-mark" aria-hidden="true"></span>Toate cele cinci elemente sunt înscrise împreună cu România; Mărțișorul, și cu Bulgaria și Macedonia de Nord. Obiceiurile nu se opresc la graniță.</p>
+        <p class="un-note m-0"><span class="un-note-mark un-note-wait" aria-hidden="true"></span>Pe Lista indicativă așteaptă: solurile de cernoziom din Stepa Bălțiului (2011), Orheiul Vechi (2017), cramele subterane Cricova și Mileștii Mici (2025) și civilizația Cucuteni-Tripolie (2026).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── scoarța ────────────────────────────────────────────────────────── -->
+  <section class="section bg-field" id="scoarta" aria-labelledby="t-scoarta">
+    <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
+      <div class="min-w-0">
+        <div class="relative pb-6" data-pass>
+          <p class="eyebrow m-0">Meșteșug · UNESCO 2016</p>
+          <h2 class="section-title mt-3" id="t-scoarta">Scoarța</h2>
+        </div>
+        <p class="lede mt-6 mb-8">Covorul de perete al casei moldovenești, țesut ca să țină de cald și ca să spună ceva despre cine l-a țesut.</p>
+        <div class="prose">
+          <p>A fost deopotrivă podoabă și izolație: o scoarță pe perete ținea casa mai caldă. Intra în zestrea miresei, iar la înmormântare simboliza trecerea sufletului.</p>
+          <p>Unele modele arătau din ce loc era țesătoarea. Din 2016, tehnicile tradiționale de țesut scoarțe sunt în patrimoniul UNESCO, împreună cu România.</p>
+          <p>Alături e o scoarță desenată de noi: un pom al vieții la mijloc, trandafiri în trepte de o parte și de alta, chenar de jur împrejur. Se țese rând cu rând, dus-întors, de jos în sus.</p>
+        </div>
+        <button class="hedge hedge-r btn btn-fallow mt-4" type="button" data-weave><span class="face lean-r"><span class="fallow-r"></span><span class="btn-label">Țese alt model</span><span class="band rows-furrow" aria-hidden="true"></span></span></button>
+      </div>
+      <figure class="m-0 grid min-w-0 gap-4">
+        <div class="carpet hedge hedge-4">
+          <canvas class="carpet-cv" data-carpet role="img" aria-label="Scoarță desenată: pe fond verde-negru, un pom al vieții cu flori roșii și galbene la mijloc, câte doi trandafiri în trepte de fiecare parte și un chenar cu romburi."></canvas>
+        </div>
+        <figcaption class="carpet-cap"><span class="hand">rând cu rând, dus-întors</span><span class="hand">Lina</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── ia cu altiță ─────────────────────────────────────────────────── -->
+  <section class="section" id="ia" aria-labelledby="t-ia">
+    <div class="wrap">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+        <div class="min-w-0">
+          <div class="relative pb-6" data-pass>
+            <p class="eyebrow m-0">Meșteșug · UNESCO 2022</p>
+            <h2 class="section-title mt-3" id="t-ia">Ia cu altiță</h2>
+          </div>
+          <div class="prose mt-8">
+            <p>Ia, sau cămașa, e o bluză albă de in, bumbac, cânepă sau borangic, cusută în întregime de mână. Pe umăr are altița, banda de cusătură care îi dă numele.</p>
+            <p>E un meșteșug numai al femeilor și se învață de obicei în familie, de la o generație la alta. Din 2022, arta cămășii cu altiță e în patrimoniul UNESCO, împreună cu România.</p>
+          </div>
+        </div>
+        <figure class="ia-fig m-0 min-w-0">
+          <svg class="ia-svg" viewBox="0 0 400 270" role="img" aria-labelledby="ia-fig-t">
+            <title id="ia-fig-t">Schița unei ii văzute din față, cu altița cusută pe umărul fiecărei mâneci</title>
+            <defs>
+              <pattern id="ia-stitch" width="7" height="7" patternUnits="userSpaceOnUse">
+                <rect class="st-f" x="0.6" y="0.6" width="2.6" height="2.6"/>
+                <rect class="st-f" x="4.1" y="4.1" width="2.6" height="2.6"/>
+                <rect class="st-p" x="4.1" y="0.6" width="2.6" height="2.6"/>
+              </pattern>
+            </defs>
+            <path class="ia-body" d="M170 30 Q200 54 230 30 L262 38 L386 92 L366 148 L268 118 L276 248 L124 248 L132 118 L34 148 L14 92 L138 38 Z"/>
+            <path class="ia-seam" d="M200 52 V110 M132 118 L138 38 M268 118 L262 38"/>
+            <path class="ia-band" fill="url(#ia-stitch)" d="M276.9 44.5 L301.7 55.3 L299.4 127.6 L279.8 121.6 Z M123.1 44.5 L98.3 55.3 L100.6 127.6 L120.2 121.6 Z"/>
+            <path class="ia-lead" d="M300 92 C324 96 336 70 342 42"/>
+            <text class="ia-label" x="352" y="30">altița</text>
+          </svg>
+        </figure>
+      </div>
+
+      <figure class="mx-0 mb-0 mt-14 grid gap-4">
+        <div class="altita pass-l" data-altita>
+          <svg class="altita-svg" viewBox="0 0 1600 19" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><pattern id="altita-unit" x="1.5" y="0" width="18" height="19" patternUnits="userSpaceOnUse"><path class="st-f"/><path class="st-p"/></pattern></defs>
+            <rect width="1600" height="19" fill="url(#altita-unit)"/>
+          </svg>
+        </div>
+        <figcaption class="text-[15px] text-furrow">Un rând de altiță desenat punct cu punct: romburi și cruci, cu un singur accent roșu în mijlocul fiecărui romb.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── la masă ────────────────────────────────────────────────────────── -->
+  <section class="section bg-field" id="masa" aria-labelledby="t-masa">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+        <div class="relative pb-6" data-pass>
+          <p class="eyebrow m-0">Bucătăria</p>
+          <h2 class="section-title mt-3" id="t-masa">La masă</h2>
+        </div>
+        <p class="lede m-0 lg:pb-6">Douăsprezece feluri pe care le găsești în casele și la mesele din sate. Unele sunt de fiecare zi, altele se coc doar de sărbători.</p>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <div class="plots" role="tablist" aria-label="Alege felurile" data-plots data-dish-filter>
+          <button class="plot" type="button" aria-selected="true" aria-controls="dish-grid" data-value="toate"><span class="crop"></span>Toate</button>
+          <button class="plot" type="button" aria-selected="false" aria-controls="dish-grid" data-value="aluat"><span class="crop"></span>Din aluat</button>
+          <button class="plot" type="button" aria-selected="false" aria-controls="dish-grid" data-value="branza"><span class="crop"></span>Cu brânză</button>
+          <button class="plot" type="button" aria-selected="false" aria-controls="dish-grid" data-value="sarbatoare"><span class="crop"></span>De sărbătoare</button>
+        </div>
+        <p class="dish-count m-0" aria-live="polite"><b class="display-wide" data-dish-count>12</b> feluri</p>
+      </div>
+
+      <ul class="dishes mt-6" id="dish-grid" role="list">
+        <li class="dish-cell pass-l" data-kind="branza"><article class="dish lean-r bg-wheat">
+          <span class="dish-no display-wide" aria-hidden="true">01</span><h3 class="dish-name">Mămăligă</h3>
+          <p class="dish-line">Terci vârtos de porumb, răsturnat din oală și tăiat cu ața. Vine cu brânză, smântână, tocănițe sau pește.</p>
+          <span class="band band-on rows-wheat" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind=""><article class="dish lean-r bg-stubble">
+          <span class="dish-no display-wide" aria-hidden="true">02</span><h3 class="dish-name">Zeamă</h3>
+          <p class="dish-line">Supă de găină cu legume, tăiței de casă, zeamă acrită și verdeață, adusă cu ardei iute și smântână.</p>
+          <span class="band band-on rows-stubble" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind="aluat branza"><article class="dish lean-r bg-sprout">
+          <span class="dish-no display-wide" aria-hidden="true">03</span><h3 class="dish-name">Plăcinte</h3>
+          <p class="dish-line">Aluat umplut cu brânză, cartofi, varză, carne, vișine sau dovleac, mâncat de obicei cu smântână.</p>
+          <span class="band band-on rows-sprout" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind=""><article class="dish lean-r bg-wheat">
+          <span class="dish-no display-wide" aria-hidden="true">04</span><h3 class="dish-name">Sarmale</h3>
+          <p class="dish-line">Carne tocată și orez, rulate în foi de varză, proaspete sau murate, ori în foi de viță. Cele moldovenești sunt mai mici decât la vecini.</p>
+          <span class="band band-on rows-wheat" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind=""><article class="dish lean-r bg-stubble">
+          <span class="dish-no display-wide" aria-hidden="true">05</span><h3 class="dish-name">Răcituri</h3>
+          <p class="dish-line">Pasăre sau porc fierte îndelung în zeamă cu mirodenii, care se încheagă la rece. Gustarea tipică a sezonului rece.</p>
+          <span class="band band-on rows-stubble" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind="branza"><article class="dish lean-r bg-sprout">
+          <span class="dish-no display-wide" aria-hidden="true">06</span><h3 class="dish-name">Brânză de oi</h3>
+          <p class="dish-line">Brânză sărată de oaie, feliată sau mărunțită, tovarășa obișnuită a mămăligii.</p>
+          <span class="band band-on rows-sprout" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind="branza"><article class="dish lean-r bg-wheat">
+          <span class="dish-no display-wide" aria-hidden="true">07</span><h3 class="dish-name">Tochitură</h3>
+          <p class="dish-line">Porc și cârnați înăbușiți în grăsimea lor, cu mămăligă, un ou ochi și brânză de oi. Există și varianta cu carne de oaie.</p>
+          <span class="band band-on rows-wheat" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind="aluat branza"><article class="dish lean-r bg-stubble">
+          <span class="dish-no display-wide" aria-hidden="true">08</span><h3 class="dish-name">Colțunași</h3>
+          <p class="dish-line">Găluște din aluat nedospit, umplute cu brânză, cartofi sau vișine.</p>
+          <span class="band band-on rows-stubble" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind="aluat sarbatoare"><article class="dish lean-r bg-sprout">
+          <span class="dish-no display-wide" aria-hidden="true">09</span><h3 class="dish-name">Vărzare</h3>
+          <p class="dish-line">Plăcinte cu varză, coapte și ca mâncare rituală pentru sâmbetele morților, „Moșii”.</p>
+          <span class="band band-on rows-sprout" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind="aluat sarbatoare"><article class="dish lean-r bg-wheat">
+          <span class="dish-no display-wide" aria-hidden="true">10</span><h3 class="dish-name">Colaci</h3>
+          <p class="dish-line">Pâini rituale împletite. Cei mari, cu lână roșie, se dau colindătorilor; alții se duc nașilor după Crăciun și Anul Nou.</p>
+          <span class="band band-on rows-wheat" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind="aluat sarbatoare"><article class="dish lean-r bg-stubble">
+          <span class="dish-no display-wide" aria-hidden="true">11</span><h3 class="dish-name">Pască</h3>
+          <p class="dish-line">Pâinea de Paști, sfințită în noaptea Învierii și mâncată în primele zile de Paști și de Paștele Blajinilor.</p>
+          <span class="band band-on rows-stubble" aria-hidden="true"></span></article></li>
+        <li class="dish-cell pass-l" data-kind="aluat sarbatoare"><article class="dish lean-r bg-sprout">
+          <span class="dish-no display-wide" aria-hidden="true">12</span><h3 class="dish-name">Cozonac</h3>
+          <p class="dish-line">Pâine dulce dospită, cu nuci și stafide, coaptă de Crăciun și de Paști.</p>
+          <span class="band band-on rows-sprout" aria-hidden="true"></span></article></li>
+      </ul>
+
+      <p class="mt-8 mb-0 max-w-[70ch] text-[16px] text-furrow">Și pe lângă ele: murăturile, de la varză, mere și dovlecei la ardei iuți și chiar pepeni, și cușma lui Guguță, clătite cu vișine așezate în straturi cu cremă.</p>
+    </div>
+  </section>
+
+  <!-- ── calendarul anului ──────────────────────────────────────────────── -->
+  <section class="section on-dark" id="calendar" aria-labelledby="t-cal">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+        <div class="relative pb-6" data-pass>
+          <p class="eyebrow m-0">Sărbători și obiceiuri</p>
+          <h2 class="section-title mt-3" id="t-cal">Calendarul anului</h2>
+        </div>
+        <p class="lede m-0 lg:pb-6">Douăsprezece luni, douăsprezece parcele. Alege o lună ca să vezi ce se serbează atunci și ce obiceiuri ies în drum.</p>
+      </div>
+
+      <div class="cal-row mt-12" role="radiogroup" aria-label="Lunile anului" data-plots="radio" data-cal>
+        <button class="plot month m-win" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="0"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Ian</span><span class="sr-only">Ianuarie</span></span><span class="month-days"><b>1</b><b>7–8</b><b>14</b></span></button>
+        <button class="plot month m-win" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="1"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Feb</span><span class="sr-only">Februarie</span></span><span class="month-days"><svg class="ic month-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-snow"/></svg></span></button>
+        <button class="plot month m-spr" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="2"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Mar</span><span class="sr-only">Martie</span></span><span class="month-days"><b>1</b><b>8</b></span></button>
+        <button class="plot month m-spr" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="3"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Apr</span><span class="sr-only">Aprilie</span></span><span class="month-days"><b>Paști</b></span></button>
+        <button class="plot month m-spr" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="4"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Mai</span><span class="sr-only">Mai</span></span><span class="month-days"><b>1</b><b>9</b><b>Paști</b></span></button>
+        <button class="plot month m-sum" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="5"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Iun</span><span class="sr-only">Iunie</span></span><span class="month-days"><b>1</b></span></button>
+        <button class="plot month m-sum" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="6"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Iul</span><span class="sr-only">Iulie</span></span><span class="month-days"><svg class="ic month-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sun"/></svg></span></button>
+        <button class="plot month m-sum" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="7"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Aug</span><span class="sr-only">August</span></span><span class="month-days"><b>27</b><b>31</b></span></button>
+        <button class="plot month m-aut" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="8"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Sep</span><span class="sr-only">Septembrie</span></span><span class="month-days"><svg class="ic month-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-grapes"/></svg></span></button>
+        <button class="plot month m-aut" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="9"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Oct</span><span class="sr-only">Octombrie</span></span><span class="month-days"><svg class="ic month-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-wine"/></svg><b>14</b></span></button>
+        <button class="plot month m-aut" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="10"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Noi</span><span class="sr-only">Noiembrie</span></span><span class="month-days"><svg class="ic month-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-barrel"/></svg></span></button>
+        <button class="plot month m-win" type="button" role="radio" aria-checked="true" tabindex="0" data-value="11"><span class="crop"></span><span class="month-name"><span aria-hidden="true">Dec</span><span class="sr-only">Decembrie</span></span><span class="month-days"><b>24</b><b>25</b><b>31</b></span></button>
+      </div>
+      <p class="cal-legend"><span><i class="cal-key m-win" aria-hidden="true"></i>iarnă</span><span><i class="cal-key m-spr" aria-hidden="true"></i>primăvară</span><span><i class="cal-key m-sum" aria-hidden="true"></i>vară</span><span><i class="cal-key m-aut" aria-hidden="true"></i>toamnă</span><span class="cal-hint">Săgețile stânga-dreapta trec de la o lună la alta.</span></p>
+
+      <div class="cal-panel pass-l" id="cal-panel" aria-live="polite" data-cal-panel>
+        <div class="cal-head">
+          <p class="eyebrow m-0">Iarnă</p>
+          <h3 class="cal-month display">Decembrie</h3>
+        </div>
+        <ul class="cal-list" role="list">
+          <li class="cal-item"><span class="cal-date display-wide">24</span><div class="cal-text"><h4 class="cal-title">Ajunul Crăciunului: colindatul</h4><p>Cete de flăcăi merg din casă în casă cu colinde; gazdele le dau daruri rituale și bani, iar pentru fetele nemăritate se cântă colinde anume. Colindătorii primesc colaci mari, împodobiți cu lână roșie. Copiii umblă cu „Colindeț” și cu „Steaua”.</p><span class="tags"><span class="tag tag-vine lean-p">UNESCO 2013</span></span></div></li>
+          <li class="cal-item"><span class="cal-date display-wide">25</span><div class="cal-text"><h4 class="cal-title">Crăciunul pe stil nou</h4><p>Zi liberă oficială, prin legea din 2013.</p></div></li>
+          <li class="cal-item"><span class="cal-date display-wide">31</span><div class="cal-text"><h4 class="cal-title">Ajunul Anului Nou, de Sfântul Vasile</h4><p>Copiii umblă cu Plugușorul, bărbații cu Plugul mare. Cetele de flăcăi joacă Capra și Ursul la casele gazdelor; mai sunt Căluțul și Malanca.</p></div></li>
+        </ul>
+        <p class="cal-note"><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-snow"/></svg><span>Zăpada e cel mai probabilă din decembrie până în februarie, dar la Chișinău nu e garantată.</span></p>
+      </div>
+      <p class="mt-10 mb-0 max-w-[70ch] text-[15px] text-stubble">Pe lângă acestea, fiecare sat și oraș își are hramul lui, o zi nelucrătoare stabilită de consiliul local.</p>
+    </div>
+  </section>
+
+  <!-- ── meșteșuguri ─────────────────────────────────────────────────────── -->
+  <section class="section" id="mestesuguri" aria-labelledby="t-craft">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+        <div class="relative pb-6" data-pass>
+          <p class="eyebrow m-0">Meșteșuguri</p>
+          <h2 class="section-title mt-3" id="t-craft">Lut, nuiele și coarde</h2>
+        </div>
+        <p class="lede m-0 lg:pb-6">Olarii din patru sate, împletitorii de nuiele și cobza, cel mai nou element moldovenesc din patrimoniul UNESCO.</p>
+      </div>
+
+      <div class="crafts mt-12" data-crafts>
+        <article class="craft-intro lean-t bg-stubble">
+          <p class="eyebrow m-0 text-forest">Olăritul</p>
+          <h3 class="craft-intro-t display-mid">Patru centre cu rădăcini în secolele XV–XVI</h3>
+          <p>Registrul național al patrimoniului imaterial trece patru centre de olărit: Iurceni, Hoginești, Cinișeuți și Țigănești. Un studiu le urmărește pe toate patru până atunci.</p>
+          <div class="craft-fire">
+            <p><b class="craft-fire-n bg-poppy text-chalk lean-p">1</b><span>Vasele roșii se ard o singură dată, în cuptor cu flacără oxidantă.</span></p>
+            <p><b class="craft-fire-n bg-forest text-chalk lean-p">2</b><span>Vasele negre se ard de două ori, în cuptor cu flacără reducătoare.</span></p>
+          </div>
+        </article>
+        <article class="craft lean-t aerial-hover">
+          <span class="aerial aerial-16x9" data-photo="mestesug-iurceni"><canvas data-tile="village" data-seed="104"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <div class="craft-body"><h3 class="craft-name">Iurceni</h3><p class="craft-where">raionul Nisporeni</p><p class="craft-line">Satul în care se ține „Bâlciul Olarilor”, târgul olarilor.</p></div>
+        </article>
+        <article class="craft lean-t aerial-hover">
+          <span class="aerial aerial-16x9" data-photo="mestesug-hoginesti"><canvas data-tile="village" data-seed="211"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <div class="craft-body"><h3 class="craft-name">Hoginești</h3><p class="craft-where">raionul Călărași</p><p class="craft-line">Olarul Vasilii Gonciari ține „Casa Olarului” și duce mai departe meșteșugul familiei, din generație în generație.</p></div>
+        </article>
+        <article class="craft lean-t aerial-hover">
+          <span class="aerial aerial-16x9" data-photo="mestesug-ciniseuti"><canvas data-tile="village" data-seed="318"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <div class="craft-body"><h3 class="craft-name">Cinișeuți</h3><p class="craft-where">raionul Rezina</p><p class="craft-line">Unul dintre cele patru centre de olărit trecute în Registrul național.</p></div>
+        </article>
+        <article class="craft lean-t aerial-hover">
+          <span class="aerial aerial-16x9" data-photo="mestesug-tiganesti"><canvas data-tile="village" data-seed="427"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <div class="craft-body"><h3 class="craft-name">Țigănești</h3><p class="craft-where">raionul Strășeni</p><p class="craft-line">Al patrulea centru confirmat de Registrul național, cu rădăcini în aceleași secole.</p></div>
+        </article>
+      </div>
+
+      <div class="crafts-more mt-[3px]">
+        <article class="craft craft-wide lean-t aerial-hover">
+          <span class="aerial aerial-16x9" data-photo="mestesug-lozie"><canvas data-tile="village" data-seed="536"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <div class="craft-body"><p class="eyebrow m-0">Împletitul în lozie</p><h3 class="craft-name">Coșuri, mobilă și vârșe</h3><p class="craft-line">Din nuiele de salcie se împletesc mobilă, coșuri și vârșe de pescuit. Registrul național trece centre de împletit în raioanele Soroca, Telenești și Ștefan Vodă.</p></div>
+        </article>
+        <article class="craft craft-wide lean-t aerial-hover">
+          <span class="aerial aerial-16x9" data-photo="mestesug-cobza"><canvas data-tile="village" data-seed="645"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <div class="craft-body"><p class="eyebrow m-0">Muzică · UNESCO 2025</p><h3 class="craft-name">Cobza</h3><p class="craft-line">Instrument cu coarde în formă de pară, cu gâtul scurt și cutia de lemn, care dă ritmul și armonia în muzica populară. Înscrisă în patrimoniul UNESCO pe 10 decembrie 2025, împreună cu România.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── pe drum: tururile care trec prin sate ─────────────────────────── -->
+  <section class="section on-dark trad-tours" aria-labelledby="t-tours">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end">
+        <div class="relative pb-6" data-pass>
+          <p class="eyebrow m-0">Pe drum</p>
+          <h2 class="section-title mt-3" id="t-tours">Tradițiile se văd cel mai bine la fața locului</h2>
+        </div>
+        <p class="lede m-0 lg:pb-6">În casa-muzeu din Butuceni, streașina stă pe stâlpi de piatră cu capitelurile sculptate în coarne de berbec. La Comrat, în Găgăuzia, se vorbesc trei limbi oficiale. În ambele locuri ne oprim și la masă.</p>
+      </div>
+
+      <div class="mt-12 grid gap-7 lg:grid-cols-2">
+        <article class="tour-card hedge hedge-r hedge-4 text-forest">
+          <div class="face lean-r"><span class="fallow-r"></span>
+            <span class="tour-pic aerial"><canvas data-tile="route" data-seed="31"></canvas></span>
+            <div class="tour-body">
+              <h3 class="tour-name">Orheiul Vechi și Butuceni</h3>
+              <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">9 ore</span><span class="tag tag-stubble lean-p">grup de cel mult 12</span></span>
+              <p class="tour-inc">Mănăstirea săpată în stâncă deasupra Răutului, satul Butuceni cu porțile lui vechi și un prânz într-o gospodărie.</p>
+              <p class="tour-when">Plecare: duminica</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b>85 €</b><span>de persoană</span></p>
+                <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=orheiul-vechi-si-butuceni"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+              </div>
+              <a class="track text-forest" href="../tururi/orheiul-vechi-si-butuceni/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="tour-card hedge hedge-r hedge-4 text-forest">
+          <div class="face lean-r"><span class="fallow-r"></span>
+            <span class="tour-pic aerial"><canvas data-tile="route" data-seed="95"></canvas></span>
+            <div class="tour-body">
+              <h3 class="tour-name">Spre sud: Manuc Bei și Comrat</h3>
+              <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">10 ore</span><span class="tag tag-stubble lean-p">grup de cel mult 12</span></span>
+              <p class="tour-inc">Palatul lui Manuc Bei de la Hâncești și o zi la Comrat, în Găgăuzia, cu limba, bucătăria și catedrala ei.</p>
+              <p class="tour-when">Plecare: vinerea, din aprilie până în octombrie</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b>85 €</b><span>de persoană</span></p>
+                <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=comrat-si-manuc-bei"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+              </div>
+              <a class="track text-forest" href="../tururi/comrat-si-manuc-bei/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="tour-card hedge hedge-r hedge-4 text-forest">
+          <div class="face lean-r"><span class="fallow-r"></span>
+            <span class="tour-pic aerial"><canvas data-tile="route" data-seed="7"></canvas></span>
+            <div class="tour-body">
+              <h3 class="tour-name">Moldova în 4 zile</h3>
+              <span class="tags"><span class="tag tag-stubble lean-p">4 zile, 3 nopți</span><span class="tag tag-stubble lean-p">grup de cel mult 10</span></span>
+              <p class="tour-inc">Vinul de sub pământ, mănăstirile din stâncă, cetatea de pe Nistru și castelul din vii, cu trei nopți la pensiuni de familie.</p>
+              <p class="tour-when">Plecare: joia</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b>590 €</b><span>de persoană</span></p>
+                <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=moldova-in-4-zile"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+              </div>
+              <a class="track text-forest" href="../tururi/moldova-in-4-zile/"><span class="track-label">Vezi zilele pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="tour-card hedge hedge-r hedge-4 text-forest">
+          <div class="face lean-r"><span class="fallow-r"></span>
+            <span class="tour-pic aerial"><canvas data-tile="route" data-seed="19"></canvas></span>
+            <div class="tour-body">
+              <h3 class="tour-name">Prutul de Jos: pelicanii de la Beleu</h3>
+              <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">13 ore</span><span class="tag tag-stubble lean-p">grup de cel mult 10</span></span>
+              <p class="tour-inc">O zi spre sud, la lacul rămas din limanul Dunării, unde se adună pelicanii, cu prânz găgăuz la Comrat la întoarcere.</p>
+              <p class="tour-when">Plecare: sâmbăta, în aprilie, mai, septembrie și octombrie</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b>110 €</b><span>de persoană</span></p>
+                <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=prutul-de-jos"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+              </div>
+              <a class="track text-forest" href="../tururi/prutul-de-jos/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <a class="hedge hedge-r hedge-chalk btn btn-sun" href="../tururi/"><span class="face lean-r"><span class="btn-label">Toate cele 12 tururi</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+        <a class="track" href="../contact/"><span class="track-label">Vrei un sat anume? Scrie-ne</span><span class="track-run" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @footer -->
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 pt-20 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div class="grid content-start gap-5">
+      <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text text-chalk">LINA’S TOUR</span></a>
+      <p class="m-0 max-w-[36ch] text-[15px] leading-relaxed text-stubble">Tururi ghidate prin Republica Moldova, în grupuri mici, din Chișinău. Crame, mănăstiri în stâncă, cetăți și sate, cu oameni care le știu pe dinăuntru.</p>
+      <p class="live m-0"><span class="live-sun" aria-hidden="true"></span>Acum la Chișinău · <b data-live="time">14:32</b> · <span data-live="sun">apune la 16:15</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Destinații</h2>
+      <ul class="footer-list">
+        <li><a href="../destinatii/#orheiul-vechi">Orheiul Vechi</a></li>
+        <li><a href="../destinatii/#cricova">Cricova</a></li>
+        <li><a href="../destinatii/#cetatea-soroca">Cetatea Soroca</a></li>
+        <li><a href="../destinatii/#milestii-mici">Mileștii Mici</a></li>
+        <li><a href="../destinatii/#capriana">Mănăstirea Căpriana</a></li>
+        <li><a href="../destinatii/">Toate cele 24</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Tururi</h2>
+      <ul class="footer-list">
+        <li><a href="../tururi/drumul-vinului/">Drumul vinului</a></li>
+        <li><a href="../tururi/orheiul-vechi-si-butuceni/">Orheiul Vechi și Butuceni</a></li>
+        <li><a href="../tururi/nordul-cetatilor/">Nordul cetăților: Soroca</a></li>
+        <li><a href="../tururi/moldova-in-4-zile/">Moldova în 4 zile</a></li>
+        <li><a href="../tururi/">Toate tururile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Lina’s Tour</h2>
+      <ul class="footer-list">
+        <li><a href="../despre/">Despre noi</a></li>
+        <li><a href="../ghid/">Ghid practic</a></li>
+        <li><a href="../traditii/">Tradiții și gusturi</a></li>
+        <li><a href="../galerie/">Galerie</a></li>
+        <li><a href="../contact/">Contact și rezervare</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-chalk/15 py-6 text-[14px] text-stubble">
+    <span>© <span data-year>2026</span> Lina’s Tour · Chișinău, Republica Moldova</span>
+    <a href="../termeni/">Termeni și condiții</a>
+    <a href="../confidentialitate/">Confidențialitate</a>
+    <a href="../cookie-uri/">Cookie-uri</a>
+  </div>
+</footer>
+<div class="cookie on-dark" role="dialog" aria-modal="false" aria-labelledby="cookie-h" hidden>
+  <h2 class="m-0 font-display text-[20px] font-extrabold" id="cookie-h" style="font-variation-settings:'wdth' 115">Folosim cookie-uri puține</h2>
+  <p>Doar cele necesare ca site-ul să funcționeze și, dacă ești de acord, cele care țin minte preferințele tale și ne arată ce pagini se citesc. Detalii în <a href="../cookie-uri/">politica de cookie-uri</a>.</p>
+  <div id="cookie-prefs" class="grid gap-3" hidden>
+    <div class="check-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ck-nec-l" disabled><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true" style="transform:translateX(32px) rotate(183deg)"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-nec-l">Necesare, mereu active</span></div>
+    <div class="check-row"><button class="switch" id="ck-pref" type="button" role="switch" aria-checked="false" aria-labelledby="ck-pref-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-pref-l">Preferințe</span></div>
+    <div class="check-row"><button class="switch" id="ck-stat" type="button" role="switch" aria-checked="false" aria-labelledby="ck-stat-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-stat-l">Statistici de vizitare</span></div>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button class="hedge hedge-chalk hedge-r btn btn-sun btn-sm" type="button" data-consent="all"><span class="face lean-r"><span class="btn-label">Accept toate</span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+    <button class="hedge hedge-chalk hedge-r btn btn-chalk btn-sm" type="button" data-consent="none"><span class="face lean-r"><span class="btn-label">Doar necesare</span><span class="band rows-stubble" aria-hidden="true"></span></span></button>
+    <button class="track" type="button" data-consent="manage" aria-expanded="false" aria-controls="cookie-prefs"><span class="track-label">Aleg eu</span><span class="track-run" aria-hidden="true"></span></button>
+    <button class="track" type="button" data-consent="save"><span class="track-label">Salvează alegerea</span><span class="track-run" aria-hidden="true"></span></button>
+  </div>
+</div>
+<!-- /@footer -->
+</body>
+</html>

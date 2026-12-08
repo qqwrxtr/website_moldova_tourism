@@ -1,0 +1,40 @@
+/* Acasă: the home page. Only what the shared components do not already give. */
+@layer components {
+  /* hero title: about 48 → 104 px, tight leading; narrower cut on small phones */
+  .hero-title { font-size: clamp(48px, 6.6vw, 104px); line-height: .9; }
+  @media (max-width: 420px) { .hero-title { font-variation-settings: "wdth" 106; } }
+
+  /* the land: a chalk parcel; the still is the painted land laid back like the board */
+  .land-stage { height: 320px; background: var(--c-chalk); }
+  @media (min-width: 640px) { .land-stage { height: 440px; } }
+  @media (min-width: 1024px) { .land-stage { height: 580px; } }
+  .land-still { overflow: hidden; perspective: 620px; perspective-origin: 50% 8%; }
+  .land-still canvas { position: absolute; left: -32%; bottom: -4%; width: 164%; height: auto; aspect-ratio: 1; transform-origin: 50% 100%; transform: rotateX(54deg); }
+
+  /* the dioramas: a chalk sheet on the forest band, about 5:4 */
+  .model-stage { aspect-ratio: 5 / 4; background: var(--c-chalk); }
+  .model-hint { display: flex; align-items: center; gap: 10px; font: 600 14px/1.4 var(--f-text); color: var(--c-stubble); }
+  .model-hint .ic { font-size: 18px; color: var(--c-wheat); }
+
+  /* four seasons: one parcel each, in its crop colour, rows in a band at the foot */
+  .season { position: relative; isolation: isolate; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; min-width: 0; padding: 34px 22px 40px; color: var(--c-forest); }
+  .season > :not(.fallow-t, .band) { position: relative; }
+  .season-spring { background: var(--c-sprout); }
+  .season-summer { background: var(--c-sun); }
+  .season-autumn { background: var(--c-wheat); }
+  .season-winter { background: var(--c-forest); }
+  .season-months { margin: 0; font: 700 13px/1.4 var(--f-text); letter-spacing: .12em; text-transform: uppercase; }
+  .season-name { margin: 0; font: 900 clamp(28px, 2.6vw, 38px)/1 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.01em; }
+  .season-text { margin: 0 0 6px; font: 400 15px/1.55 var(--f-text); }
+  .season .track { justify-self: start; align-self: end; }
+  .season .band { height: 14px; }
+  @media (min-width: 1024px) { .season { min-height: 360px; padding: 40px 28px 44px; } }
+
+  /* a day with us */
+  .seats-label { font: 500 15px/1.4 var(--f-text); color: var(--c-furrow); }
+  .seats-label b { font: 900 20px/1 var(--f-display); font-variation-settings: "wdth" 150; color: var(--c-forest); }
+  .on-dark .seats-field { height: 64px; }
+
+  /* closing band */
+  .closing-title { font-size: clamp(36px, 5.4vw, 80px); line-height: .95; }
+}

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ro" data-root="">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8EE">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&family=Playwrite+RO:wght@100..400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@theme inline {
+  --color-*: initial;
+  --color-chalk: var(--c-chalk);
+  --color-stubble: var(--c-stubble);
+  --color-wheat: var(--c-wheat);
+  --color-sun: var(--c-sun);
+  --color-sprout: var(--c-sprout);
+  --color-vine: var(--c-vine);
+  --color-forest: var(--c-forest);
+  --color-furrow: var(--c-furrow);
+  --color-poppy: var(--c-poppy);
+  --color-field: var(--c-field);
+  --font-sans: var(--f-text);
+  --font-display: var(--f-display);
+  --font-hand: var(--f-hand);
+}
+</style>
+<script type="module" src="assets/js/site.js"></script>
+<!-- /@head -->
+<title>Lina’s Tour · Tururi ghidate în Republica Moldova</title>
+<meta name="description" content="Tururi ghidate în grupuri mici prin Republica Moldova, din Chișinău: crame săpate în calcar, mănăstiri în stâncă, cetăți pe Nistru și sate vechi.">
+<link rel="stylesheet" href="assets/css/pages/acasa.css">
+<script type="module" src="assets/js/pages/home.js"></script>
+</head>
+<body data-page="acasa">
+<!-- @header -->
+<a class="skip sr-only-focusable" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap site-header-in">
+    <a class="lockup" href="./" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text">LINA’S TOUR</span></a>
+    <nav class="nav-plots" aria-label="Meniu principal">
+      <a class="plot" href="destinatii/" data-nav="destinatii"><span class="crop"></span>Destinații</a>
+      <a class="plot" href="tururi/" data-nav="tururi"><span class="crop"></span>Tururi</a>
+      <a class="plot" href="vin/" data-nav="vin"><span class="crop"></span>Drumul vinului</a>
+      <a class="plot" href="traditii/" data-nav="traditii"><span class="crop"></span>Tradiții</a>
+      <a class="plot" href="galerie/" data-nav="galerie"><span class="crop"></span>Galerie</a>
+      <a class="plot" href="despre/" data-nav="despre"><span class="crop"></span>Despre noi</a>
+    </nav>
+    <a class="hedge hedge-r btn btn-sun btn-sm" href="contact/"><span class="face lean-r"><span class="btn-label">Rezervă un tur</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu-bands"><span class="menu-btn-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu-bands" id="menu-bands" data-open="false" aria-label="Meniu">
+  <a class="menu-band" href="destinatii/" data-nav="destinatii">Destinații</a>
+  <a class="menu-band" href="tururi/" data-nav="tururi">Tururi</a>
+  <a class="menu-band" href="vin/" data-nav="vin">Drumul vinului</a>
+  <a class="menu-band" href="traditii/" data-nav="traditii">Tradiții</a>
+  <a class="menu-band" href="galerie/" data-nav="galerie">Galerie</a>
+  <a class="menu-band" href="despre/" data-nav="despre">Despre noi</a>
+  <a class="menu-band" href="contact/" data-nav="contact">Rezervă un tur</a>
+</nav>
+<!-- /@header -->
+<main id="main">
+
+  <!-- 1 · hero: the land from above -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap grid items-start gap-10 pt-8 pb-16 sm:pt-12 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] lg:gap-14 lg:pt-16 lg:pb-24">
+      <div class="min-w-0 lg:pt-6">
+        <p class="eyebrow m-0">Tururi ghidate · Republica Moldova</p>
+        <h1 class="display hero-title mt-5 mb-0" id="hero-title">Moldova, brazdă cu brazdă.</h1>
+        <p class="lede mt-6 mb-0">Crame săpate în calcar, mănăstiri în stâncă, sate cu porți deschise. Te luăm din Chișinău dimineața și te aducem înapoi seara, cu povești de dus acasă.</p>
+        <div class="mt-8 flex flex-wrap gap-x-5 gap-y-4">
+          <a class="hedge hedge-r btn btn-sun" href="tururi/"><span class="face lean-r"><span class="btn-label">Vezi tururile</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+          <a class="hedge hedge-r btn btn-fallow" href="destinatii/#harta"><span class="face lean-r"><span class="fallow-r"></span><span class="btn-label">Harta destinațiilor</span><span class="band rows-furrow" aria-hidden="true"></span></span></a>
+        </div>
+        <p class="facts mt-9 mb-0" id="hero-facts">
+          <span class="fact bg-sun lean-p"><b>24</b> de destinații</span>
+          <span class="fact bg-sprout lean-p"><b>12</b> tururi</span>
+          <span class="fact bg-stubble lean-p">din <b>2016</b></span>
+        </p>
+        <p class="live mt-6 mb-0"><span class="live-sun" aria-hidden="true"></span><span>Acum în Chișinău</span><span aria-hidden="true">·</span><b data-live="time">–</b><span aria-hidden="true">·</span><span>soarele <span data-live="sun">–</span></span></p>
+      </div>
+      <div class="min-w-0">
+        <div class="hedge hedge-t hedge-4 flex w-full">
+          <div class="face lean-t s3 land-stage" id="land-stage" role="img" aria-label="Câmpurile Moldovei văzute de sus: fâșii de grâu, floarea-soarelui și vie, un drum de câmp cu nuci și un râu.">
+            <div class="s3-fallback land-still"><canvas width="800" height="800"></canvas></div>
+          </div>
+        </div>
+        <div class="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div class="plots" role="tablist" aria-label="Anotimpul de pe hartă" data-plots id="season-plots">
+            <button class="plot" type="button" aria-selected="false" data-value="spring"><span class="crop"></span>Primăvară</button>
+            <button class="plot" type="button" aria-selected="true" data-value="summer"><span class="crop"></span>Vară</button>
+            <button class="plot" type="button" aria-selected="false" data-value="autumn"><span class="crop"></span>Toamnă</button>
+            <button class="plot" type="button" aria-selected="false" data-value="winter"><span class="crop"></span>Iarnă</button>
+          </div>
+          <button class="track" type="button" id="season-now"><span class="track-label">Acum în Moldova: <span data-live="season">iarnă</span></span><span class="track-run" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · where we go -->
+  <section class="section pt-0" aria-labelledby="where-title">
+    <div class="wrap">
+      <div class="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div class="relative pb-6" data-pass><h2 class="section-title" id="where-title">Unde mergem</h2></div>
+        <p class="lede m-0 pb-6">Douăzeci și patru de locuri, toate cu plecare din Chișinău: crame sub pământ, mănăstiri în stâncă, o cetate rotundă pe Nistru, păduri și sate de piatră. Începe cu aceste șase.</p>
+      </div>
+      <div class="mt-8 grid gap-[3px] sm:grid-cols-2 lg:grid-cols-3">
+        <a class="dest-card lean-t" href="destinatii/#orheiul-vechi">
+          <span class="aerial aerial-4x3" data-photo="orheiul-vechi"><canvas data-tile="orhei" data-seed="31"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <span class="dest-body"><span class="dest-name">Orheiul Vechi</span><span class="dest-km">55&nbsp;km din Chișinău</span><span class="dest-line">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</span><span class="tag tag-forest lean-p">Cetăți și monumente</span></span>
+        </a>
+        <a class="dest-card lean-t" href="destinatii/#cricova">
+          <span class="aerial aerial-4x3" data-photo="cricova"><canvas data-tile="cricova" data-seed="12"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <span class="dest-body"><span class="dest-name">Cricova</span><span class="dest-km">15&nbsp;km din Chișinău</span><span class="dest-line">Un oraș sub pământ: peste 120&nbsp;km de galerii, cu străzi numite după vinuri.</span><span class="tag tag-vine lean-p">Vin</span></span>
+        </a>
+        <a class="dest-card lean-t" href="destinatii/#cetatea-soroca">
+          <span class="aerial aerial-4x3" data-photo="cetatea-soroca"><canvas data-tile="soroca" data-seed="57"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <span class="dest-body"><span class="dest-name">Cetatea Soroca</span><span class="dest-km">155&nbsp;km din Chișinău</span><span class="dest-line">Cetate rotundă de piatră pe malul Nistrului, ridicată între 1543 și 1546.</span><span class="tag tag-forest lean-p">Cetăți și monumente</span></span>
+        </a>
+        <a class="dest-card lean-t" href="destinatii/#milestii-mici">
+          <span class="aerial aerial-4x3" data-photo="milestii-mici"><canvas data-tile="cricova" data-seed="22"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <span class="dest-body"><span class="dest-name">Mileștii Mici</span><span class="dest-km">15&nbsp;km din Chișinău</span><span class="dest-line">Cea mai mare colecție de vinuri din lume, în Cartea Recordurilor din 2005.</span><span class="tag tag-vine lean-p">Vin</span></span>
+        </a>
+        <a class="dest-card lean-t" href="destinatii/#capriana">
+          <span class="aerial aerial-4x3" data-photo="capriana"><canvas data-tile="church" data-seed="61"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <span class="dest-body"><span class="dest-name">Mănăstirea Căpriana</span><span class="dest-km">35&nbsp;km din Chișinău</span><span class="dest-line">Una dintre cele mai vechi mănăstiri ale Moldovei, atestată la 1429, în inima Codrilor.</span><span class="tag tag-wheat lean-p">Mănăstiri</span></span>
+        </a>
+        <a class="dest-card lean-t" href="destinatii/#saharna">
+          <span class="aerial aerial-4x3" data-photo="saharna"><canvas data-tile="gorge" data-seed="29"></canvas><span class="cloud" aria-hidden="true"></span></span>
+          <span class="dest-body"><span class="dest-name">Mănăstirea Saharna</span><span class="dest-km">100&nbsp;km din Chișinău</span><span class="dest-line">Mănăstire într-un defileu, cu un pârâu care cade în trepte spre Nistru.</span><span class="tag tag-wheat lean-p">Mănăstiri</span></span>
+        </a>
+      </div>
+      <p class="mt-10 mb-0"><a class="track" href="destinatii/"><span class="track-label">Toate cele 24 de destinații</span><span class="track-run" aria-hidden="true"></span></a></p>
+    </div>
+  </section>
+
+  <!-- 3 · landmarks as survey models -->
+  <section class="section on-dark" aria-labelledby="models-title">
+    <div class="wrap">
+      <div class="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div class="relative pb-6" data-pass><h2 class="section-title" id="models-title">Locuri în 3D</h2><span class="band rows-vine" aria-hidden="true"></span></div>
+        <p class="lede m-0 pb-6">Șase locuri din drumurile noastre, ridicate ca machete pe o felie de pământ. Alege unul sau las-o să se învârtă singură.</p>
+      </div>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-16">
+        <div class="min-w-0">
+          <div class="hedge hedge-t hedge-4 flex w-full">
+            <div class="face lean-t s3 s3-grab model-stage" id="model-stage" role="img" aria-label="Macheta locului ales, pe un soclu de pământ, care se rotește încet.">
+              <div class="s3-fallback"><span class="aerial absolute inset-0"><canvas data-tile="soroca"></canvas></span></div>
+            </div>
+          </div>
+          <p class="model-hint mt-4 mb-0"><svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-rotate"/></svg>Trage stânga-dreapta ca să rotești macheta.</p>
+          <div class="plots mt-6" role="tablist" aria-label="Macheta" data-plots id="model-plots">
+            <button class="plot" type="button" aria-selected="true" data-value="soroca" aria-controls="model-info"><span class="crop"></span>Cetatea Soroca</button>
+            <button class="plot" type="button" aria-selected="false" data-value="orhei" aria-controls="model-info"><span class="crop"></span>Orheiul Vechi</button>
+            <button class="plot" type="button" aria-selected="false" data-value="cricova" aria-controls="model-info"><span class="crop"></span>Cricova</button>
+            <button class="plot" type="button" aria-selected="false" data-value="capriana" aria-controls="model-info"><span class="crop"></span>Căpriana</button>
+            <button class="plot" type="button" aria-selected="false" data-value="mimi" aria-controls="model-info"><span class="crop"></span>Castel Mimi</button>
+            <button class="plot" type="button" aria-selected="false" data-value="lumanarea" aria-controls="model-info"><span class="crop"></span>Lumânarea</button>
+          </div>
+        </div>
+        <div class="min-w-0 lg:pt-4">
+          <div class="pass-l grid gap-5" id="model-info">
+            <p class="eyebrow m-0" id="model-km">155&nbsp;km din Chișinău</p>
+            <h3 class="display-mid m-0 text-[clamp(30px,3.2vw,44px)] leading-[1.02]" id="model-name">Cetatea Soroca</h3>
+            <div class="diorama-dims" id="model-dims"><span class="tag tag-wheat lean-p">Ø&nbsp;37,5&nbsp;m</span><span class="tag tag-wheat lean-p">5 turnuri</span><span class="tag tag-wheat lean-p">ziduri de 3&nbsp;m</span></div>
+            <p class="m-0 max-w-[52ch] text-[17px] leading-[1.6] text-chalk/85" id="model-story">Cetatea păzea unul dintre puținele vaduri ale Nistrului, într-un lanț de cetăți care mai cuprindea Hotinul, Orheiul, Tighina și Cetatea Albă. Sub temeliile de piatră, arheologii au găsit urmele unei cetăți mai vechi, de lemn și pământ.</p>
+            <p class="m-0"><a class="track" id="model-link" href="destinatii/#cetatea-soroca"><span class="track-label">Despre Cetatea Soroca</span><span class="track-run" aria-hidden="true"></span></a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · signature tours -->
+  <section class="section" aria-labelledby="tours-title">
+    <div class="wrap">
+      <div class="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div class="relative pb-6" data-pass><h2 class="section-title" id="tours-title">Tururi semnătură</h2></div>
+        <p class="lede m-0 pb-6">O zi întreagă, cu duba, în grup de cel mult 12. Ghidul vorbește română, rusă sau engleză, iar prânzul e inclus.</p>
+      </div>
+      <div class="mt-10 grid gap-7 lg:grid-cols-2">
+        <article class="tour-card hedge hedge-r hedge-4 lg:col-span-2" aria-labelledby="tc-vin">
+          <div class="face lean-r">
+            <span class="fallow-r"></span>
+            <span class="tour-pic aerial"><canvas data-tile="route" data-seed="84"></canvas></span>
+            <div class="tour-body">
+              <h3 class="tour-name" id="tc-vin">Drumul vinului: Cricova și Mileștii Mici</h3>
+              <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">8 ore</span><span class="tag tag-stubble lean-p">sâmbăta</span></span>
+              <p class="tour-inc">Două orașe de vin sub pământ într-o singură zi: galeriile Cricovei, străbătute cu trenulețul electric, și Colecția de Aur de la Mileștii Mici.</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b class="display-wide">115&nbsp;€</b><span>de persoană</span></p>
+                <div class="grid justify-items-start gap-3">
+                  <a class="hedge hedge-r btn btn-sun" href="contact/?tur=drumul-vinului"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  <a class="track" href="tururi/drumul-vinului/"><span class="track-label">Programul zilei</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="tour-card hedge hedge-r hedge-4" aria-labelledby="tc-orhei">
+          <div class="face lean-r">
+            <span class="fallow-r"></span>
+            <span class="tour-pic aerial"><canvas data-tile="route" data-seed="31"></canvas></span>
+            <div class="tour-body">
+              <h3 class="tour-name" id="tc-orhei">Orheiul Vechi și Butuceni</h3>
+              <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">9 ore</span><span class="tag tag-stubble lean-p">duminica</span></span>
+              <p class="tour-inc">Mănăstirea săpată în stâncă deasupra Răutului, satul Butuceni cu porțile lui vechi și un prânz într-o gospodărie.</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b class="display-wide">85&nbsp;€</b><span>de persoană</span></p>
+                <div class="grid justify-items-start gap-3">
+                  <a class="hedge hedge-r btn btn-sun" href="contact/?tur=orheiul-vechi-si-butuceni"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  <a class="track" href="tururi/orheiul-vechi-si-butuceni/"><span class="track-label">Programul zilei</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="tour-card hedge hedge-r hedge-4" aria-labelledby="tc-nord">
+          <div class="face lean-r">
+            <span class="fallow-r"></span>
+            <span class="tour-pic aerial"><canvas data-tile="route" data-seed="57"></canvas></span>
+            <div class="tour-body">
+              <h3 class="tour-name" id="tc-nord">Nordul cetăților: Soroca</h3>
+              <span class="tags"><span class="tag tag-stubble lean-p">1 zi</span><span class="tag tag-stubble lean-p">12 ore</span><span class="tag tag-stubble lean-p">sâmbăta</span></span>
+              <p class="tour-inc">Cetatea rotundă de piatră de pe Nistru, Lumânarea Recunoștinței deasupra orașului și o oprire la Saharna pe drum. Plecăm o dată la două săptămâni.</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b class="display-wide">95&nbsp;€</b><span>de persoană</span></p>
+                <div class="grid justify-items-start gap-3">
+                  <a class="hedge hedge-r btn btn-sun" href="contact/?tur=nordul-cetatilor"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+                  <a class="track" href="tururi/nordul-cetatilor/"><span class="track-label">Programul zilei</span><span class="track-run" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="mt-10 mb-0"><a class="track" href="tururi/"><span class="track-label">Toate cele 12 tururi</span><span class="track-run" aria-hidden="true"></span></a></p>
+    </div>
+  </section>
+
+  <!-- 5 · four seasons -->
+  <section class="section pt-0" aria-labelledby="seasons-title">
+    <div class="wrap">
+      <div class="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div class="relative pb-6" data-pass><h2 class="section-title" id="seasons-title">Moldova în patru anotimpuri</h2></div>
+        <p class="lede m-0 pb-6">Cramele țin aceeași răcoare tot anul. Restul țării se schimbă de la o lună la alta: iată ce e mai bun în fiecare anotimp.</p>
+      </div>
+      <div class="seasons mt-10 grid grid-cols-1 gap-[3px] min-[360px]:grid-cols-2 lg:grid-cols-4" id="seasons">
+        <article class="season season-spring lean-t" aria-labelledby="se-spring">
+          <p class="season-months">Martie – mai</p>
+          <h3 class="season-name" id="se-spring">Primăvara</h3>
+          <p class="season-text">Pe 1 martie se poartă mărțișorul, până la primul copac înflorit. În Codri, aprilie–iunie e vremea florilor de pădure, iar pe lacul Beleu trec păsările în migrație.</p>
+          <button class="track season-go" type="button" data-season-go="spring"><span class="track-label">Vezi pământul în primăvară</span><span class="track-run" aria-hidden="true"></span></button>
+          <span class="band band-on rows-sprout" aria-hidden="true"></span>
+        </article>
+        <article class="season season-summer lean-t" aria-labelledby="se-summer">
+          <p class="season-months">Iunie – august</p>
+          <h3 class="season-name" id="se-summer">Vara</h3>
+          <p class="season-text">În iulie, media maximelor e de 28,4&nbsp;°C; sub pământ, la Cricova, sunt între 10 și 14&nbsp;°C. Pe 27 august e Ziua Independenței, pe 31 august, Ziua Limbii Române.</p>
+          <button class="track season-go" type="button" data-season-go="summer"><span class="track-label">Vezi pământul în vară</span><span class="track-run" aria-hidden="true"></span></button>
+          <span class="band band-on rows-sown" aria-hidden="true"></span>
+        </article>
+        <article class="season season-autumn lean-t" aria-labelledby="se-autumn">
+          <p class="season-months">Septembrie – noiembrie</p>
+          <h3 class="season-name" id="se-autumn">Toamna</h3>
+          <p class="season-text">Culesul viilor, în septembrie și octombrie. În primul weekend din octombrie, Ziua Națională a Vinului; pe 14 octombrie, Hramul Chișinăului.</p>
+          <button class="track season-go" type="button" data-season-go="autumn"><span class="track-label">Vezi pământul în toamnă</span><span class="track-run" aria-hidden="true"></span></button>
+          <span class="band band-on rows-wheat" aria-hidden="true"></span>
+        </article>
+        <article class="season season-winter lean-t" aria-labelledby="se-winter">
+          <span class="fallow-t"></span>
+          <p class="season-months">Decembrie – februarie</p>
+          <h3 class="season-name" id="se-winter">Iarna</h3>
+          <p class="season-text">Crăciunul, pe 25 decembrie și pe 7–8 ianuarie, cu colindători din casă în casă. Zăpada e cel mai probabilă între decembrie și februarie, dar la Chișinău nu e sigură.</p>
+          <button class="track season-go" type="button" data-season-go="winter"><span class="track-label">Vezi pământul în iarnă</span><span class="track-run" aria-hidden="true"></span></button>
+          <span class="band band-on rows-stubble" aria-hidden="true"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · a day with us -->
+  <section class="section pt-0" aria-labelledby="day-title">
+    <div class="wrap">
+      <div class="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div class="relative pb-6" data-pass><h2 class="section-title" id="day-title">O zi cu noi</h2></div>
+        <p class="lede m-0 pb-6">Sâmbăta, pe Drumul vinului. Te luăm de la hotel la 08:30 și ești înapoi în Chișinău la 17:30, cu două crame, două degustări și un prânz moldovenesc la mijloc.</p>
+      </div>
+      <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div class="min-w-0">
+          <p class="eyebrow mt-0 mb-6">Drumul vinului · ora 11:00</p>
+          <ol class="itinerary" id="day-itinerary">
+            <li><svg class="post" aria-hidden="true"><use href="assets/icons/sprite.svg#post"/></svg><span class="itin-time">08:30</span><span class="itin-text">Te luăm de la hotel</span></li>
+            <li><svg class="post" aria-hidden="true"><use href="assets/icons/sprite.svg#post"/></svg><span class="itin-time">09:15</span><span class="itin-text">Cricova: cu trenulețul electric prin galerii</span></li>
+            <li data-now="true" aria-current="step"><svg class="van" aria-hidden="true"><use href="assets/icons/sprite.svg#van-top"/></svg><svg class="post" aria-hidden="true"><use href="assets/icons/sprite.svg#post-now"/></svg><span class="itin-time">11:00</span><span class="itin-text">Degustare: patru vinuri și un spumant</span></li>
+            <li><svg class="post" aria-hidden="true"><use href="assets/icons/sprite.svg#post"/></svg><span class="itin-time">13:00</span><span class="itin-text">Prânz moldovenesc: zeamă, plăcinte, sarmale</span></li>
+            <li><svg class="post" aria-hidden="true"><use href="assets/icons/sprite.svg#post"/></svg><span class="itin-time">15:00</span><span class="itin-text">Mileștii Mici: Colecția de Aur</span></li>
+            <li><svg class="post" aria-hidden="true"><use href="assets/icons/sprite.svg#post"/></svg><span class="itin-time">17:30</span><span class="itin-text">Înapoi în Chișinău</span></li>
+          </ol>
+        </div>
+        <div class="min-w-0 grid content-start gap-10">
+          <div class="grid gap-5">
+            <h3 class="display-mid m-0 text-[24px] leading-[1.1]">Următoarele plecări</h3>
+            <div class="deps">
+              <a class="dep lean-r" href="contact/?tur=drumul-vinului"><span class="dep-date"><b>Sâm, 12 dec</b><span>08:30</span></span><span class="dep-title">Drumul vinului</span><span class="tag tag-stubble lean-p">6 locuri libere</span><span class="band rows-stubble" aria-hidden="true"></span></a>
+              <a class="dep lean-r" href="contact/?tur=drumul-vinului"><span class="dep-date"><b>Sâm, 19 dec</b><span>08:30</span></span><span class="dep-title">Drumul vinului</span><span class="tag tag-stubble lean-p">9 locuri libere</span><span class="band rows-stubble" aria-hidden="true"></span></a>
+            </div>
+          </div>
+          <div class="grid gap-4">
+            <div class="seats-field lean-r" role="img" aria-label="Sâmbătă, 12 decembrie: 6 din 12 locuri ocupate"><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="seats-label m-0"><b>6 din 12</b> locuri ocupate pe 12 decembrie</p>
+          </div>
+          <p class="m-0 max-w-[46ch] text-[15px] leading-[1.55] text-furrow">Sub pământ sunt între 10 și 14&nbsp;°C tot anul: ia o haină caldă și vara. Degustările sunt doar pentru cei de peste 18 ani.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · what guests say -->
+  <section class="section pt-0" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="relative inline-block pb-6" data-pass><h2 class="section-title" id="reviews-title">Ce spun oaspeții</h2></div>
+      <div class="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3 lg:items-start">
+        <figure class="review-card hedge hedge-t hedge-4 m-0">
+          <blockquote class="face lean-t">
+            <p class="review-q">„Am coborât la Cricova crezând că e un beci. E un oraș. Lina știe fiecare stradă pe nume.”</p>
+            <footer class="review-by"><span class="tree-dot" aria-hidden="true"></span><span><b>Ioana M., Cluj-Napoca</b> · Drumul vinului, octombrie 2026</span></footer>
+          </blockquote>
+        </figure>
+        <figure class="review-card hedge hedge-t hedge-4 m-0 lg:mt-14">
+          <blockquote class="face lean-t">
+            <p class="review-q">„Am urcat la mănăstirea din stâncă spre seară și nimeni nu ne-a grăbit la coborâre. Plăcintele de la gospodăria din Butuceni le facem acum și acasă, nu ies la fel.”</p>
+            <footer class="review-by"><span class="tree-dot" aria-hidden="true"></span><span><b>Radu și Elena T., Iași</b> · Orheiul Vechi și Butuceni, august 2026</span></footer>
+          </blockquote>
+        </figure>
+        <figure class="review-card hedge hedge-t hedge-4 m-0 md:col-span-2 lg:col-span-1 lg:mt-28">
+          <blockquote class="face lean-t">
+            <p class="review-q">„Copiii au numărat turnurile de la Soroca de trei ori, să fie siguri că sunt cinci. Patru zile pe drum și nicio zi n-a semănat cu alta.”</p>
+            <footer class="review-by"><span class="tree-dot" aria-hidden="true"></span><span><b>Familia Dobre, Brașov</b> · Moldova în 4 zile, mai 2026</span></footer>
+          </blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · road prints -->
+  <section class="section pt-0" aria-labelledby="prints-title">
+    <div class="wrap">
+      <div class="grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div class="relative pb-6" data-pass><h2 class="section-title" id="prints-title">Printuri de drum</h2></div>
+        <p class="hand m-0 pb-6 text-[clamp(17px,1.5vw,20px)] text-furrow">Le desenez după fiecare drum, seara, din schițele făcute pe loc. Unele ajung pe perete, celelalte stau în galerie.</p>
+      </div>
+      <div class="prints-quilt mt-10 grid gap-x-[3px] gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <figure class="print" data-print="soroca">
+          <div class="print-sheet lean-t"><svg class="print-art" aria-hidden="true"></svg></div>
+          <figcaption class="print-cap"><span>Cetatea Soroca, 1543–1546</span><span>1/24</span><span>Lina</span></figcaption>
+        </figure>
+        <figure class="print lg:mt-16" data-print="orhei">
+          <div class="print-sheet tone-forest lean-t"><svg class="print-art" aria-hidden="true"></svg></div>
+          <figcaption class="print-cap"><span>Orheiul Vechi, clopotnița</span><span>2/24</span><span>Lina</span></figcaption>
+        </figure>
+        <figure class="print" data-print="cricova">
+          <div class="print-sheet tone-wheat lean-t"><svg class="print-art" aria-hidden="true"></svg></div>
+          <figcaption class="print-cap"><span>Cricova, galerie</span><span>3/24</span><span>Lina</span></figcaption>
+        </figure>
+        <figure class="print lg:mt-16" data-print="capriana">
+          <div class="print-sheet tone-furrow lean-t"><svg class="print-art" aria-hidden="true"></svg></div>
+          <figcaption class="print-cap"><span>Căpriana, biserica mare</span><span>4/24</span><span>Lina</span></figcaption>
+        </figure>
+      </div>
+      <p class="mt-10 mb-0"><a class="track" href="galerie/"><span class="track-label">Toate printurile, în galerie</span><span class="track-run" aria-hidden="true"></span></a></p>
+    </div>
+  </section>
+
+  <!-- 9 · closing band -->
+  <section class="section on-dark" aria-labelledby="closing-title">
+    <div class="wrap grid items-end gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
+      <div class="min-w-0">
+        <p class="eyebrow mt-0 mb-5">Dum, 13 dec · 09:00 · Orheiul Vechi și Butuceni</p>
+        <h2 class="display closing-title m-0" id="closing-title">Duminică plecăm la Orheiul Vechi. Mai sunt 3 locuri.</h2>
+      </div>
+      <div class="min-w-0 grid gap-8">
+        <div class="seats-field lean-r" role="img" aria-label="9 din 12 locuri ocupate"><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i></i><i></i><i></i></div>
+        <div class="flex flex-wrap gap-x-5 gap-y-4">
+          <a class="hedge hedge-r btn btn-sun" href="contact/?tur=orheiul-vechi-si-butuceni"><span class="face lean-r"><span class="btn-label">Rezervă un loc</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+          <a class="hedge hedge-r btn btn-fallow hedge-chalk" href="tururi/"><span class="face lean-r"><span class="fallow-r"></span><span class="btn-label">Alte tururi</span><span class="band rows-furrow" aria-hidden="true"></span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @footer -->
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 pt-20 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div class="grid content-start gap-5">
+      <a class="lockup" href="./" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text text-chalk">LINA’S TOUR</span></a>
+      <p class="m-0 max-w-[36ch] text-[15px] leading-relaxed text-stubble">Tururi ghidate prin Republica Moldova, în grupuri mici, din Chișinău. Crame, mănăstiri în stâncă, cetăți și sate, cu oameni care le știu pe dinăuntru.</p>
+      <p class="live m-0"><span class="live-sun" aria-hidden="true"></span>Acum la Chișinău · <b data-live="time">14:32</b> · <span data-live="sun">apune la 16:15</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Destinații</h2>
+      <ul class="footer-list">
+        <li><a href="destinatii/#orheiul-vechi">Orheiul Vechi</a></li>
+        <li><a href="destinatii/#cricova">Cricova</a></li>
+        <li><a href="destinatii/#cetatea-soroca">Cetatea Soroca</a></li>
+        <li><a href="destinatii/#milestii-mici">Mileștii Mici</a></li>
+        <li><a href="destinatii/#capriana">Mănăstirea Căpriana</a></li>
+        <li><a href="destinatii/">Toate cele 24</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Tururi</h2>
+      <ul class="footer-list">
+        <li><a href="tururi/drumul-vinului/">Drumul vinului</a></li>
+        <li><a href="tururi/orheiul-vechi-si-butuceni/">Orheiul Vechi și Butuceni</a></li>
+        <li><a href="tururi/nordul-cetatilor/">Nordul cetăților: Soroca</a></li>
+        <li><a href="tururi/moldova-in-4-zile/">Moldova în 4 zile</a></li>
+        <li><a href="tururi/">Toate tururile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Lina’s Tour</h2>
+      <ul class="footer-list">
+        <li><a href="despre/">Despre noi</a></li>
+        <li><a href="ghid/">Ghid practic</a></li>
+        <li><a href="traditii/">Tradiții și gusturi</a></li>
+        <li><a href="galerie/">Galerie</a></li>
+        <li><a href="contact/">Contact și rezervare</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-chalk/15 py-6 text-[14px] text-stubble">
+    <span>© <span data-year>2026</span> Lina’s Tour · Chișinău, Republica Moldova</span>
+    <a href="termeni/">Termeni și condiții</a>
+    <a href="confidentialitate/">Confidențialitate</a>
+    <a href="cookie-uri/">Cookie-uri</a>
+  </div>
+</footer>
+<div class="cookie on-dark" role="dialog" aria-modal="false" aria-labelledby="cookie-h" hidden>
+  <h2 class="m-0 font-display text-[20px] font-extrabold" id="cookie-h" style="font-variation-settings:'wdth' 115">Folosim cookie-uri puține</h2>
+  <p>Doar cele necesare ca site-ul să funcționeze și, dacă ești de acord, cele care țin minte preferințele tale și ne arată ce pagini se citesc. Detalii în <a href="cookie-uri/">politica de cookie-uri</a>.</p>
+  <div id="cookie-prefs" class="grid gap-3" hidden>
+    <div class="check-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ck-nec-l" disabled><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true" style="transform:translateX(32px) rotate(183deg)"><use href="assets/icons/sprite.svg#bale"/></svg></button><span id="ck-nec-l">Necesare, mereu active</span></div>
+    <div class="check-row"><button class="switch" id="ck-pref" type="button" role="switch" aria-checked="false" aria-labelledby="ck-pref-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="assets/icons/sprite.svg#bale"/></svg></button><span id="ck-pref-l">Preferințe</span></div>
+    <div class="check-row"><button class="switch" id="ck-stat" type="button" role="switch" aria-checked="false" aria-labelledby="ck-stat-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="assets/icons/sprite.svg#bale"/></svg></button><span id="ck-stat-l">Statistici de vizitare</span></div>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button class="hedge hedge-chalk hedge-r btn btn-sun btn-sm" type="button" data-consent="all"><span class="face lean-r"><span class="btn-label">Accept toate</span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+    <button class="hedge hedge-chalk hedge-r btn btn-chalk btn-sm" type="button" data-consent="none"><span class="face lean-r"><span class="btn-label">Doar necesare</span><span class="band rows-stubble" aria-hidden="true"></span></span></button>
+    <button class="track" type="button" data-consent="manage" aria-expanded="false" aria-controls="cookie-prefs"><span class="track-label">Aleg eu</span><span class="track-run" aria-hidden="true"></span></button>
+    <button class="track" type="button" data-consent="save"><span class="track-label">Salvează alegerea</span><span class="track-run" aria-hidden="true"></span></button>
+  </div>
+</div>
+<!-- /@footer -->
+</body>
+</html>

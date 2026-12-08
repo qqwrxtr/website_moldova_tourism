@@ -1,0 +1,14 @@
+{
+  "name": "linas-tour",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lina's Tour: guided tours of the Republic of Moldova. Static site, Tailwind CSS and three.js.",
+  "scripts": {
+    "start": "node server.cjs",
+    "assemble": "node tools/assemble.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,1407 @@
+<style>
+.d1.dir{--dir-bg:var(--c-wool);--dir-ink:var(--c-soot);--dir-ink-soft:var(--c-bark);--dir-line:color-mix(in srgb,var(--c-soot) 22%,transparent);--dir-accent:var(--c-rose);--d1-display:"Yeseva One",Georgia,serif;--d1-sans:"Epilogue",system-ui,sans-serif;--d1-focus:var(--c-soot);--d1-out:cubic-bezier(.33,1,.68,1);--d1-k:1;--d1-rh3:polygon(50% 0,100% 50%,50% 100%,0 50%);--d1-rh6:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@media (prefers-reduced-motion:reduce){.d1.dir{--d1-k:.005}}
+.d1 .dir-name{font-family:var(--d1-display);font-weight:400;letter-spacing:0}
+.d1 .d1-site,.d1 .d1-ph,.d1 .dir-specimen,.d1 .grp-body{font-family:var(--d1-sans);color:var(--c-soot)}
+.d1 :where(button[class^="d1-"]){font-family:inherit;cursor:pointer;border:0;background:none;padding:0;margin:0;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.d1 :focus-visible{outline:2px dashed var(--d1-focus);outline-offset:4px}
+.d1 .d1-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* kilim staircase corners: three steps, then two */
+.d1 .d1-st3,.d1 .d1-btn::before{--d1-s:4px;--d1-a:calc(var(--d1-s)*2);--d1-b:calc(var(--d1-s)*3);--d1-p:calc(100% - var(--d1-s));--d1-q:calc(100% - var(--d1-s)*2);--d1-r:calc(100% - var(--d1-s)*3);clip-path:polygon(var(--d1-b) 0,var(--d1-r) 0,var(--d1-r) var(--d1-s),var(--d1-q) var(--d1-s),var(--d1-q) var(--d1-a),var(--d1-p) var(--d1-a),var(--d1-p) var(--d1-b),100% var(--d1-b),100% var(--d1-r),var(--d1-p) var(--d1-r),var(--d1-p) var(--d1-q),var(--d1-q) var(--d1-q),var(--d1-q) var(--d1-p),var(--d1-r) var(--d1-p),var(--d1-r) 100%,var(--d1-b) 100%,var(--d1-b) var(--d1-p),var(--d1-a) var(--d1-p),var(--d1-a) var(--d1-q),var(--d1-s) var(--d1-q),var(--d1-s) var(--d1-r),0 var(--d1-r),0 var(--d1-b),var(--d1-s) var(--d1-b),var(--d1-s) var(--d1-a),var(--d1-a) var(--d1-a),var(--d1-a) var(--d1-s),var(--d1-b) var(--d1-s))}
+.d1 .d1-st,.d1 .d1-btn-s::before,.d1 .d1-fl-p::before{--d1-s:4px;--d1-a:calc(var(--d1-s)*2);--d1-p:calc(100% - var(--d1-s));--d1-q:calc(100% - var(--d1-s)*2);clip-path:polygon(var(--d1-a) 0,var(--d1-q) 0,var(--d1-q) var(--d1-s),var(--d1-p) var(--d1-s),var(--d1-p) var(--d1-a),100% var(--d1-a),100% var(--d1-q),var(--d1-p) var(--d1-q),var(--d1-p) var(--d1-p),var(--d1-q) var(--d1-p),var(--d1-q) 100%,var(--d1-a) 100%,var(--d1-a) var(--d1-p),var(--d1-s) var(--d1-p),var(--d1-s) var(--d1-q),0 var(--d1-q),0 var(--d1-a),var(--d1-s) var(--d1-a),var(--d1-s) var(--d1-s),var(--d1-a) var(--d1-s))}
+.d1 .d1-knot{display:inline-block;flex:none;width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
+.d1 .d1-fell{position:absolute;left:0;right:0;top:0;height:1px;background:var(--c-rose);pointer-events:none}
+/* fringe: warp ends 2px wide, 12px long, 6px apart, a knot on each */
+.d1 .d1-fringe{display:flex;gap:6px;height:16px;padding-left:3px;overflow:hidden;color:var(--c-soot)}
+.d1 .d1-fringe:empty{background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 8px) 3px 3px/100% 12px no-repeat}
+.d1 .d1-fringe i{position:relative;flex:none;width:2px;height:12px;margin-top:3px;background:currentColor;transform-origin:50% 0}
+.d1 .d1-fringe i::before{content:"";position:absolute;left:-1.5px;top:-2px;width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
+/* bands */
+.d1 .d1-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:14px;height:52px;padding:0 22px;max-width:100%;font:700 16px/1 var(--d1-sans);color:var(--c-wool);white-space:nowrap}
+.d1 .d1-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c-rose)}
+.d1 .d1-btn:active::before{background:var(--c-madder)}
+.d1 .d1-btn .ic{font-size:18px}
+.d1 .d1-btn-l{position:relative;display:inline-flex;align-items:center;gap:8px}
+.d1 .d1-pk{position:absolute;left:0;right:0;bottom:-9px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform calc(220ms*var(--d1-k)) var(--d1-out)}
+.d1 .d1-btn:hover .d1-pk,.d1 .d1-btn:focus-visible .d1-pk{transform:scaleX(1)}
+.d1 .d1-tas{display:flex;gap:6px;height:17px;margin-top:5px}
+.d1 .d1-tas b{position:relative;width:2px;height:14px;margin-top:3px;background:var(--c-wool);transform-origin:50% 0}
+.d1 .d1-tas b::before{content:"";position:absolute;left:-1.5px;top:-2px;width:5px;height:5px;background:var(--c-wool);transform:rotate(45deg)}
+.d1 .d1-btn-s{height:40px;padding:0 16px;font-size:14px}
+.d1 .d1-btn-s .d1-pk{bottom:-7px}
+.d1 .d1-btn-2{color:var(--c-soot)}
+.d1 .d1-btn-2::before{background:linear-gradient(var(--c-soot),var(--c-soot)) 0 6px/100% 2px no-repeat,linear-gradient(var(--c-soot),var(--c-soot)) 0 calc(100% - 8px)/100% 2px no-repeat,var(--c-fleece)}
+.d1 .d1-btn-2:active::before{background-color:var(--c-ash)}
+.d1 .d1-btn-2 .d1-pk{background:var(--c-rose)}
+/* nav: the breast beam */
+.d1 .d1-beam{display:flex;align-items:center;gap:20px;height:68px;padding:0 28px;background:var(--c-soot);color:var(--c-wool);--d1-focus:var(--c-wool)}
+.d1 .d1-lock{display:inline-flex;align-items:center;gap:10px;margin-right:auto;font:400 24px/1 var(--d1-display);color:var(--c-wool);white-space:nowrap}
+.d1 .d1-mark{flex:none;width:18px;height:18px;background:var(--c-rose);clip-path:var(--d1-rh3)}
+.d1 .d1-links{position:relative;display:flex;align-self:stretch;flex:none}
+.d1 .d1-link{padding:0 11px;font:500 15px/1 var(--d1-sans);color:var(--c-ash);white-space:nowrap;transition:color calc(140ms*var(--d1-k)) var(--d1-out)}
+.d1 .d1-link:hover,.d1 .d1-link[aria-selected="true"]{color:var(--c-wool)}
+.d1 .d1-race{position:absolute;left:0;right:0;bottom:13px;height:7px;pointer-events:none}
+.d1 .d1-weft{position:absolute;left:11px;top:3px;width:100px;height:1px;background:var(--c-rose);transform-origin:0 50%;transform:scaleX(.37)}
+.d1 .d1-shut{position:absolute;left:0;top:0;width:22px;height:7px;background:var(--c-rose);clip-path:polygon(0 50%,22% 0,78% 0,100% 50%,78% 100%,22% 100%);transform:translateX(37px)}
+.d1 .d1-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;gap:6px;color:var(--c-wool)}
+.d1 .d1-burger i{width:2px;height:20px;background:currentColor;transform-origin:50% 0}
+/* hero */
+.d1 .d1-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:24px;padding-left:clamp(20px,4.4cqw,56px);background:var(--c-soot);color:var(--c-wool);--d1-focus:var(--c-wool)}
+.d1 .d1-hero-t{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:44px 0 40px}
+.d1 .d1-eye{margin:0 0 16px;font:600 13px/1.35 var(--d1-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--c-ash)}
+.d1 .d1-hl{margin:0 0 20px;font:400 clamp(40px,5.8cqw,72px)/1.02 var(--d1-display);letter-spacing:0;text-wrap:balance}
+.d1 .d1-lede{margin:0 0 26px;max-width:46ch;font:400 17px/1.55 var(--d1-sans);color:color-mix(in srgb,var(--c-wool) 85%,transparent)}
+.d1 .d1-cta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 28px}
+.d1 .d1-facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;font:500 14px/1.3 var(--d1-sans);color:var(--c-ash)}
+.d1 .d1-facts b{font:400 26px/1 var(--d1-display);color:var(--c-blush)}
+.d1 .d1-live{margin:0;font:500 14px/1.4 var(--d1-sans);color:var(--c-ash)}
+.d1 .d1-live b{font-weight:600;color:var(--c-wool);font-variant-numeric:tabular-nums}
+.d1 .d1-s3{min-height:540px}
+.d1 .d1-hero>.d1-fringe{grid-column:1/-1;margin-left:calc(-1*clamp(20px,4.4cqw,56px));color:var(--c-wool)}
+@container (max-width:940px){
+  .d1 .d1-beam{gap:12px;padding:0 16px}
+  .d1 .d1-lock{font-size:21px}
+  .d1 .d1-link{padding:0 6px;font-size:14px}
+}
+@container (max-width:760px){
+  .d1 .d1-links,.d1 .d1-beam .d1-btn{display:none}
+  .d1 .d1-burger{display:inline-flex}
+  .d1 .d1-hero{grid-template-columns:minmax(0,1fr);padding-left:0}
+  .d1 .d1-hero-t{padding:32px 20px 24px}
+  .d1 .d1-s3{min-height:0;height:300px}
+  .d1 .d1-hero>.d1-fringe{margin-left:0}
+}
+/* the still under the 3D stage: the same loom, flat */
+.d1 .d1-still{position:absolute;inset:0;display:grid;place-items:center;perspective:1000px;overflow:hidden}
+.d1 .d1-loom{position:relative;width:min(62%,380px);aspect-ratio:3/4;transform:rotateX(60deg) rotateZ(-18deg)}
+.d1 .d1-loom-warp{position:absolute;inset:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c-ash) 80%,transparent) 0 1px,transparent 1px 6px)}
+.d1 .d1-loom-beam{position:absolute;left:-7%;right:-7%;height:14px;background:var(--c-bark)}
+.d1 .d1-loom-far{top:-7px}
+.d1 .d1-loom-near{bottom:-7px}
+.d1 .d1-loom-reed{position:absolute;left:-4%;right:-4%;top:31%;height:6px;background:var(--c-bark)}
+.d1 .d1-carpet{display:block;image-rendering:pixelated;object-fit:cover}
+.d1 .d1-loom-cloth{position:absolute;left:0;bottom:0;width:100%;height:56%}
+.d1 .d1-loom-pick{position:absolute;left:0;bottom:calc(56% + 3px);width:62%;height:2px;background:var(--c-rose)}
+.d1 .d1-loom-shut{position:absolute;left:58%;bottom:calc(56% - 1px);width:16%;height:10px;background:var(--c-rose);clip-path:polygon(0 50%,22% 0,78% 0,100% 50%,78% 100%,22% 100%)}
+/* Unde mergem */
+.d1 .d1-go{padding:clamp(36px,5cqw,64px) clamp(20px,4.4cqw,56px) clamp(28px,4cqw,48px);background:var(--c-wool)}
+.d1 .d1-go-h{margin:0 0 28px;font:400 clamp(30px,3.6cqw,44px)/1.05 var(--d1-display);color:var(--c-soot)}
+.d1 .d1-go-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-bottom:20px}
+@container (max-width:760px){
+  .d1 .d1-go-grid{grid-template-columns:minmax(0,1fr)}
+}
+.d1 .d1-dest{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:420px;cursor:pointer;color:var(--c-soot)}
+.d1 .d1-pic{align-self:stretch;background:var(--c-soot);transition:transform calc(220ms*var(--d1-k)) var(--d1-out)}
+.d1 .d1-pic.d1-st3{--d1-s:6px}
+.d1 .d1-kilim{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated}
+.d1 .d1-dest:hover .d1-pic,.d1 .d1-dest:focus-visible .d1-pic{transform:translateY(-3px)}
+.d1 .d1-dest-n{position:relative;margin:16px 0 0;padding-bottom:8px;font:400 24px/1.15 var(--d1-display)}
+.d1 .d1-dest-n::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--c-rose);transform:scaleX(0);transform-origin:0 50%;transition:transform calc(320ms*var(--d1-k)) var(--d1-out)}
+.d1 .d1-dest:hover .d1-dest-n::after,.d1 .d1-dest:focus-visible .d1-dest-n::after{transform:scaleX(1)}
+.d1 .d1-dest-km{margin:2px 0 0;font:500 14px/1.4 var(--d1-sans);color:var(--c-bark)}
+.d1 .d1-dest-l{margin:10px 0 14px;max-width:38ch;font:400 16px/1.5 var(--d1-sans)}
+.d1 .d1-dest>.d1-fringe{align-self:stretch;margin-top:18px;border-top:2px solid var(--c-soot);height:18px}
+/* woven labels */
+.d1 .d1-tag{display:inline-flex;align-items:center;height:28px;padding:0 10px 0 16px;font:600 13px/1 var(--d1-sans);color:var(--c-soot);background:var(--c-fleece);white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(50% + 8px),4px calc(50% + 8px),4px calc(50% + 4px),8px calc(50% + 4px),8px calc(50% - 4px),4px calc(50% - 4px),4px calc(50% - 8px),0 calc(50% - 8px))}
+.d1 .d1-tag-new{background:var(--c-rose);color:var(--c-wool);font-weight:700}
+.d1 .d1-tag-last{background:var(--c-ochre)}
+/* tertiary: lettering on one rose thread that ends in a knot */
+.d1 .d1-btn-3{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 14px 6px 0;font:600 16px/1 var(--d1-sans);color:var(--c-soot);white-space:nowrap}
+.d1 .d1-thr{position:absolute;left:0;bottom:4px;width:calc(100% - 9px);height:12px;overflow:visible;color:var(--c-rose)}
+.d1 .d1-thr path{fill:none;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.d1 .d1-btn-3 .d1-knot{position:absolute;right:4px;bottom:7.5px;color:var(--c-rose)}
+/* departure rows: one weft row each, parted by a thread that sags 2px and pulls straight on hover */
+.d1 .d1-deps{container-type:inline-size;width:min(100%,560px)}
+.d1 .d1-dep{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"k d t s";align-items:center;column-gap:12px;height:52px;color:var(--c-soot);cursor:pointer}
+.d1 .d1-dep-k{grid-area:k;width:11px;height:11px;background:var(--c-rose);clip-path:var(--d1-rh3)}
+.d1 .d1-dep-d{grid-area:d;font:700 14px/1.3 var(--d1-sans);white-space:nowrap}
+.d1 .d1-dep-t{grid-area:t;font:400 14px/1.3 var(--d1-sans);color:var(--c-bark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d1 .d1-dep-s{grid-area:s;font:600 13px/1.3 var(--d1-sans);white-space:nowrap}
+.d1 .d1-sag{position:absolute;left:0;bottom:-2px;width:100%;height:4px;overflow:visible;color:color-mix(in srgb,var(--c-soot) 50%,transparent);transform-origin:50% 12%;transition:transform calc(140ms*var(--d1-k)) var(--d1-out)}
+.d1 .d1-sag path{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.d1 .d1-dep:hover .d1-sag,.d1 .d1-dep:focus-visible .d1-sag{transform:scaleY(.01)}
+@container (max-width:460px){
+  .d1 .d1-dep{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"k d s" "k t t";row-gap:0;align-content:center;column-gap:8px}
+  .d1 .d1-dep-d,.d1 .d1-dep-t{font-size:13px}
+}
+/* phone */
+.d1 .d1-ph{display:flex;flex-direction:column;padding-top:52px;background:var(--c-soot);color:var(--c-wool)}
+.d1 .d1-ph .phone-status{color:var(--c-wool)}
+.d1 .d1-ph-bar{position:relative;z-index:22;flex:none;display:flex;align-items:center;height:52px;padding:0 6px 0 16px;background:var(--c-soot);--d1-focus:var(--c-wool)}
+.d1 .d1-ph-bar .d1-lock{font-size:21px}
+.d1 .d1-ph-bar .d1-burger{display:inline-flex}
+.d1 .d1-burger[aria-expanded="true"]{color:var(--c-blush)}
+.d1 .d1-ph-hero{position:relative;flex:1 1 auto;min-height:0;padding:10px 0 12px 16px;overflow:hidden;--d1-focus:var(--c-wool)}
+.d1 .d1-ph-txt{display:flex;flex-direction:column;align-items:flex-start;width:calc(80% - 10px)}
+.d1 .d1-ph-txt .d1-eye{margin:0 0 6px;letter-spacing:.08em}
+.d1 .d1-ph-hl{margin:0 0 8px;font:400 28px/1.07 var(--d1-display);color:var(--c-wool)}
+.d1 .d1-ph-txt .d1-live{margin:0 0 10px;font-size:13px}
+.d1 .d1-ph-txt .d1-btn{height:44px;padding:0 16px;font-size:15px}
+.d1 .d1-ph-loom{position:absolute;right:0;top:0;bottom:0;width:20%;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c-ash) 70%,transparent) 0 1px,transparent 1px 6px)}
+.d1 .d1-ph-loom .d1-carpet{position:absolute;left:0;bottom:0;width:100%;height:50%;object-position:12% 50%}
+.d1 .d1-ph-loom b{position:absolute;left:0;right:30%;bottom:calc(50% + 5px);height:1px;background:var(--c-rose)}
+.d1 .d1-ph-loom i{position:absolute;right:8%;bottom:calc(50% + 2px);width:22px;height:7px;background:var(--c-rose);clip-path:polygon(0 50%,22% 0,78% 0,100% 50%,78% 100%,22% 100%)}
+.d1 .d1-ph-card{flex:none;display:flex;flex-direction:column;height:150px;padding:10px 14px 0;overflow:hidden;background:var(--c-wool);color:var(--c-soot);cursor:pointer}
+.d1 .d1-ph-card-top{display:flex;align-items:flex-start;gap:12px}
+.d1 .d1-ph-card .d1-pic{flex:none;align-self:auto;width:88px;--d1-s:4px}
+.d1 .d1-ph-card h4{margin:0;font:400 18px/1.2 var(--d1-display)}
+.d1 .d1-ph-card .d1-dest-km{margin:1px 0 3px;font-size:13px}
+.d1 .d1-ph-card .d1-tag{height:22px}
+.d1 .d1-ph-card .d1-dest-l{margin:5px 0 0;max-width:none;font-size:13px;line-height:1.3}
+.d1 .d1-ph-card .d1-fringe{flex:none;margin:auto -14px 0}
+.d1 .d1-ph-tour{flex:none;display:flex;align-items:center;gap:10px;height:96px;padding:0 14px;background:var(--c-fleece);color:var(--c-soot);cursor:pointer}
+.d1 .d1-ph-tour .d1-pic{flex:none;align-self:auto;width:56px;--d1-s:4px}
+.d1 .d1-ph-tour-t{flex:1;min-width:0;font:500 13px/1.4 var(--d1-sans);color:var(--c-bark)}
+.d1 .d1-ph-tour-t b{display:block;font:400 17px/1.2 var(--d1-display);color:var(--c-soot)}
+.d1 .d1-ph-price{flex:none;text-align:right;font:500 13px/1.2 var(--d1-sans);color:var(--c-bark)}
+.d1 .d1-ph-price b{display:block;margin-top:2px;font:400 24px/1 var(--d1-display);color:var(--c-soot)}
+.d1 .d1-ph-deps{flex:none;width:100%;height:104px;padding:0 14px;background:var(--c-wool)}
+.d1 .d1-ph-foot{flex:none;display:flex;align-items:center;gap:10px;height:64px;padding:0 14px;background:var(--c-soot);--d1-focus:var(--c-wool)}
+.d1 .d1-ph-foot .d1-btn{height:44px;padding:0 12px;font-size:15px}
+.d1 .d1-ph-foot .d1-btn-p{flex:1}
+/* phone menu: the shed opens from the middle, links are woven in as bands */
+.d1 .d1-menu{position:absolute;inset:104px 0 0 0;z-index:20;display:flex;flex-direction:column;padding:6px 16px 16px;background:var(--c-soot);color:var(--c-wool);--d1-focus:var(--c-wool)}
+.d1 .d1-menu[hidden]{display:none}
+.d1 .d1-menu-e{position:absolute;top:0;bottom:0;left:50%;width:25px;margin-left:-12px;background:repeating-linear-gradient(90deg,var(--c-ash) 0 1px,transparent 1px 6px);pointer-events:none;opacity:0}
+.d1 .d1-menu-a{flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;height:58px;font:400 26px/1 var(--d1-display);color:var(--c-wool);text-align:left;border-bottom:1px solid color-mix(in srgb,var(--c-ash) 45%,transparent)}
+.d1 .d1-menu-a .d1-knot{color:var(--c-rose)}
+.d1 .d1-menu .d1-btn{align-self:flex-start;margin-top:22px}
+.d1 .d1-menu-site{inset:68px 0 auto 0;height:min(calc(100% - 68px),520px);padding:6px clamp(16px,4cqw,40px) 22px}
+.d1 .d1-ph-warp{position:absolute;inset:104px 0 0 0;z-index:15;display:flex;justify-content:space-between;padding:0 5px;pointer-events:none;opacity:0}
+.d1 .d1-ph-warp i{width:1px;height:100%;background:var(--c-ash);transform-origin:50% 0}
+/* specimen */
+.d1 .dir-specimen{display:grid;gap:clamp(28px,3.4vw,44px)}
+.d1 .d1-sp{display:grid;gap:12px;min-width:0;justify-items:start}
+.d1 .d1-sp-lock{justify-self:stretch;display:flex;padding:clamp(30px,5vw,60px) clamp(22px,4vw,48px);background:var(--c-soot)}
+.d1 .d1-lock-xl{margin:0;gap:.26em;font-size:clamp(40px,6.4vw,76px);white-space:normal}
+.d1 .d1-lock-xl .d1-mark{width:.6em;height:.6em;clip-path:var(--d1-rh6)}
+.d1 .d1-sp-lab{margin:0;font:600 13px/1.3 var(--d1-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--c-bark)}
+.d1 .d1-sp-h{margin:0;font:400 clamp(32px,4.4vw,52px)/1.05 var(--d1-display);text-wrap:balance}
+.d1 .d1-rule{position:relative;justify-self:stretch;height:1px;margin:6px 6px 6px 0;background:var(--c-soot)}
+.d1 .d1-rule::after{content:"";position:absolute;right:-3px;top:-2px;width:5px;height:5px;background:var(--c-soot);transform:rotate(45deg)}
+.d1 .d1-sp-sub{margin:0;font:600 20px/1.35 var(--d1-sans)}
+.d1 .d1-sp-body{margin:0;max-width:56ch;font:400 17px/1.6 var(--d1-sans)}
+.d1 .d1-photo{position:relative;justify-self:stretch;margin:0;max-width:520px}
+.d1 .d1-photo-mat{padding:clamp(14px,2.4vw,24px);background:var(--c-soot)}
+.d1 .d1-photo .d1-pic{--d1-s:6px}
+.d1 .d1-photo-lab{position:absolute;left:-8px;bottom:22px;padding:9px 14px;background:var(--c-fleece);color:var(--c-bark);font:600 13px/1.25 var(--d1-sans);outline:1px dashed color-mix(in srgb,var(--c-bark) 70%,transparent);outline-offset:-4px}
+/* woven bands whose rows can be picked and unpicked */
+.d1 .d1-btn-w{padding:0}
+.d1 .d1-btn-w::before{content:none}
+.d1 .d1-bd{position:relative;display:block;height:100%;background:var(--c-madder)}
+.d1 .d1-bd-w{position:absolute;inset:0;background:var(--c-rose)}
+.d1 .d1-bd-p{position:absolute;left:0;right:0;top:0;height:2px;background:var(--c-wool);opacity:0;pointer-events:none}
+.d1 .d1-bd-f{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:100%;padding:0 22px}
+.d1 .d1-chk{display:none;width:20px;height:12.5px;flex:none}
+.d1 .d1-btn-send{min-width:256px}
+.d1 .d1-btn-send.is-done .d1-bd{background:var(--c-rose)}
+.d1 .d1-btn-send.is-done .d1-bd-w{background:var(--c-leaf)}
+.d1 .d1-btn-send.is-done .d1-chk{display:block}
+.d1 .d1-btn-d .d1-bd{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c-bark) 60%,transparent) 0 1px,transparent 1px 6px)}
+.d1 .d1-btn-d .d1-bd-w{background:var(--c-madder)}
+.d1 .d1-bd-o{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--c-madder)}
+.d1 .d1-snap{position:absolute;left:0;top:calc(50% - 1px);width:50%;height:2px;background:var(--c-madder);opacity:0;transform-origin:0 50%}
+.d1 .d1-snap-r{left:50%;transform-origin:100% 50%}
+.d1 .d1-btn-d.is-off .d1-bd,.d1 .d1-btn-off::before{clip-path:none;background:linear-gradient(var(--c-fleece),var(--c-fleece)) 12px 0/calc(100% - 24px) 100% no-repeat,repeating-linear-gradient(0deg,color-mix(in srgb,var(--c-bark) 60%,transparent) 0 1px,transparent 1px 6px)}
+.d1 .d1-btn-d.is-off .d1-bd-w,.d1 .d1-btn-d.is-off .d1-bd-f{visibility:hidden}
+.d1 .d1-btn-d.is-off .d1-bd-o{display:flex}
+.d1 .d1-btn-off{color:var(--c-bark);cursor:not-allowed}
+.d1 .d1-hold{display:grid;gap:8px;justify-items:start}
+.d1 .d1-hint{font:500 13px/1.3 var(--d1-sans);color:var(--c-bark)}
+/* icon toggles: a stepped rhombus tile, woven rose in four rows */
+.d1 .d1-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.d1 .d1-tog{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;color:var(--c-soot)}
+.d1 .d1-tog::before{content:"";position:absolute;inset:0;background:var(--c-soot);clip-path:var(--d1-rh6)}
+.d1 .d1-tog::after{content:"";position:absolute;inset:2px;background:var(--c-wool);clip-path:var(--d1-rh6)}
+.d1 .d1-tog-f{position:absolute;inset:2px;z-index:1;clip-path:var(--d1-rh6)}
+.d1 .d1-tog-f b{position:absolute;inset:0;background:var(--c-rose);clip-path:inset(100% 0 0 0)}
+.d1 .d1-tog[aria-pressed="true"] .d1-tog-f b{clip-path:inset(0 0 0 0)}
+.d1 .d1-tog .ic{position:relative;z-index:2;font-size:20px}
+.d1 .d1-tog[aria-pressed="true"]{color:var(--c-wool)}
+/* switch: the shuttle race */
+.d1 .d1-swrow{display:inline-flex;align-items:center;gap:14px;font:500 16px/1.3 var(--d1-sans);color:var(--c-soot)}
+.d1 .d1-sw{position:relative;flex:none;width:60px;height:44px}
+.d1 .d1-sw::before{content:"";position:absolute;left:0;right:0;top:8px;height:28px;background:linear-gradient(var(--c-soot),var(--c-soot)) 0 4px/100% 1px no-repeat,linear-gradient(var(--c-soot),var(--c-soot)) 0 23px/100% 1px no-repeat}
+.d1 .d1-sw-t{position:absolute;left:0;top:21px;width:60px;height:2px;background:var(--c-rose);transform:scaleX(0);transform-origin:0 50%}
+.d1 .d1-sw-s{position:absolute;left:0;top:16px;width:28px;height:12px;background:var(--c-soot);clip-path:polygon(0 50%,22% 0,78% 0,100% 50%,78% 100%,22% 100%)}
+.d1 .d1-sw[aria-checked="true"] .d1-sw-s{transform:translateX(32px);background:var(--c-rose)}
+.d1 .d1-sw[aria-checked="true"] .d1-sw-t{transform:scaleX(.55)}
+.d1 .d1-tags{display:flex;flex-wrap:wrap;gap:8px;max-width:340px}
+.d1 .d1-btn-w .d1-bd{flex:1}
+/* cards */
+.d1 .cell>.d1-dest{width:min(100%,340px)}
+.d1 .d1-tour{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);column-gap:24px;width:min(100%,640px);color:var(--c-soot)}
+.d1 .d1-tour .d1-pic{align-self:start;--d1-s:6px}
+.d1 .d1-tour-b{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:2px 0 20px}
+.d1 .d1-tour-n{margin:0 0 10px;font:400 26px/1.15 var(--d1-display)}
+.d1 .d1-tour-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px;font:600 15px/1.3 var(--d1-sans)}
+.d1 .d1-tour-f .d1-knot{color:var(--c-rose)}
+.d1 .d1-tour-i{display:flex;align-items:baseline;gap:9px;margin:0 0 16px;font:400 15px/1.5 var(--d1-sans);color:var(--c-bark)}
+.d1 .d1-tour-i .d1-knot{color:var(--c-leaf);transform:translateY(-2px) rotate(45deg)}
+.d1 .d1-tour-p{margin:auto 0 14px;font:500 15px/1.2 var(--d1-sans);color:var(--c-bark)}
+.d1 .d1-tour-p b{margin:0 3px;font:400 40px/1 var(--d1-display);color:var(--c-soot)}
+.d1 .d1-tour>.d1-fringe{grid-column:1/-1;height:18px;border-top:2px solid var(--c-soot)}
+@media (max-width:640px){
+  .d1 .d1-tour{grid-template-columns:minmax(0,1fr)}
+  .d1 .d1-tour-b{padding-top:16px}
+}
+.d1 .d1-rev{width:min(100%,440px);margin:0;padding:28px 30px 26px;background:var(--c-fleece);color:var(--c-soot)}
+.d1 .d1-quo{display:block;width:45px;height:30px;margin-bottom:16px;color:var(--c-rose)}
+.d1 .d1-rev p{margin:0 0 18px;font:400 19px/1.5 var(--d1-sans)}
+.d1 .d1-rev footer{display:flex;align-items:baseline;gap:10px;font:500 14px/1.45 var(--d1-sans);color:var(--c-bark)}
+.d1 .d1-rev footer i{flex:none;align-self:center;width:9px;height:9px;background:var(--c-bark);clip-path:var(--d1-rh3)}
+.d1 .d1-stat{display:grid;justify-items:start;gap:4px;min-width:220px;text-align:left;color:var(--c-soot)}
+.d1 .d1-stat b{font:400 72px/1 var(--d1-display)}
+.d1 .d1-stat .d1-rule{width:100%;margin:8px 0}
+.d1 .d1-stat span{max-width:24ch;font:500 15px/1.4 var(--d1-sans);color:var(--c-bark)}
+/* navigation */
+.d1 .d1-cell-wide{width:100%}
+.d1 .d1-navbox{max-width:100%;overflow-x:auto;padding:6px}
+.d1 .d1-navbox .d1-beam{width:780px;gap:12px;padding:0 16px}
+.d1 .d1-navbox .d1-lock{font-size:21px}
+.d1 .d1-navbox .d1-link{padding:0 6px;font-size:14px}
+/* filter: the chosen label is lifted by its heddle */
+.d1 .d1-filter{display:inline-flex;flex-wrap:wrap;gap:2px;max-width:100%;padding:9px 10px 5px;background:var(--c-fleece)}
+.d1 .d1-fl{height:40px;font:600 14px/1 var(--d1-sans);color:var(--c-soot)}
+.d1 .d1-fl-p{position:relative;isolation:isolate;display:flex;align-items:center;height:32px;padding:0 clamp(8px,1.5vw,14px)}
+.d1 .d1-fl-p::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c-rose);opacity:0;--d1-s:3px}
+.d1 .d1-fl-p::after{content:"";position:absolute;left:9px;right:9px;top:100%;height:3px;background:repeating-linear-gradient(90deg,var(--c-soot) 0 1px,transparent 1px calc((100% - 1px)/3));transform:scaleY(0);transform-origin:50% 0}
+.d1 .d1-fl[aria-selected="true"] .d1-fl-p{color:var(--c-wool);transform:translateY(-3px)}
+.d1 .d1-fl[aria-selected="true"] .d1-fl-p::before{opacity:1}
+.d1 .d1-fl[aria-selected="true"] .d1-fl-p::after{transform:scaleY(1)}
+/* booking form: every field is one warp thread */
+.d1 .d1-form{display:grid;gap:22px;width:min(100%,520px);color:var(--c-soot)}
+.d1 .d1-form-h{margin:0 0 2px;font:400 32px/1.1 var(--d1-display)}
+.d1 .d1-f{position:relative;display:grid;min-width:0}
+.d1 .d1-f label,.d1 .d1-lab{font:600 13px/1.3 var(--d1-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c-bark)}
+.d1 .d1-f input[type="text"],.d1 .d1-sel{width:100%;height:44px;padding:0 26px 0 0;border:0;border-radius:0;background:none;outline:0;font:500 17px/1.2 var(--d1-sans);color:var(--c-soot);text-align:left}
+.d1 .d1-f-th{position:relative;display:block;height:2px;background:linear-gradient(var(--c-soot),var(--c-soot)) 0 0/100% 1.5px no-repeat}
+.d1 .d1-f-th i{position:absolute;inset:0;background:var(--c-rose);transform:scaleX(0);transform-origin:0 50%;transition:transform calc(180ms*var(--d1-k)) var(--d1-out)}
+.d1 .d1-f:focus-within .d1-f-th i{transform:scaleX(1)}
+.d1 .d1-f-th b{position:absolute;right:1px;top:-3px;width:7px;height:7px;background:var(--c-leaf);transform:rotate(45deg) scale(0);transition:transform calc(150ms*var(--d1-k)) var(--d1-out)}
+.d1 .d1-f.is-ok .d1-f-th b{transform:rotate(45deg) scale(1)}
+.d1 .d1-fray{position:absolute;right:0;top:-6px;width:22px;height:14px;display:none;overflow:visible;color:var(--c-madder)}
+.d1 .d1-fray path{fill:none;stroke:currentColor;stroke-width:1.5}
+.d1 .d1-f.is-err .d1-f-th{background:linear-gradient(var(--c-madder),var(--c-madder)) 0 0/calc(100% - 22px) 1.5px no-repeat}
+.d1 .d1-f.is-err .d1-fray{display:block}
+.d1 .d1-f-err{display:none;margin:7px 0 0;font:500 14px/1.35 var(--d1-sans);color:var(--c-madder)}
+.d1 .d1-f.is-err .d1-f-err{display:block}
+.d1 .d1-form.is-sent .d1-f-th{background:linear-gradient(var(--c-leaf),var(--c-leaf)) 0 0/100% 1.5px no-repeat}
+.d1 .d1-sel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0}
+.d1 .d1-sel-v{display:inline-block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d1 .d1-sel .ic{font-size:18px;color:var(--c-bark)}
+.d1 .d1-opts{display:grid;margin-top:8px}
+.d1 .d1-opts[hidden]{display:none}
+.d1 .d1-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:8px 12px;font:500 15px/1.3 var(--d1-sans);color:var(--c-soot);text-align:left}
+.d1 .d1-opt:nth-child(odd){background:var(--c-fleece)}
+.d1 .d1-opt span:last-child{flex:none;font-weight:600;color:var(--c-bark)}
+.d1 .d1-opt[aria-checked="true"]{background:var(--c-rose);color:var(--c-wool);font-weight:700}
+.d1 .d1-opt[aria-checked="true"] span:last-child{color:var(--c-wool)}
+.d1 .d1-f2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 28px;align-items:start}
+.d1 .d1-step{display:flex;align-items:center;gap:6px;min-height:46px}
+.d1 .d1-key{position:relative;display:inline-grid;place-items:center;flex:none;width:44px;height:44px;color:var(--c-wool)}
+.d1 .d1-key::before{content:"";position:absolute;inset:0;background:var(--c-soot);clip-path:var(--d1-rh6)}
+.d1 .d1-key:active::before{background:var(--c-madder)}
+.d1 .d1-key:disabled{color:var(--c-bark);cursor:not-allowed}
+.d1 .d1-key:disabled::before{background:var(--c-fleece)}
+.d1 .d1-key .ic{position:relative;font-size:16px}
+.d1 input.d1-num{width:54px;height:44px;padding:0;border:0;border-radius:0;background:none;text-align:center;font:400 32px/1 var(--d1-display);color:var(--c-soot)}
+.d1 .d1-radios{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:4px}
+.d1 .d1-radio{display:inline-flex;align-items:center;gap:10px;height:44px;font:500 16px/1 var(--d1-sans);color:var(--c-soot)}
+.d1 .d1-radio i,.d1 .d1-ck{position:relative;flex:none;width:22px;height:22px;background:var(--c-soot);clip-path:var(--d1-rh3)}
+.d1 .d1-radio i::before,.d1 .d1-ck::before{content:"";position:absolute;inset:2px;background:var(--c-wool);clip-path:var(--d1-rh3)}
+.d1 .d1-radio i b,.d1 .d1-ck b{position:absolute;inset:0;background:var(--c-rose);clip-path:inset(100% 0 0 0)}
+.d1 .d1-radio[aria-checked="true"] i b,.d1 .d1-check input:checked+label .d1-ck b{clip-path:inset(0 0 0 0)}
+.d1 .d1-check{position:relative}
+.d1 .d1-check label{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:500 16px/1.3 var(--d1-sans);color:var(--c-soot);cursor:pointer}
+.d1 .d1-ck{width:26px;height:26px}
+.d1 .d1-check input:focus-visible+label{outline:2px dashed var(--c-soot);outline-offset:4px}
+.d1 .d1-form .d1-btn-send{justify-self:start;max-width:100%}
+@media (max-width:420px){
+  .d1 .d1-f2{grid-template-columns:minmax(0,1fr)}
+  .d1 .d1-btn-send{min-width:0;width:100%}
+}
+/* itinerary: one long warp thread, a knot per stop; rose where the day has been, soot at 30% ahead */
+.d1 .d1-it{position:relative;width:min(100%,460px);margin:0;padding:0;list-style:none;color:var(--c-soot)}
+.d1 .d1-it-s{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:14px;padding:0 0 20px 40px}
+.d1 .d1-it-s:last-child{padding-bottom:0}
+.d1 .d1-it-w{position:absolute;left:9px;top:12px;width:2px;height:100%;background:color-mix(in srgb,var(--c-soot) 30%,var(--c-wool));transform-origin:50% 0}
+.d1 .d1-it-s:last-child .d1-it-w{display:none}
+.d1 .d1-it-s.is-past .d1-it-w{background:var(--c-rose)}
+.d1 .d1-it-k{position:absolute;left:3px;top:5px;width:14px;height:14px;background:color-mix(in srgb,var(--c-soot) 30%,var(--c-wool));clip-path:var(--d1-rh3)}
+.d1 .d1-it-s.is-past .d1-it-k{background:var(--c-rose)}
+.d1 .d1-it-s.is-now .d1-it-k{left:0;top:2px;width:20px;height:20px;background:var(--c-rose)}
+.d1 .d1-it-s.is-now .d1-it-k::before{content:"";position:absolute;inset:4px;background:var(--c-wool);clip-path:var(--d1-rh3)}
+.d1 .d1-it-s.is-now .d1-it-k::after{content:"";position:absolute;inset:7px;background:var(--c-rose);clip-path:var(--d1-rh3)}
+.d1 .d1-it-t{font:400 20px/24px var(--d1-display);font-variant-numeric:tabular-nums}
+.d1 .d1-it-x{font:400 16px/24px var(--d1-sans)}
+.d1 .d1-it-s.is-now .d1-it-t{color:var(--c-rose)}
+.d1 .d1-it-s.is-now .d1-it-x{font-weight:600}
+.d1 .d1-it-s.is-next .d1-it-t,.d1 .d1-it-s.is-next .d1-it-x{color:var(--c-bark)}
+/* seats: cloth up to the fell, bare warp after it, the shuttle waiting at the fell */
+.d1 .d1-seat{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;width:min(100%,520px)}
+.d1 .d1-seat-bar{position:relative;flex:1 1 220px;min-width:0;height:28px;border-inline:3px solid var(--c-soot);background:repeating-linear-gradient(180deg,transparent 0 2px,color-mix(in srgb,var(--c-bark) 60%,transparent) 2px 3px,transparent 3px 6px)}
+.d1 .d1-seat-c{position:absolute;left:0;top:0;bottom:0;width:50%;background:linear-gradient(90deg,transparent calc(100% - 2px),var(--c-madder) 0) 0 0/calc(100% / 6) 100%,repeating-linear-gradient(90deg,var(--c-rose) 0 3px,color-mix(in srgb,var(--c-rose) 78%,var(--c-madder)) 3px 4px)}
+.d1 .d1-seat-s{position:absolute;left:calc(50% + 3px);top:3px;width:7px;height:22px;background:var(--c-rose);clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%)}
+.d1 .d1-seat-l{margin:0;font:600 15px/1.3 var(--d1-sans);color:var(--c-soot);white-space:nowrap}
+.d1 .d1-seat-l b{margin-right:2px;font:400 26px/1 var(--d1-display)}
+/* the changing price: persons on two rhombus keys, the total in Yeseva One */
+.d1 .d1-pr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px 44px;width:min(100%,520px);color:var(--c-soot)}
+.d1 .d1-pr-p{display:grid;gap:6px;justify-items:start}
+.d1 .d1-pr-n{display:inline-block;width:54px;text-align:center;font:400 32px/44px var(--d1-display);color:var(--c-soot)}
+.d1 .d1-pr-v{display:grid;justify-items:start;gap:6px;min-width:200px;text-align:left;color:var(--c-soot)}
+.d1 .d1-pr-eur{display:block;font:400 64px/1 var(--d1-display);font-variant-numeric:tabular-nums}
+.d1 .d1-pr-v .d1-rule{width:100%;margin:4px 0}
+.d1 .d1-pr-u{font:500 15px/1.3 var(--d1-sans);color:var(--c-bark)}
+/*@css*/
+</style>
+<header class="dir-head">
+  <span class="dir-num">01</span>
+  <h2 class="dir-name" id="d1-name">Urzeală</h2>
+  <p class="dir-thesis">A horizontal hand loom weaving a Bessarabian rose carpet: warp threads under tension, a shuttle thrown across, every new row beaten home. Each part of the site is woven the same way: buttons are bands, rules and form fields are single threads, corners are kilim staircases, and whatever arrives is woven in row by row.</p>
+  <p class="dir-facts">Yeseva One with Epilogue · stepped corners, threads, knots and fringe, no curves · picks, beats, plucked threads and springs under tension</p>
+</header>
+<div class="dir-pal"></div>
+<div class="dir-tokens"></div>
+<div class="dir-stage">
+  <div class="site">
+    <div class="site-screen d1-site">
+      <header class="d1-beam">
+        <span class="d1-lock"><i class="d1-mark"></i>Lina’s Tour</span>
+        <div class="d1-links" role="tablist" aria-label="Meniu principal">
+          <button type="button" class="d1-link">Destinații</button>
+          <button type="button" class="d1-link">Tururi</button>
+          <button type="button" class="d1-link">Drumul vinului</button>
+          <button type="button" class="d1-link">Tradiții</button>
+          <button type="button" class="d1-link">Galerie</button>
+          <button type="button" class="d1-link">Despre noi</button>
+          <span class="d1-race" aria-hidden="true"><i class="d1-weft"></i><i class="d1-shut"></i></span>
+        </div>
+        <button type="button" class="d1-btn d1-btn-s"><span class="d1-btn-l">Rezervă un tur<i class="d1-pk"></i></span></button>
+        <button type="button" class="d1-burger" aria-label="Meniu" aria-expanded="false" aria-controls="d1-menu-site"><i></i><i></i><i></i></button>
+      </header>
+      <div class="d1-menu d1-menu-site" id="d1-menu-site" hidden>
+        <i class="d1-menu-e"></i><i class="d1-menu-e"></i>
+        <button type="button" class="d1-menu-a">Destinații<i class="d1-knot"></i></button>
+        <button type="button" class="d1-menu-a">Tururi<i class="d1-knot"></i></button>
+        <button type="button" class="d1-menu-a">Drumul vinului<i class="d1-knot"></i></button>
+        <button type="button" class="d1-menu-a">Tradiții<i class="d1-knot"></i></button>
+        <button type="button" class="d1-menu-a">Galerie<i class="d1-knot"></i></button>
+        <button type="button" class="d1-menu-a">Despre noi<i class="d1-knot"></i></button>
+        <button type="button" class="d1-btn d1-btn-p"><span class="d1-btn-l">Rezervă un tur<i class="d1-pk"></i></span><i class="d1-tas"><b></b><b></b><b></b><b></b></i></button>
+      </div>
+      <section class="d1-hero" aria-labelledby="d1-hl">
+        <div class="d1-hero-t">
+          <p class="d1-eye">Tururi ghidate · Republica Moldova</p>
+          <h3 class="d1-hl" id="d1-hl">Moldova, țesută fir cu fir.</h3>
+          <p class="d1-lede">Crame săpate în calcar, mănăstiri în stâncă, sate cu porți deschise. Te luăm din Chișinău dimineața și te aducem înapoi seara, cu povești de dus acasă.</p>
+          <div class="d1-cta">
+            <button type="button" class="d1-btn d1-btn-p"><span class="d1-btn-l">Vezi tururile<i class="d1-pk"></i></span><i class="d1-tas"><b></b><b></b><b></b><b></b></i></button>
+            <button type="button" class="d1-btn d1-btn-2"><span class="d1-btn-l">Harta destinațiilor<i class="d1-pk"></i></span></button>
+          </div>
+          <p class="d1-facts"><span><b>24</b> de destinații</span><i class="d1-knot"></i><span><b>12</b> tururi</span><i class="d1-knot"></i><span>din <b>2016</b></span></p>
+          <p class="d1-live">Acum la Chișinău · <b class="d1-time">14:32</b> · <span class="d1-sun">apune la 16:15</span></p>
+        </div>
+        <div class="s3 d1-s3">
+          <div class="s3-fallback d1-still">
+            <div class="d1-loom">
+              <i class="d1-loom-warp"></i>
+              <i class="d1-loom-beam d1-loom-far"></i>
+              <i class="d1-loom-reed"></i>
+              <canvas class="d1-carpet d1-loom-cloth" width="96" height="64" aria-hidden="true"></canvas>
+              <i class="d1-loom-pick"></i>
+              <i class="d1-loom-shut"></i>
+              <i class="d1-loom-beam d1-loom-near"></i>
+            </div>
+          </div>
+        </div>
+        <i class="d1-fringe" aria-hidden="true"></i>
+      </section>
+      <section class="d1-go" aria-labelledby="d1-go-h">
+        <h3 class="d1-go-h" id="d1-go-h">Unde mergem</h3>
+        <div class="d1-go-grid">
+          <article class="d1-dest" role="link" tabindex="0">
+            <div class="d1-pic d1-st3"><canvas class="d1-kilim" data-map="orhei" width="24" height="18" aria-hidden="true"></canvas></div>
+            <h4 class="d1-dest-n">Orheiul Vechi</h4>
+            <p class="d1-dest-km">55 km din Chișinău</p>
+            <p class="d1-dest-l">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</p>
+            <span class="d1-tag">Mănăstiri</span>
+            <i class="d1-fringe" aria-hidden="true"></i>
+          </article>
+          <article class="d1-dest" role="link" tabindex="0">
+            <div class="d1-pic d1-st3"><canvas class="d1-kilim" data-map="cricova" width="24" height="18" aria-hidden="true"></canvas></div>
+            <h4 class="d1-dest-n">Cricova</h4>
+            <p class="d1-dest-km">15 km din Chișinău</p>
+            <p class="d1-dest-l">Un oraș sub pământ: 120 km de galerii, cu străzi numite după vinuri.</p>
+            <span class="d1-tag">Vin</span>
+            <i class="d1-fringe" aria-hidden="true"></i>
+          </article>
+          <article class="d1-dest" role="link" tabindex="0">
+            <div class="d1-pic d1-st3"><canvas class="d1-kilim" data-map="soroca" width="24" height="18" aria-hidden="true"></canvas></div>
+            <h4 class="d1-dest-n">Cetatea Soroca</h4>
+            <p class="d1-dest-km">160 km din Chișinău</p>
+            <p class="d1-dest-l">Cetate rotundă de piatră pe malul Nistrului, ridicată între 1543 și 1546.</p>
+            <span class="d1-tag">Cetăți</span>
+            <i class="d1-fringe" aria-hidden="true"></i>
+          </article>
+        </div>
+        <button type="button" class="d1-btn-3">Toate cele 24 de destinații<svg class="d1-thr" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 6 100 6"/></svg><i class="d1-knot"></i></button>
+      </section>
+    </div>
+  </div>
+  <div class="dir-row">
+    <div class="dir-phone-col">
+      <div class="phone"><div class="phone-screen d1-ph">
+        <div class="phone-status"></div>
+        <div class="d1-ph-bar">
+          <span class="d1-lock"><i class="d1-mark"></i>Lina’s Tour</span>
+          <button type="button" class="d1-burger" aria-label="Meniu" aria-expanded="false" aria-controls="d1-menu"><i></i><i></i><i></i></button>
+        </div>
+        <div class="d1-ph-hero d1-ph-blk">
+          <div class="d1-ph-txt">
+            <p class="d1-eye">Tururi ghidate · Republica Moldova</p>
+            <h3 class="d1-ph-hl">Moldova, țesută fir cu fir.</h3>
+            <p class="d1-live">Acum la Chișinău · <b class="d1-time">14:32</b> · <span class="d1-sun">apune la 16:15</span></p>
+            <button type="button" class="d1-btn d1-btn-p"><span class="d1-btn-l">Vezi tururile<i class="d1-pk"></i></span></button>
+          </div>
+          <div class="d1-ph-loom" aria-hidden="true"><canvas class="d1-carpet" width="96" height="64"></canvas><b></b><i></i></div>
+        </div>
+        <article class="d1-ph-card d1-ph-blk" role="link" tabindex="0">
+          <div class="d1-ph-card-top">
+            <div class="d1-pic d1-st3"><canvas class="d1-kilim" data-map="orhei" width="24" height="18" aria-hidden="true"></canvas></div>
+            <div>
+              <h4>Orheiul Vechi</h4>
+              <p class="d1-dest-km">55 km din Chișinău</p>
+              <span class="d1-tag">Mănăstiri</span>
+            </div>
+          </div>
+          <p class="d1-dest-l">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</p>
+          <i class="d1-fringe" aria-hidden="true"></i>
+        </article>
+        <div class="d1-ph-tour d1-ph-blk" role="link" tabindex="0">
+          <div class="d1-pic d1-st3"><canvas class="d1-kilim" data-map="cricova" width="24" height="18" aria-hidden="true"></canvas></div>
+          <p class="d1-ph-tour-t"><b>Drumul vinului</b>1 zi · 8 ore</p>
+          <p class="d1-ph-price">de la<b class="d1-ph-eur">115 €</b></p>
+        </div>
+        <div class="d1-deps d1-ph-deps d1-ph-blk">
+          <div class="d1-dep" role="link" tabindex="0"><i class="d1-dep-k"></i><span class="d1-dep-d">Sâm, 12 dec · 08:30</span><span class="d1-dep-t">Drumul vinului</span><span class="d1-dep-s">6 locuri libere</span><svg class="d1-sag" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 .5 Q50 4 100 .5"/></svg></div>
+          <div class="d1-dep" role="link" tabindex="0"><i class="d1-dep-k"></i><span class="d1-dep-d">Dum, 13 dec · 09:00</span><span class="d1-dep-t">Orheiul Vechi și Butuceni</span><span class="d1-dep-s">3 locuri libere</span></div>
+        </div>
+        <div class="d1-ph-foot d1-ph-blk">
+          <button type="button" class="d1-btn d1-btn-2"><span class="d1-btn-l"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Sună</span></button>
+          <button type="button" class="d1-btn d1-btn-p"><span class="d1-btn-l">Rezervă un tur<i class="d1-pk"></i></span></button>
+        </div>
+        <div class="d1-ph-warp" aria-hidden="true"></div>
+        <div class="d1-menu" id="d1-menu" hidden>
+          <i class="d1-menu-e"></i><i class="d1-menu-e"></i>
+          <button type="button" class="d1-menu-a">Destinații<i class="d1-knot"></i></button>
+          <button type="button" class="d1-menu-a">Tururi<i class="d1-knot"></i></button>
+          <button type="button" class="d1-menu-a">Drumul vinului<i class="d1-knot"></i></button>
+          <button type="button" class="d1-menu-a">Tradiții<i class="d1-knot"></i></button>
+          <button type="button" class="d1-menu-a">Galerie<i class="d1-knot"></i></button>
+          <button type="button" class="d1-menu-a">Despre noi<i class="d1-knot"></i></button>
+          <button type="button" class="d1-btn d1-btn-p"><span class="d1-btn-l">Rezervă un tur<i class="d1-pk"></i></span><i class="d1-tas"><b></b><b></b><b></b><b></b></i></button>
+        </div>
+      </div></div>
+      <button class="replay" type="button">Replay</button>
+    </div>
+    <div class="dir-specimen">
+      <div class="d1-sp">
+        <div class="d1-sp-lock d1-st3"><span class="d1-lock d1-lock-xl"><i class="d1-mark"></i>Lina’s Tour</span></div>
+        <p class="cell-cap">Lockup. The logo itself is generated after the pick; this lockup sets its voice: Yeseva One in undyed wool on black wool, beside one rose kilim rhombus.</p>
+      </div>
+      <div class="d1-sp">
+        <p class="d1-sp-lab">Tururi ghidate · întreaga țară</p>
+        <p class="d1-sp-h">Vii, cetăți și sate cu porți deschise.</p>
+        <i class="d1-rule" aria-hidden="true"></i>
+        <p class="d1-sp-sub">De la Ștefan cel Mare încoace, în fiecare sat se țese.</p>
+        <p class="d1-sp-body">Moldova e o țară mică: de la o mănăstire la o cramă e cel mult o oră de drum. Scoarța basarabeană se țese în casă, cu trandafiri roșii pe câmp negru.</p>
+        <p class="cell-cap">Type. Yeseva One 400 for headlines, prices and big numerals; Epilogue 400 to 800 for everything else. Rules are single threads that end in a knot.</p>
+      </div>
+      <div class="d1-sp">
+        <figure class="d1-photo">
+          <div class="d1-photo-mat d1-st3"><div class="d1-pic d1-st3"><canvas class="d1-kilim" data-map="soroca" width="24" height="18" aria-hidden="true"></canvas></div></div>
+          <figcaption class="d1-photo-lab">Cetatea Soroca · 160 km din Chișinău</figcaption>
+        </figure>
+        <p class="cell-cap">Photo treatment. Photographs sit full colour inside the stepped kilim frame on a black wool mat; the caption is a woven label sewn to the lower left corner. The drawn kilim stands where the photograph will go.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dir-groups">
+  <section class="grp" data-grp="buttons"><h3 class="grp-h">Buttons</h3>
+    <p class="grp-note">Every button is a woven band with stepped ends. Hover shoots one pick under the label; a press stretches the band 1.5% along its length and it springs back. Cancelling is unpicked row by row while you hold, sending is woven in eight picks.</p>
+    <div class="grp-body">
+      <div class="cell">
+        <button type="button" class="d1-btn d1-btn-p"><span class="d1-btn-l">Rezervă un tur<i class="d1-pk"></i></span><i class="d1-tas"><b></b><b></b><b></b><b></b></i></button>
+        <p class="cell-cap">Primary. A rose band (brâu) with four warp ends knotted off at its right end. Hover: one pick that stays. Press: tension, then a spring and the fringe swings.</p>
+      </div>
+      <div class="cell">
+        <button type="button" class="d1-btn d1-btn-2"><span class="d1-btn-l"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>Vezi traseul<i class="d1-pk"></i></span></button>
+        <p class="cell-cap">Secondary. An undyed band with a black weft row along top and bottom; the hover pick is rose.</p>
+      </div>
+      <div class="cell">
+        <button type="button" class="d1-btn-3">Toate destinațiile<svg class="d1-thr" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 6 100 6"/></svg><i class="d1-knot"></i></button>
+        <p class="cell-cap">Tertiary. Lettering on one rose thread that ends in a knot. Hover or press plucks it: 5px, 9 Hz, damped in half a second.</p>
+      </div>
+      <div class="cell">
+        <div class="d1-hold">
+          <button type="button" class="d1-btn d1-btn-w d1-btn-d" aria-describedby="d1-hold-hint"><span class="d1-bd d1-st3"><i class="d1-bd-w"></i><span class="d1-bd-f"><span class="d1-btn-l">Anulează rezervarea</span></span><i class="d1-snap"></i><i class="d1-snap d1-snap-r"></i><span class="d1-bd-o">Rezervare anulată</span></span></button>
+          <span class="d1-hint" id="d1-hold-hint">Ține apăsat</span>
+        </div>
+        <p class="cell-cap">Destructive. Holding unpicks the madder band from the top, twelve rows, down to bare warp; then the last thread snaps. Let go early and the rows are beaten back in 120 ms.</p>
+      </div>
+      <div class="cell">
+        <button type="button" class="d1-btn d1-btn-w d1-btn-send"><span class="d1-bd d1-st3"><i class="d1-bd-w"></i><i class="d1-bd-p"></i><span class="d1-bd-f"><svg class="d1-chk" viewBox="0 0 8 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 2h2v1H0zM1 3h2v1H1zM2 4h2v1H2zM3 3h2v1H3zM4 2h2v1H4zM5 1h2v1H5zM6 0h2v1H6z"/></svg><span class="d1-btn-l">Trimite cererea</span></span></span></button>
+        <p class="cell-cap">Loading to done. Tap: the band is woven bottom to top in eight picks of 140 ms, the pick line alternating sides, each beaten home; then it turns leaf with a knotted check.</p>
+      </div>
+      <div class="cell">
+        <button type="button" class="d1-btn d1-btn-off" disabled>Complet · 0 locuri</button>
+        <p class="cell-cap">Disabled. An unfinished band: undyed, bare warp ends at both ends, no stepped finish and no fringe.</p>
+      </div>
+      <div class="cell">
+        <div class="d1-row">
+          <button type="button" class="d1-tog" aria-label="Salvează turul"><span class="d1-tog-f"><b></b></span><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          <button type="button" class="d1-tog" aria-label="Anunță-mă la plecări noi"><span class="d1-tog-f"><b></b></span><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button>
+        </div>
+        <p class="cell-cap">Icon toggles. A stepped rhombus tile: a thread outline when off, woven rose in four rows from the bottom when on.</p>
+      </div>
+      <div class="cell">
+        <div class="d1-swrow"><button type="button" class="d1-sw" role="switch" aria-labelledby="d1-sw-l"><i class="d1-sw-t"></i><i class="d1-sw-s"></i></button><span id="d1-sw-l">Transfer de la aeroport</span></div>
+        <p class="cell-cap">Switch. The shuttle race: on throws the shuttle right in 180 ms and leaves a rose thread across the track; off throws it back and pulls the thread out.</p>
+      </div>
+      <div class="cell">
+        <div class="d1-tags"><span class="d1-tag">1 zi</span><span class="d1-tag">Vin</span><span class="d1-tag">Mănăstiri</span><span class="d1-tag d1-tag-new">Nou</span><span class="d1-tag d1-tag-last">Ultimele 3 locuri</span></div>
+        <p class="cell-cap">Tags. Woven labels with one stepped notch. Rose for new, ochre only for the last seats.</p>
+      </div>
+    </div>
+  </section>
+  <section class="grp" data-grp="cards"><h3 class="grp-h">Cards</h3>
+    <p class="grp-note">Cards sit straight on the wool page with no box around them. The picture is a kilim in a stepped frame, and the one ornament a card carries is the fringe along its bottom edge.</p>
+    <div class="grp-body">
+      <div class="cell">
+        <article class="d1-dest" role="link" tabindex="0">
+          <div class="d1-pic d1-st3"><canvas class="d1-kilim" data-map="orhei" width="24" height="18" aria-hidden="true"></canvas></div>
+          <h4 class="d1-dest-n">Orheiul Vechi</h4>
+          <p class="d1-dest-km">55 km din Chișinău</p>
+          <p class="d1-dest-l">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</p>
+          <span class="d1-tag">Mănăstiri</span>
+          <i class="d1-fringe" aria-hidden="true"></i>
+        </article>
+        <p class="cell-cap">Destination. Hover opens the shed: the picture lifts 3px and a rose pick passes under the name. Press: one beat, and the fringe swings.</p>
+      </div>
+      <div class="cell">
+        <article class="d1-tour">
+          <div class="d1-pic d1-st3"><canvas class="d1-kilim" data-map="cricova" width="24" height="18" aria-hidden="true"></canvas></div>
+          <div class="d1-tour-b">
+            <h4 class="d1-tour-n">Drumul vinului: Cricova și Mileștii Mici</h4>
+            <p class="d1-tour-f"><span>1 zi</span><i class="d1-knot"></i><span>8 ore</span><i class="d1-knot"></i><span>sâmbăta</span></p>
+            <p class="d1-tour-i"><i class="d1-knot"></i><span>Include transport, ghid, două degustări, prânz. Grup de cel mult 12.</span></p>
+            <p class="d1-tour-p">de la <b>115 €</b> de persoană</p>
+            <button type="button" class="d1-btn d1-btn-p"><span class="d1-btn-l">Rezervă un tur<i class="d1-pk"></i></span><i class="d1-tas"><b></b><b></b><b></b><b></b></i></button>
+          </div>
+          <i class="d1-fringe" aria-hidden="true"></i>
+        </article>
+        <p class="cell-cap">Tour. Three facts parted by knots, a leaf knot for what is included, the price numeral in Yeseva One at 40px.</p>
+      </div>
+      <div class="cell">
+        <blockquote class="d1-rev d1-st3">
+          <svg class="d1-quo" viewBox="0 0 9 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h3v3H1zM2 3h2v1H2zM1 4h2v1H1zM0 5h2v1H0zM6 0h3v3H6zM7 3h2v1H7zM6 4h2v1H6zM5 5h2v1H5z"/></svg>
+          <p>Am coborât la Cricova crezând că e un beci. E un oraș. Lina știe fiecare stradă pe nume.</p>
+          <footer><i></i><span>Ioana M., Cluj-Napoca · Drumul vinului, octombrie 2026</span></footer>
+        </blockquote>
+        <p class="cell-cap">Review. An undyed band; the opening quote mark is knotted in rose, the signature follows a small rhombus.</p>
+      </div>
+      <div class="cell">
+        <button type="button" class="d1-stat"><b>120 km</b><i class="d1-rule" aria-hidden="true"></i><span>de galerii subterane la Cricova</span></button>
+        <p class="cell-cap">Stat. The numeral weaves in from the bottom, twelve rows at 40 ms a row, on first view and on tap.</p>
+      </div>
+      <div class="cell">
+        <div class="d1-deps">
+          <div class="d1-dep" role="link" tabindex="0"><i class="d1-dep-k"></i><span class="d1-dep-d">Sâm, 12 dec · 08:30</span><span class="d1-dep-t">Drumul vinului</span><span class="d1-dep-s">6 locuri libere</span><svg class="d1-sag" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 .5 Q50 4 100 .5"/></svg></div>
+          <div class="d1-dep" role="link" tabindex="0"><i class="d1-dep-k"></i><span class="d1-dep-d">Dum, 13 dec · 09:00</span><span class="d1-dep-t">Orheiul Vechi și Butuceni</span><span class="d1-dep-s">3 locuri libere</span><svg class="d1-sag" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 .5 Q50 4 100 .5"/></svg></div>
+        </div>
+        <p class="cell-cap">Departure rows. One weft row each behind a rose knot; the thread under a row sags 2px at rest and pulls straight in 140 ms on hover.</p>
+      </div>
+    </div>
+  </section>
+  <section class="grp" data-grp="navigation"><h3 class="grp-h">Navigation</h3>
+    <p class="grp-note">The header is the breast beam of the loom. One shuttle and one weft thread mark where you are; choosing a link throws the shuttle to it.</p>
+    <div class="grp-body">
+      <div class="cell d1-cell-wide">
+        <div class="d1-navbox">
+          <header class="d1-beam">
+            <span class="d1-lock"><i class="d1-mark"></i>Lina’s Tour</span>
+            <div class="d1-links" role="tablist" aria-label="Meniu principal">
+              <button type="button" class="d1-link">Destinații</button>
+              <button type="button" class="d1-link">Tururi</button>
+              <button type="button" class="d1-link">Drumul vinului</button>
+              <button type="button" class="d1-link">Tradiții</button>
+              <button type="button" class="d1-link">Galerie</button>
+              <button type="button" class="d1-link">Despre noi</button>
+              <span class="d1-race" aria-hidden="true"><i class="d1-weft"></i><i class="d1-shut"></i></span>
+            </div>
+            <button type="button" class="d1-btn d1-btn-s"><span class="d1-btn-l">Rezervă un tur<i class="d1-pk"></i></span></button>
+          </header>
+        </div>
+        <p class="cell-cap">Desktop header. The shuttle is parked under the current page on a rose weft that starts at the first link. Choose another: a 260 ms throw with constant deceleration, the thread follows, then one beat.</p>
+      </div>
+      <div class="cell">
+        <div class="d1-filter d1-st" role="tablist" aria-label="Teme">
+          <button type="button" class="d1-fl"><span class="d1-fl-p">Toate</span></button>
+          <button type="button" class="d1-fl"><span class="d1-fl-p">Vin</span></button>
+          <button type="button" class="d1-fl"><span class="d1-fl-p">Mănăstiri</span></button>
+          <button type="button" class="d1-fl"><span class="d1-fl-p">Natură</span></button>
+          <button type="button" class="d1-fl"><span class="d1-fl-p">Sate</span></button>
+        </div>
+        <p class="cell-cap">Filter. The chosen label is lifted 3px by its heddle on a rose patch, four warp threads dropping back to the band. The old one drops in 120 ms; the new one lifts on a spring.</p>
+      </div>
+    </div>
+  </section>
+  <section class="grp" data-grp="form"><h3 class="grp-h">Booking form</h3>
+    <p class="grp-note">Each field is a warp thread with its label above. Focus shoots a rose pick along the thread; a valid field ties a leaf knot at its end; an error turns the thread madder and frays it. Choices are woven rose row by row.</p>
+    <div class="grp-body">
+      <div class="cell">
+        <form class="d1-form" id="d1-form" novalidate aria-labelledby="d1-form-h">
+          <h4 class="d1-form-h" id="d1-form-h">Cere o rezervare</h4>
+          <div class="d1-f is-ok">
+            <label for="d1-f-name">Numele tău</label>
+            <input id="d1-f-name" type="text" autocomplete="name" value="Ioana M.">
+            <i class="d1-f-th"><i></i><b></b></i>
+          </div>
+          <div class="d1-f is-err">
+            <label for="d1-contact">Telefon sau e-mail</label>
+            <input id="d1-contact" type="text" autocomplete="off" aria-invalid="true" aria-describedby="d1-contact-err">
+            <i class="d1-f-th"><i></i><b></b><svg class="d1-fray" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 1 L21 -3 M0 1 L22 2 M0 1 L19 7"/></svg></i>
+            <p class="d1-f-err" id="d1-contact-err">Scrie un telefon sau un e-mail.</p>
+          </div>
+          <div class="d1-f">
+            <label for="d1-tour">Turul</label>
+            <button type="button" class="d1-sel" id="d1-tour" aria-expanded="false" aria-controls="d1-tour-list"><span class="d1-sel-v">Drumul vinului: Cricova și Mileștii Mici</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            <i class="d1-f-th"><i></i><b></b></i>
+            <div class="d1-opts" id="d1-tour-list" role="radiogroup" aria-label="Turul" hidden>
+              <button type="button" class="d1-opt"><span>Drumul vinului: Cricova și Mileștii Mici</span><span>de la 115 €</span></button>
+              <button type="button" class="d1-opt"><span>Orheiul Vechi și Butuceni</span><span>de la 85 €</span></button>
+              <button type="button" class="d1-opt"><span>Nordul cetăților: Soroca</span><span>de la 95 €</span></button>
+              <button type="button" class="d1-opt"><span>Moldova în 4 zile</span><span>de la 590 €</span></button>
+            </div>
+          </div>
+          <div class="d1-f2">
+            <div class="d1-f is-ok">
+              <label for="d1-date">Data</label>
+              <input id="d1-date" type="text" autocomplete="off" value="12 decembrie 2026">
+              <i class="d1-f-th"><i></i><b></b></i>
+            </div>
+            <div class="d1-f">
+              <label for="d1-pers">Persoane</label>
+              <div class="d1-step">
+                <button type="button" class="d1-key" aria-label="Mai puține persoane"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input class="d1-num" id="d1-pers" inputmode="numeric" readonly value="2">
+                <button type="button" class="d1-key" aria-label="Mai multe persoane"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="d1-f">
+            <span class="d1-lab" id="d1-lang-l">Limba ghidului</span>
+            <div class="d1-radios" role="radiogroup" aria-labelledby="d1-lang-l">
+              <button type="button" class="d1-radio" id="d1-lang-ro"><i><b></b></i>Română</button>
+              <button type="button" class="d1-radio" id="d1-lang-ru"><i><b></b></i>Русский</button>
+              <button type="button" class="d1-radio" id="d1-lang-en"><i><b></b></i>English</button>
+            </div>
+          </div>
+          <div class="d1-check">
+            <input type="checkbox" id="d1-transfer" class="d1-vh">
+            <label for="d1-transfer"><span class="d1-ck"><b></b></span>Vreau transfer de la aeroport</label>
+          </div>
+          <button type="submit" class="d1-btn d1-btn-w d1-btn-send"><span class="d1-bd d1-st3"><i class="d1-bd-w"></i><i class="d1-bd-p"></i><span class="d1-bd-f"><svg class="d1-chk" viewBox="0 0 8 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 2h2v1H0zM1 3h2v1H1zM2 4h2v1H2zM3 3h2v1H3zM4 2h2v1H4zM5 1h2v1H5zM6 0h2v1H6z"/></svg><span class="d1-btn-l">Trimite cererea</span></span></span></button>
+        </form>
+        <p class="cell-cap">The whole form, live. It opens with one field filled and valid and one in error; type a phone or an e-mail to tie the knot, then send. After sending, every thread turns leaf; tap the button again to start over.</p>
+      </div>
+    </div>
+  </section>
+  <section class="grp" data-grp="itinerary"><h3 class="grp-h">Itinerary and numbers</h3>
+    <p class="grp-note">The day is one warp thread: rose as far as the tour has come, undyed ahead, a knot at every stop. Numbers are woven too: seats fill the cloth up to the fell, and a price that changes is unpicked and woven again.</p>
+    <div class="grp-body">
+      <div class="cell">
+        <ol class="d1-it" aria-label="Drumul vinului: Cricova și Mileștii Mici">
+          <li class="d1-it-s is-past"><i class="d1-it-w" aria-hidden="true"></i><b class="d1-it-k" aria-hidden="true"></b><span class="d1-it-t">08:30</span><span class="d1-it-x">Te luăm de la hotel</span></li>
+          <li class="d1-it-s is-past"><i class="d1-it-w" aria-hidden="true"></i><b class="d1-it-k" aria-hidden="true"></b><span class="d1-it-t">09:15</span><span class="d1-it-x">Cricova: cu trenulețul electric prin galerii</span></li>
+          <li class="d1-it-s is-now" aria-current="step"><i class="d1-it-w" aria-hidden="true"></i><b class="d1-it-k" aria-hidden="true"></b><span class="d1-it-t">11:00</span><span class="d1-it-x">Degustare: patru vinuri și un spumant</span></li>
+          <li class="d1-it-s is-next"><i class="d1-it-w" aria-hidden="true"></i><b class="d1-it-k" aria-hidden="true"></b><span class="d1-it-t">13:00</span><span class="d1-it-x">Prânz moldovenesc: zeamă, plăcinte, sarmale</span></li>
+          <li class="d1-it-s is-next"><i class="d1-it-w" aria-hidden="true"></i><b class="d1-it-k" aria-hidden="true"></b><span class="d1-it-t">15:00</span><span class="d1-it-x">Mileștii Mici: Colecția de Aur</span></li>
+          <li class="d1-it-s is-next"><i class="d1-it-w" aria-hidden="true"></i><b class="d1-it-k" aria-hidden="true"></b><span class="d1-it-t">17:30</span><span class="d1-it-x">Înapoi în Chișinău</span></li>
+        </ol>
+        <p class="cell-cap">Itinerary. One long warp thread with a knot per stop: rose down to the current stop (11:00), soot at 30% below it. On entry the thread is drawn downward, 160 ms a stop, and each knot lands on it with a beat.</p>
+      </div>
+      <div class="cell">
+        <div class="d1-seat">
+          <button type="button" class="d1-seat-bar" aria-labelledby="d1-seat-l"><i class="d1-seat-c"></i><i class="d1-seat-s"></i></button>
+          <p class="d1-seat-l" id="d1-seat-l"><b>6</b> din 12 locuri ocupate</p>
+        </div>
+        <p class="cell-cap">Seats taken. Cloth woven up to the fell at 6 of 12, a madder pick between seats, bare warp after it and a small shuttle waiting at the fell. On first view and on tap the cloth is woven again toward the fell, twelve picks at 40 ms, then beaten home.</p>
+      </div>
+      <div class="cell">
+        <div class="d1-pr">
+          <div class="d1-pr-p">
+            <span class="d1-lab" id="d1-pr-l">Persoane</span>
+            <div class="d1-step" role="group" aria-labelledby="d1-pr-l">
+              <button type="button" class="d1-key" aria-label="Mai puține persoane" disabled><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <span class="d1-pr-n">1</span>
+              <button type="button" class="d1-key" aria-label="Mai multe persoane"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+          <button type="button" class="d1-pr-v"><span class="d1-lab">Drumul vinului</span><b class="d1-pr-eur">115 €</b><i class="d1-rule" aria-hidden="true"></i><span class="d1-pr-u">de la 115 € de persoană</span></button>
+          <span class="d1-vh d1-pr-say" aria-live="polite"></span>
+        </div>
+        <p class="cell-cap">A number that changes. Persons 1 to 3 on the rhombus keys, or tap the price to step through 115, 230 and 345 € and back: the numeral unpicks top down in six rows over 120 ms, then the new one weaves in from the bottom, 40 ms a row.</p>
+      </div>
+    </div>
+  </section>
+  <section class="grp" data-grp="motion"><h3 class="grp-h">Motion</h3><div class="mt-wrap"><table class="mt"><thead><tr><th>Motion</th><th>Duration</th><th>Curve</th><th>Physics</th></tr></thead><tbody>
+    <tr><td>Pick</td><td>220 ms button hover · 240 ms phone blocks and menu rows · 320 ms card name · 360 ms in the 3D loom</td><td>Ease-out cubic: cubic-bezier(.33, 1, .68, 1) in CSS, rt.ease.out (1 − (1 − t)³) in script; the 3D shuttle 1 − (1 − t)²</td><td>One shuttle pass, decelerating across the width; it leaves a 2 px weft (scaleX from the entry side) that stays while hovered</td></tr>
+    <tr><td>Beat</td><td>150 ms: 60 ms in, 90 ms back · 3D reed 72 ms in, 90 ms back</td><td>rt.ease.out on each leg (keyframe at offset .4); the 3D reed quadratic</td><td>The new row knocked 2 px toward the cloth, no overshoot; in 3D once every 900 ms shed, pick and beat cycle</td></tr>
+    <tr><td>Tension and release</td><td>90 ms press · 658 ms release (the spring's own settle time)</td><td>Press rt.ease.out; release rt.spring sampled into linear()</td><td>scale(1.015, .94) under the thumb; release spring stiffness 520, damping 18, mass 1: ζ 0.39, 3.3 Hz, 26% overshoot, two visible swings, then the fringe swings</td></tr>
+    <tr><td>Pluck</td><td>520 ms</td><td>Per frame, 41 rt.decay samples</td><td>Standing wave on an SVG quadratic: the control point swings ±10 units so the thread's middle moves ±5 px, 9 Hz, ζ 0.12; hover and press both pluck, never twice at once</td></tr>
+    <tr><td>Fringe swing</td><td>1100 ms a warp end, neighbours 25 ms apart · menu threads 900 ms + 60 ms each</td><td>rt.wobble: linear between 37 rt.decay samples</td><td>Each end a pendulum hung from its knot: ±6°, 2.2 Hz, ζ 0.2, down to 5% by the end; the menu threads ±8°</td></tr>
+    <tr><td>Weave in</td><td>40 ms a row: 480 ms for 12 rows (stat, the cancelled band, the seat cloth), 240 ms for 6 (numerals), 160 ms for 4 (toggles, radios, checkbox)</td><td>steps(rows, end)</td><td>clip-path inset() opens from the bottom a row at a time while a 1 px rose pick line rides the fell on the same steps; the seat cloth grows toward its fell with the shuttle on the same steps</td></tr>
+    <tr><td>Unpick</td><td>1400 ms hold for 12 rows · 120 ms for a numeral (6 rows) or a toggle (4) · let go early: beaten back in 120 ms</td><td>Held: floor(p × 12) rows per frame; otherwise steps(rows, end)</td><td>Rows leave from the top down to bare warp; at the end the last thread snaps in two halves (160 ms, ease-out)</td></tr>
+    <tr><td>Shuttle throw (nav)</td><td>260 ms, then a 150 ms beat · switch 180 ms</td><td>rt.ease.out</td><td>The 22 × 7 px shuttle and its weft from the first link travel together, decelerating all the way; the beat knocks the race 2 px</td></tr>
+    <tr><td>Shed (menu)</td><td>Opens 280 ms; links woven in 240 ms each, from 100 ms, 70 ms apart · closes 200 ms</td><td>Open rt.ease.out; close rt.ease.in (t³)</td><td>clip-path inset() parts from the centre while two warp edges travel half the width each way; each link is one pick left to right</td></tr>
+  </tbody></table></div></section>
+</div>
+<script>
+const q = (s, p) => (p || root).querySelector(s);
+const qa = (s, p) => Array.from((p || root).querySelectorAll(s));
+const OUT = rt.ease.out;
+const REL = rt.spring({ stiffness: 520, damping: 18 });
+const LIFT = rt.spring({ stiffness: 380, damping: 22 });
+
+// stepped rhombus with n stairs a quadrant, as a clip-path
+const rhombus = (n) => {
+  const u = 50 / n; const R = [];
+  for (let i = 0; i < n; i++) R.push([50 + (i + 1) * u, i * u], [50 + (i + 1) * u, (i + 1) * u]);
+  for (let j = 0; j < n; j++) R.push([50 + (n - j) * u, 50 + j * u], [50 + (n - j) * u, 50 + (j + 1) * u]);
+  const L = R.slice().reverse().map(([x, y]) => [100 - x, y]);
+  return 'polygon(' + R.concat(L).map(([x, y]) => `${+x.toFixed(2)}% ${+y.toFixed(2)}%`).join(',') + ')';
+};
+root.style.setProperty('--d1-rh3', rhombus(3));
+root.style.setProperty('--d1-rh6', rhombus(6));
+
+// beat: 2px toward the cloth in 60ms, back in 90ms, no bounce
+const beat = (el, dy = -2) => rt.anim(el, [
+  { transform: 'translateY(0)', easing: OUT },
+  { transform: `translateY(${dy}px)`, offset: 0.4, easing: OUT },
+  { transform: 'translateY(0)' },
+], { duration: 150 });
+
+// weave in: rows from the bottom up, a rose pick line riding the fell
+const weave = (el, rows = 12, per = 40) => {
+  const o = { duration: rows * per, easing: `steps(${rows}, end)` };
+  if (el.tagName !== 'INPUT' && !rt.reduced) {
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    const line = rt.el('i', { class: 'd1-fell' });
+    el.appendChild(line);
+    const h = el.getBoundingClientRect().height;
+    rt.anim(line, [{ transform: `translateY(${h}px)` }, { transform: 'translateY(0)' }], o).onfinish = () => line.remove();
+  }
+  return rt.anim(el, [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], o);
+};
+// unpick: rows leave from the top down
+const unpick = (el, rows = 12, ms = 480) => rt.anim(el, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(100% 0 0 0)' }], { duration: ms, easing: `steps(${rows}, end)` });
+const reweave = (el, set) => { unpick(el, 6, 120).onfinish = () => { set(); weave(el, 6, 40); }; };
+
+// fringe: built to the width, each end a pendulum
+const fillFringe = (fr) => {
+  const n = Math.max(0, Math.floor((fr.clientWidth - 2) / 8));
+  if (fr.childElementCount !== n) fr.innerHTML = '<i></i>'.repeat(n);
+};
+const fringeRO = new ResizeObserver((es) => es.forEach((e) => fillFringe(e.target)));
+qa('.d1-fringe').forEach((f) => { fillFringe(f); fringeRO.observe(f); });
+const swing = (fr) => {
+  if (rt.reduced || !fr) return;
+  Array.from(fr.children).forEach((e, i) => setTimeout(() => rt.wobble(e, { amp: 6, hz: 2.2, zeta: 0.2, ms: 1100 }), i * 25));
+};
+
+// pluck: a standing wave on one thread (5px, 9Hz, zeta .12)
+const pluck = (path, y = 6) => {
+  if (rt.reduced || path.d1Busy) return;
+  path.d1Busy = true;
+  const vals = rt.decay({ amp: 5, hz: 9, zeta: 0.12, ms: 520, steps: 40 });
+  const t0 = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / 520);
+    const v = vals[Math.round(k * 40)];
+    path.setAttribute('d', `M0 ${y} Q50 ${(y + v * 2).toFixed(2)} 100 ${y}`);
+    if (k < 1) requestAnimationFrame(step); else path.d1Busy = false;
+  };
+  requestAnimationFrame(step);
+};
+
+// tension: the band stretches under the thumb and springs back
+const tension = (el, tap) => {
+  let a = null;
+  rt.press(el, {
+    down() { a = rt.anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.015, .94)' }], { duration: 90, easing: OUT, fill: 'forwards' }); },
+    up() {
+      if (a) a.cancel();
+      rt.anim(el, [{ transform: 'scale(1.015, .94)' }, { transform: 'scale(1)' }], { duration: REL.duration, easing: REL.easing });
+      swing(q('.d1-tas', el));
+    },
+    tap(e) { if (tap) tap(e); },
+  });
+};
+
+rt.clock((c) => {
+  qa('.d1-time').forEach((n) => { n.textContent = c.time; });
+  qa('.d1-sun').forEach((n) => { n.textContent = c.sunLine; });
+});
+
+// nav: the shuttle is thrown to the chosen link, the weft follows, one beat
+qa('.d1-beam').forEach((beam) => {
+  const box = q('.d1-links', beam); const links = qa('.d1-link', box);
+  const race = q('.d1-race', box); const weft = q('.d1-weft', box); const shut = q('.d1-shut', box);
+  let cur = 0; let sx = 37; let wl = 0.37;
+  const place = (throwIt) => {
+    const l = links[cur];
+    if (!l.offsetWidth) return;
+    const pad = parseFloat(getComputedStyle(links[0]).paddingLeft) || 0;
+    const x0 = links[0].offsetLeft + pad;
+    const nx = l.offsetLeft + l.offsetWidth / 2 - 11;
+    const nw = Math.max(0.01, (nx + 11 - x0) / 100);
+    weft.style.left = `${x0}px`;
+    if (throwIt) {
+      rt.anim(shut, [{ transform: `translateX(${sx}px)` }, { transform: `translateX(${nx}px)` }], { duration: 260, easing: OUT });
+      rt.anim(weft, [{ transform: `scaleX(${wl})` }, { transform: `scaleX(${nw})` }], { duration: 260, easing: OUT }).onfinish = () => beat(race);
+    }
+    sx = nx; wl = nw;
+    shut.style.transform = `translateX(${nx}px)`;
+    weft.style.transform = `scaleX(${nw})`;
+  };
+  rt.radio(links, (i) => { cur = i; place(true); }, 0, { role: 'tab' });
+  new ResizeObserver(() => place(false)).observe(box);
+  place(false);
+  const burger = q('.d1-burger', beam);
+  // the frame's burger opens the shed menu below; any other beam's burger only plucks its threads
+  if (burger && !beam.closest('.d1-site')) tension(burger, () => qa('i', burger).forEach((t, i) => rt.wobble(t, { amp: 8, hz: 2.2, zeta: 0.2, ms: 900 + i * 60 })));
+});
+// ── kilim painters: one knot is one pixel; every dye has a second lot (abrash) ──
+const DYE = {
+  '.': [rt.hex('soot'), rt.mix('soot', 'bark', 0.16)],
+  r: [rt.hex('rose'), rt.mix('rose', 'madder', 0.24)],
+  m: [rt.hex('madder'), rt.mix('madder', 'soot', 0.2)],
+  g: [rt.hex('leaf'), rt.mix('leaf', 'soot', 0.2)],
+  o: [rt.hex('ochre'), rt.mix('ochre', 'bark', 0.18)],
+  w: [rt.hex('wool'), rt.hex('fleece')],
+  f: [rt.hex('fleece'), rt.mix('fleece', 'ash', 0.35)],
+  a: [rt.hex('ash'), rt.mix('ash', 'bark', 0.22)],
+  b: [rt.hex('blush'), rt.mix('blush', 'rose', 0.22)],
+};
+const flip = (s) => s + s.split('').reverse().join('');
+const render = (cv, grid, seed) => {
+  const g = cv.getContext('2d'); const rnd = rt.rand(seed);
+  cv.width = grid[0].length; cv.height = grid.length;
+  grid.forEach((row, y) => {
+    const lot = rnd() < 0.3;
+    for (let x = 0; x < row.length; x++) {
+      const d = DYE[row[x]] || DYE['.'];
+      g.fillStyle = d[(lot ? rnd() < 0.7 : rnd() < 0.08) ? 1 : 0];
+      g.fillRect(x, y, 1, 1);
+    }
+  });
+};
+// 22 x 16 knots inside a one-knot border; rows of 11 are mirrored
+const MAPS = {
+  orhei: [
+    '................o.....', '...............ooo....', '....r...........o.....', '...rrr..........r.....',
+    '....r..........rrr....', '..............rrrrr...', '..............wwwww...', '..............w.w.w...',
+    '..............wwwww...', '..........afffffffffff', '..........af.fffff.fff', '......afffffffffffffff',
+    '......af.ffff.ffffffff', '..afffffffffffffffffff', '..af.fffff.fffff.fffff', 'gggggggggggggggggggggg',
+  ],
+  cricova: [
+    '..........g', '..g......rm', '.ggg...rmrm', '..g......mr', '..........m', '...........', '......fffff', '....fffffff',
+    '...fff.....', '..fff......', '..ff.....oo', '..ff...oorr', '..ff...orrw', '..ff...oorr', '..ff.....oo', 'mmmmmmmmmmm',
+  ],
+  soroca: [
+    '...........', '....ww.ww.w', '....wwwwwww', '..r..afffff', '.rrr.aff.ff', '..r..afffff', '.....afffff', '.....af.fff',
+    '.....affff.', '.....afff..', '.....afff..', 'ggggggggggg', '...........',
+    '..b...b...b...b...b...', '.b.b.b.b.b.b.b.b.b.b.b', 'b...b...b...b...b...b.',
+  ],
+};
+const paintMap = (cv, key) => {
+  const src = MAPS[key];
+  if (!src) return;
+  const grid = [];
+  for (let y = 0; y < 18; y++) {
+    let row = '';
+    for (let x = 0; x < 24; x++) {
+      if (x === 0 || x === 23 || y === 0 || y === 17) row += (x + y) % 4 === 0 ? 'o' : 'm';
+      else { const r = src[y - 1] || ''; row += (r.length === 11 ? flip(r) : r)[x - 1] || '.'; }
+    }
+    grid.push(row);
+  }
+  render(cv, grid, key.length * 131);
+};
+// the rose carpet: 96 knots across the loom, 64 along the warp, tiling along the warp
+const ROSE = ['....rrr', '..rrrmm', '.rrmmmr', '.rmmrrr', 'rrmrrbb', 'rmmrbbo', 'rmrrboo'];
+const paintCarpet = (cv) => {
+  const WK = 96; const HK = 64; const grid = [];
+  for (let y = 0; y < HK; y++) grid.push(new Array(WK).fill('.'));
+  const put = (x, y, ch) => { if (x >= 0 && x < WK && ch !== '.') grid[((y % HK) + HK) % HK][x] = ch; };
+  for (let y = 0; y < HK; y++) {
+    const z = y % 8; const t = z < 4 ? z : 7 - z;
+    [[0, 1], [WK - 1, -1]].forEach(([x0, dir]) => {
+      put(x0, y, 'm'); put(x0 + dir, y, 'm');
+      put(x0 + dir * (3 + t), y, 'o'); put(x0 + dir * (4 + t), y, 'g');
+      put(x0 + dir * 9, y, 'r');
+    });
+  }
+  const rose = (cx, cy) => {
+    for (let j = 0; j < 14; j++) { const row = flip(ROSE[j < 7 ? j : 13 - j]); for (let i = 0; i < 14; i++) put(cx - 7 + i, cy - 7 + j, row[i]); }
+    [[7, -8, 1, -1], [-8, -8, -1, -1], [7, 7, 1, 1], [-8, 7, -1, 1]].forEach(([ox, oy, dx, dy]) => {
+      [1, 2, 3, 3, 2, 1].forEach((w, i) => { for (let k = 0; k < w; k++) put(cx + ox + dx * (i + k), cy + oy + dy * i, 'g'); });
+    });
+  };
+  const bud = (cx, cy) => {
+    [0, 1, 2, 1, 0].forEach((w, j) => { for (let i = -w; i <= w; i++) put(cx + i, cy - 2 + j, 'o'); });
+    put(cx, cy, 'm');
+  };
+  rose(22, 16); rose(74, 16); rose(48, 48);
+  bud(48, 16); bud(22, 48); bud(74, 48);
+  render(cv, grid.map((r) => r.join('')), 7);
+};
+qa('.d1-kilim').forEach((cv) => paintMap(cv, cv.dataset.map));
+qa('.d1-carpet').forEach((cv) => paintCarpet(cv));
+
+// every plain band: tension under the thumb, spring and fringe on release
+qa('.d1-btn').forEach((b) => { if (!b.classList.contains('d1-btn-w')) tension(b); });
+qa('.d1-btn-3').forEach((b) => {
+  const path = q('path', b);
+  b.addEventListener('mouseenter', () => pluck(path));
+  rt.press(b, { down: () => pluck(path) });
+});
+// destination cards: one beat on press, the fringe swings on release
+qa('.d1-dest').forEach((c) => rt.press(c, { down: () => beat(c, 2), up: () => swing(q('.d1-fringe', c)) }));
+// rows and cards that are pressed as a whole: one beat, then the fringe
+qa('.d1-ph-card, .d1-ph-tour, .d1-dep').forEach((c) => rt.press(c, { down: () => beat(c, 2), up: () => swing(q('.d1-fringe', c)) }));
+
+// ── menus: the shed opens (the warp parts left and right) and the links are woven in as bands ──
+// One for the phone, one for the frame's collapsed nav.
+const shedMenu = (menu, btn) => {
+  let open = false;
+  const set = (on) => {
+    if (on === open) return;
+    open = on;
+    btn.setAttribute('aria-expanded', String(on));
+    const edges = qa('.d1-menu-e', menu);
+    if (on) {
+      menu.hidden = false;
+      const w = menu.clientWidth / 2;
+      rt.anim(menu, [{ clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 280, easing: OUT });
+      edges.forEach((e, i) => rt.anim(e, [{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${(i ? 1 : -1) * w}px)`, opacity: 1 }], { duration: 280, easing: OUT }));
+      qa('.d1-menu-a, .d1-btn', menu).forEach((r, i) => {
+        rt.anim(r, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 240, delay: 100 + i * 70, easing: OUT, fill: 'backwards' });
+      });
+    } else {
+      const w = menu.clientWidth / 2;
+      edges.forEach((e, i) => rt.anim(e, [{ transform: `translateX(${(i ? 1 : -1) * w}px)`, opacity: 1 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 200, easing: rt.ease.in }));
+      rt.anim(menu, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 50% 0 50%)' }], { duration: 200, easing: rt.ease.in }).onfinish = () => { if (!open) menu.hidden = true; };
+      if (menu.contains(document.activeElement)) btn.focus({ preventScroll: true });
+    }
+  };
+  tension(btn, () => set(!open));
+  qa('.d1-menu-a', menu).forEach((a) => rt.press(a, { down: () => beat(a, 2), tap: () => set(false) }));
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  return set;
+};
+const site = q('.d1-site');
+const setSiteMenu = shedMenu(q('.d1-menu-site', site), q('.d1-beam .d1-burger', site));
+// the frame grows past the width where the links fit: the menu has nothing left to do
+new ResizeObserver(() => { if (site.getBoundingClientRect().width > 760) setSiteMenu(false); }).observe(site);
+
+// ── phone: the same menu, and the entry choreography ──
+const phone = q('.d1-ph');
+const setMenu = shedMenu(q('.d1-menu', phone), q('.d1-ph-bar .d1-burger', phone));
+
+const phWarp = q('.d1-ph-warp', phone);
+rt.onEnter(phone, () => {
+  setMenu(false);
+  // warp threads drop from the beam, 12ms apart, 380ms each
+  const n = Math.floor(phone.clientWidth / 12);
+  phWarp.innerHTML = '<i></i>'.repeat(n);
+  const total = n * 12 + 380 + 5 * 90 + 400;
+  rt.anim(phWarp, [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: total });
+  Array.from(phWarp.children).forEach((th, i) => rt.anim(th, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 380, delay: i * 12, easing: OUT, fill: 'backwards' }));
+  // the beam settles
+  const bar = q('.d1-ph-bar', phone);
+  rt.anim(bar, [{ transform: 'translateY(-8px)' }, { transform: 'translateY(0)' }], { duration: REL.duration, easing: REL.easing });
+  // each block: one pick left to right, then one beat
+  const t0 = 380;
+  qa('.d1-ph-blk', phone).forEach((b, i) => {
+    rt.anim(b, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 240, delay: t0 + i * 90, easing: OUT, fill: 'backwards' }).onfinish = () => beat(b, 2);
+  });
+  rt.wait(t0 + 2 * 90 + 260).then(() => weave(q('.d1-ph-eur', phone), 6, 40));
+  rt.wait(t0 + 4 * 90 + 300).then(() => qa('.d1-fringe', phone).forEach(swing));
+});
+// ── buttons ──
+// destructive: hold unpicks the band row by row; let go early and the rows are beaten back
+qa('.d1-btn-d').forEach((b) => {
+  const layers = [q('.d1-bd-w', b), q('.d1-bd-f', b)];
+  let off = false;
+  const clip = (rows) => layers.forEach((l) => { l.style.clipPath = rows ? `inset(${(rows / 12) * 100}% 0 0 0)` : ''; });
+  rt.hold(b, {
+    ms: 1400,
+    progress(p) { if (!off) clip(Math.floor(p * 12)); },
+    cancel(p) {
+      if (off) return;
+      const rows = Math.floor(p * 12);
+      clip(0);
+      if (rows) layers.forEach((l) => rt.anim(l, [{ clipPath: `inset(${(rows / 12) * 100}% 0 0 0)` }, { clipPath: 'inset(0 0 0 0)' }], { duration: 120, easing: `steps(${rows}, end)` }));
+    },
+    done() {
+      if (off) return;
+      off = true;
+      clip(0);
+      b.classList.add('is-off');
+      qa('.d1-snap', b).forEach((s) => rt.anim(s, [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(0)', opacity: 1 }], { duration: 160, easing: OUT }));
+      weave(q('.d1-bd-o', b), 6, 40);
+      rt.wait(2800).then(() => { b.classList.remove('is-off'); layers.forEach((l) => weave(l, 12, 40)); off = false; });
+    },
+  });
+});
+
+// loading to done: eight picks of 140ms, alternating sides, each beaten home; then leaf
+const loader = (b, hooks = {}) => {
+  const wov = q('.d1-bd-w', b); const pick = q('.d1-bd-p', b); const lab = q('.d1-btn-l', b);
+  const idle = lab.textContent; let state = 'idle';
+  const reset = () => {
+    state = 'idle';
+    b.classList.remove('is-done');
+    lab.textContent = idle;
+    weave(wov, 4, 40);
+    if (hooks.reset) hooks.reset();
+  };
+  // a keyboard press reaches run twice (the form's submit, then the button's own tap 110 ms
+  // later): one activation is all that counts inside 400 ms
+  let last = -1e9;
+  const run = async () => {
+    const now = performance.now();
+    if (now - last < 400) return;
+    last = now;
+    if (state === 'done') { reset(); return; }
+    if (state !== 'idle' || (hooks.check && !hooks.check())) return;
+    state = 'busy';
+    b.setAttribute('aria-busy', 'true');
+    lab.textContent = 'Se trimite…';
+    const h = wov.getBoundingClientRect().height;
+    wov.style.clipPath = 'inset(100% 0 0 0)';
+    for (let i = 1; i <= 8; i++) {
+      pick.style.top = `${Math.round(h - (i * h) / 8)}px`;
+      pick.style.transformOrigin = i % 2 ? '0 50%' : '100% 50%';
+      rt.anim(pick, [{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 110, easing: OUT });
+      await rt.wait(110);
+      wov.style.clipPath = `inset(${(1 - i / 8) * 100}% 0 0 0)`;
+      beat(wov, 2);
+      await rt.wait(30);
+    }
+    wov.style.clipPath = '';
+    b.removeAttribute('aria-busy');
+    b.classList.add('is-done');
+    lab.textContent = 'Trimis · te sunăm azi';
+    state = 'done';
+    weave(wov, 4, 40);
+    if (hooks.done) hooks.done();
+    if (hooks.auto) rt.wait(3200).then(() => { if (state === 'done') reset(); });
+  };
+  tension(b, run);
+  return run;
+};
+qa('.grp[data-grp="buttons"] .d1-btn-send').forEach((b) => loader(b, { auto: true }));
+
+// icon toggles: woven in four rows from the bottom, unpicked from the top
+qa('.d1-tog').forEach((b, i) => rt.toggle(b, (on) => {
+  const f = q('.d1-tog-f b', b);
+  if (on) weave(f, 4, 40); else unpick(f, 4, 120);
+  beat(b, 2);
+}, i === 0));
+// switch: the shuttle is thrown across the race and leaves a thread
+qa('.d1-sw').forEach((s) => rt.toggle(s, (on) => {
+  const a = on ? 0 : 1; const z = on ? 1 : 0;
+  rt.anim(q('.d1-sw-s', s), [{ transform: `translateX(${a * 32}px)` }, { transform: `translateX(${z * 32}px)` }], { duration: 180, easing: OUT });
+  rt.anim(q('.d1-sw-t', s), [{ transform: `scaleX(${a * 0.55})` }, { transform: `scaleX(${z * 0.55})` }], { duration: 180, easing: OUT });
+}, false));
+// stat: the numeral weaves in on first view and on tap
+qa('.d1-stat').forEach((s) => {
+  const num = q('b', s);
+  rt.press(s, { tap: () => weave(num, 12, 40) });
+  rt.onEnter(s, () => weave(num, 12, 40));
+});
+// filter: the old label drops in 120ms, the new one is lifted by its heddle on a spring
+qa('.d1-filter').forEach((f) => {
+  const items = qa('.d1-fl', f);
+  rt.radio(items, (i, prev) => {
+    rt.anim(q('.d1-fl-p', items[prev]), [{ transform: 'translateY(-3px)' }, { transform: 'translateY(0)' }], { duration: 120, easing: OUT });
+    rt.anim(q('.d1-fl-p', items[i]), [{ transform: 'translateY(0)' }, { transform: 'translateY(-3px)' }], { duration: LIFT.duration, easing: LIFT.easing });
+  }, 0, { role: 'tab' });
+});
+// stepper: two rhombus keys around a numeral that reweaves (1 to 12)
+const stepper = (box, onChange) => {
+  const keys = qa('.d1-key', box); const out = q('.d1-num', box);
+  let n = +out.value || 1;
+  const set = (v) => {
+    n = rt.clamp(v, 1, 12);
+    keys[0].disabled = n <= 1;
+    keys[1].disabled = n >= 12;
+    reweave(out, () => { out.value = String(n); });
+    if (onChange) onChange(n);
+  };
+  rt.press(keys[0], { down: () => beat(keys[0], 2), tap: () => set(n - 1) });
+  rt.press(keys[1], { down: () => beat(keys[1], 2), tap: () => set(n + 1) });
+  keys[0].disabled = n <= 1;
+  return { step: () => set(n >= 12 ? 1 : n + 1) };
+};
+
+// ── booking form ──
+const form = q('.d1-form');
+const contact = q('#d1-contact', form);
+const contactOk = () => {
+  const v = contact.value.trim();
+  return /^\S+@\S+\.\S+$/.test(v) || v.replace(/\D/g, '').length >= 6;
+};
+const mark = (input, ok, showErr) => {
+  const f = input.closest('.d1-f');
+  f.classList.toggle('is-ok', ok);
+  f.classList.toggle('is-err', !ok && showErr);
+  input.setAttribute('aria-invalid', String(!ok && showErr));
+};
+contact.addEventListener('input', () => mark(contact, contactOk(), contact.closest('.d1-f').classList.contains('is-err')));
+contact.addEventListener('blur', () => mark(contact, contactOk(), true));
+qa('#d1-f-name, #d1-date', form).forEach((i) => i.addEventListener('input', () => mark(i, i.value.trim().length > 1, false)));
+// select: a list of rows, the chosen one woven rose
+const sel = q('.d1-sel', form); const opts = q('.d1-opts', form); const optRows = qa('.d1-opt', opts); const selV = q('.d1-sel-v', sel);
+const openSel = (on) => {
+  sel.setAttribute('aria-expanded', String(on));
+  opts.hidden = !on;
+  if (on) optRows.forEach((o, i) => rt.anim(o, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 220, delay: i * 40, easing: OUT, fill: 'backwards' }));
+};
+rt.press(sel, { tap: () => openSel(opts.hidden) });
+rt.radio(optRows, (i, prev, row) => {
+  reweave(selV, () => { selV.textContent = q('span', row).textContent; });
+  openSel(false);
+}, 0, { role: 'radio' });
+stepper(q('.d1-step', form));
+rt.radio(qa('.d1-radio', form), (i, prev, btn) => {
+  const all = qa('.d1-radio i b', form);
+  unpick(all[prev], 4, 120);
+  weave(all[i], 4, 40);
+  void btn;
+}, 0, { role: 'radio' });
+const transfer = q('#d1-transfer', form);
+transfer.addEventListener('change', () => {
+  const b = q('.d1-ck b', form);
+  if (transfer.checked) weave(b, 4, 40); else unpick(b, 4, 120);
+});
+const send = loader(q('.d1-btn-send', form), {
+  check() {
+    const ok = contactOk();
+    mark(contact, ok, true);
+    if (!ok) { contact.focus(); beat(contact.closest('.d1-f'), 2); }
+    return ok;
+  },
+  done() { form.classList.add('is-sent'); },
+  reset() { form.classList.remove('is-sent'); },
+});
+form.addEventListener('submit', (e) => { e.preventDefault(); send(); });
+
+// ── itinerary and numbers ──
+// itinerary: the thread is drawn downward a stop at a time; each knot lands, then one beat
+const IT_SEG = 160;
+qa('.d1-it').forEach((list) => {
+  const stops = qa('.d1-it-s', list);
+  rt.onEnter(list, () => stops.forEach((s, i) => {
+    const at = i * IT_SEG; const k = q('.d1-it-k', s);
+    rt.anim(q('.d1-it-w', s), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: IT_SEG, delay: at, easing: 'linear', fill: 'backwards' });
+    rt.anim(k, [{ transform: 'translateY(-10px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 120, delay: at, easing: OUT, fill: 'backwards' }).onfinish = () => beat(k, 2);
+    qa('.d1-it-t, .d1-it-x', s).forEach((t) => rt.anim(t, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 240, delay: at + 60, easing: OUT, fill: 'backwards' }));
+  }));
+});
+// seats: the cloth is woven toward the fell in twelve picks, the shuttle riding the fell; then beaten home
+const beatX = (el, dx = -2) => rt.anim(el, [
+  { transform: 'translateX(0)', easing: OUT },
+  { transform: `translateX(${dx}px)`, offset: 0.4, easing: OUT },
+  { transform: 'translateX(0)' },
+], { duration: 150 });
+qa('.d1-seat-bar').forEach((bar) => {
+  const cloth = q('.d1-seat-c', bar); const shut = q('.d1-seat-s', bar);
+  const run = () => {
+    const w = cloth.getBoundingClientRect().width;
+    const o = { duration: 12 * 40, easing: 'steps(12, end)' };
+    rt.anim(cloth, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], o);
+    rt.anim(shut, [{ transform: `translateX(${-w}px)` }, { transform: 'translateX(0)' }], o).onfinish = () => { beatX(cloth); beatX(shut); };
+  };
+  rt.press(bar, { tap: run });
+  rt.onEnter(bar, run);
+});
+// price: persons 1 to 3; the numerals unpick (6 rows, 120ms) and the new ones weave in
+const PER = 115;
+qa('.d1-pr').forEach((box) => {
+  const keys = qa('.d1-key', box); const num = q('.d1-pr-n', box);
+  const eur = q('.d1-pr-eur', box); const say = q('.d1-pr-say', box); const btn = q('.d1-pr-v', box);
+  let n = 1; let dir = 1;
+  const set = (v) => {
+    const nv = rt.clamp(v, 1, 3);
+    if (nv === n) return;
+    n = nv;
+    keys[0].disabled = n <= 1;
+    keys[1].disabled = n >= 3;
+    reweave(num, () => { num.textContent = String(n); });
+    reweave(eur, () => { eur.textContent = `${n * PER} €`; });
+    say.textContent = `${n * PER} €`;
+  };
+  rt.press(keys[0], { down: () => beat(keys[0], 2), tap: () => set(n - 1) });
+  rt.press(keys[1], { down: () => beat(keys[1], 2), tap: () => set(n + 1) });
+  rt.press(btn, { down: () => beat(btn, 2), tap: () => { if (n + dir < 1 || n + dir > 3) dir = -dir; set(n + dir); } });
+});
+//@js
+// ── the loom at work. X across the loom, Z along the warp (the weaver at +Z), Y up ──
+rt.stage3d(q('.d1-s3'), (ctx) => {
+  const T = ctx.THREE; const scene = ctx.scene; const cam = ctx.camera;
+  const W = 2.4; const ZN = 1.5; const ZH = -0.2; const ZF = -1.7; const N = 110;
+  const ROWH = 0.05; const ROWS = 28; const ROLL = 9; const LIFT_Y = 0.07; const CYC = 0.9;
+  const SX = W / 2 + 0.16;
+  // unlit materials; shading is baked into vertex colours from one fixed light
+  const sun = new T.Vector3(0.35, 0.85, 0.4).normalize();
+  const wood = new T.MeshBasicMaterial({ vertexColors: true });
+  const lit = (geo, col) => {
+    const n = geo.attributes.normal.array; const out = [];
+    for (let i = 0; i < n.length; i += 3) {
+      const s = 0.6 + 0.4 * Math.max(0, n[i] * sun.x + n[i + 1] * sun.y + n[i + 2] * sun.z);
+      out.push(col.r * s, col.g * s, col.b * s);
+    }
+    geo.setAttribute('color', new T.Float32BufferAttribute(out, 3));
+    return geo;
+  };
+  const part = (geo, col, x, y, z, parent) => {
+    const m = new T.Mesh(lit(geo, col), wood);
+    m.position.set(x, y, z);
+    (parent || scene).add(m);
+    return m;
+  };
+  const threads = (pos, name, opacity, parent) => {
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    (parent || scene).add(new T.LineSegments(g, new T.LineBasicMaterial({ color: ctx.color(name), transparent: true, opacity })));
+    return g.attributes.position;
+  };
+  const xAt = (i) => -W / 2 + (i / (N - 1)) * W;
+  const timber = ctx.color('bark').lerp(ctx.color('ash'), 0.22);
+  const dark = ctx.color('bark');
+  const rose = ctx.color('rose');
+
+  // the frame: side rails, legs, the two beams, the uprights and the top bar the shafts hang from
+  [-SX, SX].forEach((x) => {
+    part(new T.BoxGeometry(0.07, 0.09, ZN - ZF + 0.3), timber, x, -0.07, (ZN + ZF) / 2);
+    part(new T.BoxGeometry(0.07, 0.8, 0.07), dark, x, -0.5, ZN - 0.02);
+    part(new T.BoxGeometry(0.07, 0.8, 0.07), dark, x, -0.5, ZF + 0.02);
+    part(new T.BoxGeometry(0.07, 1, 0.07), timber, x, 0.28, ZH);
+  });
+  part(new T.BoxGeometry(SX * 2 + 0.07, 0.07, 0.07), timber, 0, 0.78, ZH);
+  [ZN, ZF].forEach((z) => part(new T.CylinderGeometry(0.07, 0.07, SX * 2 + 0.2, 12).rotateZ(Math.PI / 2), timber, 0, -0.075, z));
+
+  // warp: odd and even threads, each fell -> heddle eye -> far beam
+  const warp = [0, 1].map((par) => {
+    const pos = [];
+    for (let i = par; i < N; i += 2) pos.push(xAt(i), 0, ZN, xAt(i), 0, ZH, xAt(i), 0, ZH, xAt(i), 0, ZF);
+    return threads(pos, 'ash', 0.85);
+  });
+  const setWarp = (attr, fellZ, y) => {
+    const a = attr.array;
+    for (let k = 0; k < a.length; k += 12) { a[k + 2] = fellZ; a[k + 4] = y; a[k + 7] = y; }
+    attr.needsUpdate = true;
+  };
+  // heddle shafts: two frames that rise and fall in antiphase
+  const shafts = [0, 1].map((par) => {
+    const g = new T.Group(); const pos = [];
+    for (let i = par; i < N; i += 2) pos.push(xAt(i), 0.4, 0, xAt(i), -0.22, 0);
+    threads(pos, 'fleece', 0.4, g);
+    part(new T.BoxGeometry(W + 0.14, 0.035, 0.03), timber, 0, 0.4, 0, g);
+    part(new T.BoxGeometry(W + 0.14, 0.035, 0.03), timber, 0, -0.22, 0, g);
+    g.position.z = ZH + (par ? 0.03 : -0.03);
+    scene.add(g);
+    return g;
+  });
+  // reed and beater
+  const reed = new T.Group();
+  const dents = [];
+  for (let i = 0; i <= 56; i++) dents.push(-W / 2 + (i / 56) * W, 0.14, 0, -W / 2 + (i / 56) * W, -0.14, 0);
+  threads(dents, 'ash', 0.45, reed);
+  part(new T.BoxGeometry(W + 0.24, 0.05, 0.04), timber, 0, 0.14, 0, reed);
+  part(new T.BoxGeometry(W + 0.24, 0.05, 0.04), timber, 0, -0.14, 0, reed);
+  scene.add(reed);
+
+  // the cloth: a plane whose top edge (first rows of the index) is the weaver's edge
+  const cv = document.createElement('canvas');
+  paintCarpet(cv);
+  const tex = ctx.texture(cv, { repeat: true, nearest: true });
+  tex.repeat.set(1, (ROWS * 2) / 64);
+  const clothGeo = new T.PlaneGeometry(W, ROWS * ROWH, 1, ROWS);
+  const cloth = new T.Mesh(clothGeo, new T.MeshBasicMaterial({ map: tex, side: T.DoubleSide }));
+  cloth.rotation.x = Math.PI / 2;
+  cloth.position.set(0, 0.008, ZN - (ROWS * ROWH) / 2);
+  scene.add(cloth);
+
+  // shuttle: two four-sided cones base to base, a wool bobbin on top; and the weft it leaves
+  const shuttle = new T.Group();
+  part(new T.ConeGeometry(0.04, 0.17, 4).rotateZ(-Math.PI / 2).translate(0.085, 0, 0), rose, 0, 0, 0, shuttle);
+  part(new T.ConeGeometry(0.04, 0.17, 4).rotateZ(Math.PI / 2).translate(-0.085, 0, 0), rose, 0, 0, 0, shuttle);
+  part(new T.BoxGeometry(0.1, 0.012, 0.03), ctx.color('wool'), 0, 0.03, 0, shuttle);
+  shuttle.scale.set(1, 0.7, 1.2);
+  scene.add(shuttle);
+  const weft = part(new T.BoxGeometry(1, 0.01, 0.016), rose, 0, 0.012, 0);
+
+  const target = new T.Vector3(0, 0.12, -0.05);
+  let aspect = 1; let yaw = 0; let pitch = 0;
+  let rows = 19; let beatN = -1; let roll = 0; let rollT = 0;
+  const smooth = (v) => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
+
+  // one cycle of 900ms: shed opens 0-.2, pick .2-.6, beat .6-.78, shed closes .74-.94
+  const frame = (dt, t) => {
+    const tt = t + 0.36; const n = Math.floor(tt / CYC); const p = tt / CYC - n;
+    if (dt > 0 && p >= 0.68 && beatN !== n) { beatN = n; rows += 1; if (rows >= ROWS) roll = ROLL; }
+    if (roll > 0) {
+      // the cloth beam ratchets the cloth forward, two knots a click
+      rollT += dt;
+      while (rollT >= 0.045 && roll > 0) { rollT -= 0.045; roll -= 1; rows -= 1; tex.offset.y = (tex.offset.y - 2 / 64 + 1) % 1; }
+    }
+    const fellZ = ZN - rows * ROWH;
+    clothGeo.setDrawRange(0, rows * 6);
+    const dir = n % 2 === 0 ? 1 : -1;
+    const open = p < 0.2 ? smooth(p / 0.2) : p < 0.74 ? 1 : 1 - smooth((p - 0.74) / 0.2);
+    const y = LIFT_Y * dir * open;
+    setWarp(warp[0], fellZ, y);
+    setWarp(warp[1], fellZ, -y);
+    shafts[0].position.y = y;
+    shafts[1].position.y = -y;
+    // pick: constant deceleration across the width
+    const u = Math.min(1, Math.max(0, (p - 0.2) / 0.4)); const e = 1 - (1 - u) * (1 - u);
+    shuttle.position.set(dir * (2 * SX * e - SX), 0.01, fellZ - 0.1);
+    // beat: the reed swings to the fell and back
+    const k = p < 0.6 ? 0 : p < 0.68 ? 1 - Math.pow(1 - (p - 0.6) / 0.08, 2) : p < 0.78 ? Math.pow(1 - (p - 0.68) / 0.1, 2) : 0;
+    const rest = ZH + 0.1;
+    reed.position.z = rest + (fellZ - 0.02 - rest) * k;
+    const sx = Math.min(W / 2, Math.max(-W / 2, shuttle.position.x)); const from = -dir * W / 2;
+    const len = Math.abs(sx - from);
+    weft.visible = p >= 0.2 && p < 0.68 && len > 0.01;
+    weft.scale.x = Math.max(0.01, len);
+    weft.position.x = (sx + from) / 2;
+    weft.position.z = fellZ - 0.1 + 0.09 * k;
+    // camera: low, three-quarter, from the weaver's side; the pointer tilts it a few degrees
+    const f = Math.min(1, dt * 4);
+    yaw += ((ctx.pointer.inside ? ctx.pointer.x * 0.07 : 0) - yaw) * f;
+    pitch += ((ctx.pointer.inside ? ctx.pointer.y * -0.04 : 0) - pitch) * f;
+    const az = 0.4 + yaw; const el = 0.4 + pitch; const d = 5.8 * Math.max(1, 1.2 / aspect);
+    cam.position.set(target.x + d * Math.sin(az) * Math.cos(el), target.y + d * Math.sin(el), target.z + d * Math.cos(az) * Math.cos(el));
+    cam.lookAt(target);
+  };
+  return { frame, resize(w, h) { aspect = w / h; } };
+}, { fov: 35 });
+</script>

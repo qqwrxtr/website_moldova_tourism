@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ro" data-root="../">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8EE">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&family=Playwrite+RO:wght@100..400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@theme inline {
+  --color-*: initial;
+  --color-chalk: var(--c-chalk);
+  --color-stubble: var(--c-stubble);
+  --color-wheat: var(--c-wheat);
+  --color-sun: var(--c-sun);
+  --color-sprout: var(--c-sprout);
+  --color-vine: var(--c-vine);
+  --color-forest: var(--c-forest);
+  --color-furrow: var(--c-furrow);
+  --color-poppy: var(--c-poppy);
+  --color-field: var(--c-field);
+  --font-sans: var(--f-text);
+  --font-display: var(--f-display);
+  --font-hand: var(--f-hand);
+}
+</style>
+<script type="module" src="../assets/js/site.js"></script>
+<!-- /@head -->
+<title>Galerie · Lina’s Tour</title>
+<meta name="description" content="Desene de pe drum: cetăți, crame și mănăstiri din Moldova trase linie cu linie de Lina și locurile văzute de sus, în toate cele patru anotimpuri.">
+<link rel="stylesheet" href="../assets/css/pages/galerie.css">
+<script type="module" src="../assets/js/pages/gallery.js"></script>
+</head>
+<body data-page="galerie">
+<!-- @header -->
+<a class="skip sr-only-focusable" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap site-header-in">
+    <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text">LINA’S TOUR</span></a>
+    <nav class="nav-plots" aria-label="Meniu principal">
+      <a class="plot" href="../destinatii/" data-nav="destinatii"><span class="crop"></span>Destinații</a>
+      <a class="plot" href="../tururi/" data-nav="tururi"><span class="crop"></span>Tururi</a>
+      <a class="plot" href="../vin/" data-nav="vin"><span class="crop"></span>Drumul vinului</a>
+      <a class="plot" href="../traditii/" data-nav="traditii"><span class="crop"></span>Tradiții</a>
+      <a class="plot" href="../galerie/" data-nav="galerie"><span class="crop"></span>Galerie</a>
+      <a class="plot" href="../despre/" data-nav="despre"><span class="crop"></span>Despre noi</a>
+    </nav>
+    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/"><span class="face lean-r"><span class="btn-label">Rezervă un tur</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu-bands"><span class="menu-btn-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu-bands" id="menu-bands" data-open="false" aria-label="Meniu">
+  <a class="menu-band" href="../destinatii/" data-nav="destinatii">Destinații</a>
+  <a class="menu-band" href="../tururi/" data-nav="tururi">Tururi</a>
+  <a class="menu-band" href="../vin/" data-nav="vin">Drumul vinului</a>
+  <a class="menu-band" href="../traditii/" data-nav="traditii">Tradiții</a>
+  <a class="menu-band" href="../galerie/" data-nav="galerie">Galerie</a>
+  <a class="menu-band" href="../despre/" data-nav="despre">Despre noi</a>
+  <a class="menu-band" href="../contact/" data-nav="contact">Rezervă un tur</a>
+</nav>
+<!-- /@header -->
+<main id="main">
+
+  <!-- page head -->
+  <section class="page-head wrap" aria-labelledby="gal-title">
+    <nav class="crumbs" aria-label="Fir de navigare"><a href="../">Acasă</a><span aria-hidden="true">/</span><span aria-current="page">Galerie</span></nav>
+    <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
+      <div class="min-w-0">
+        <p class="eyebrow m-0">Caietul de drum al Linei</p>
+        <div class="relative pb-7" data-pass><h1 class="page-title" id="gal-title">Galerie</h1></div>
+      </div>
+      <div class="grid min-w-0 gap-7 lg:pb-2">
+        <p class="lede m-0">Pe drum, Lina desenează. Monumentele le trage linie cu linie, ca pe niște planșe; locurile le pictează văzute de sus, câmp cu câmp, în anotimpul în care am trecut pe acolo. În curând, lângă desene vor sta și fotografiile din tururi.</p>
+        <dl class="gal-legend m-0">
+          <div class="gal-key"><dt><span class="gal-swatch gal-swatch-print lean-t" aria-hidden="true"></span>Planșă</dt><dd>un monument, linie cu linie</dd></div>
+          <div class="gal-key"><dt><span class="gal-swatch aerial lean-t" aria-hidden="true"><canvas data-tile="land" data-seed="9"></canvas></span>Vedere de sus</dt><dd>locul, câmp cu câmp</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- filters and the quilt -->
+  <section class="wrap" aria-labelledby="gal-filter-h">
+    <h2 class="sr-only" id="gal-filter-h">Desenele, după temă și anotimp</h2>
+    <div class="gal-bar">
+      <div class="gal-filters">
+        <div class="gal-filter">
+          <p class="eyebrow m-0" id="gal-theme-l">Tema</p>
+          <div class="plots" role="tablist" aria-labelledby="gal-theme-l" data-plots data-gal-filter="tema">
+            <button class="plot" type="button" aria-selected="true" aria-controls="gal-grid" data-value="toate"><span class="crop"></span>Toate</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="vin"><span class="crop"></span>Vin</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="manastiri"><span class="crop"></span>Mănăstiri</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="cetati"><span class="crop"></span>Cetăți</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="natura"><span class="crop"></span>Natură</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="sate"><span class="crop"></span>Sate</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="oras"><span class="crop"></span>Oraș</button>
+          </div>
+        </div>
+        <div class="gal-filter">
+          <p class="eyebrow m-0" id="gal-season-l">Anotimpul</p>
+          <div class="plots" role="tablist" aria-labelledby="gal-season-l" data-plots data-gal-filter="anotimp">
+            <button class="plot" type="button" aria-selected="true" aria-controls="gal-grid" data-value="tot"><span class="crop"></span>Tot anul</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="primavara"><span class="crop"></span>Primăvară</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="vara"><span class="crop"></span>Vară</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="toamna"><span class="crop"></span>Toamnă</button>
+            <button class="plot" type="button" aria-selected="false" aria-controls="gal-grid" data-value="iarna"><span class="crop"></span>Iarnă</button>
+          </div>
+        </div>
+      </div>
+      <p class="gal-count" aria-live="polite"><b class="display-wide" data-gal-count>36</b> <span data-gal-word>de desene</span></p>
+    </div>
+    <div class="gal-field">
+      <ul class="quilt gal-quilt pass-l" id="gal-grid" aria-label="Desenele din galerie"></ul>
+    </div>
+    <p class="gal-hint">Deschide un desen ca să-l vezi mare. Treci la următorul cu săgețile ← → sau trăgând cu degetul.</p>
+  </section>
+
+  <!-- closing: from the drawings to the road -->
+  <section class="section" aria-labelledby="gal-go-h">
+    <div class="wrap">
+      <div class="gal-go on-dark lean-u">
+        <div class="grid min-w-0 gap-5">
+          <p class="eyebrow m-0">Din caiet, pe drum</p>
+          <div class="relative pb-6" data-pass><h2 class="section-title" id="gal-go-h">Vino să le vezi pe viu</h2></div>
+          <p class="lede m-0">Cricova e la 15 km de Chișinău, Orheiul Vechi la 55, Soroca la 155. Plecăm cu duba, în grupuri de cel mult 12 oameni.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a class="hedge hedge-r hedge-chalk btn btn-sun" href="../tururi/"><span class="face lean-r"><span class="btn-label">Vezi tururile</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+          <a class="track" href="../contact/"><span class="track-label">Scrie-ne ce vrei să vezi</span><span class="track-run" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the lightbox: one drawing, large -->
+  <aside class="sheet gal-sheet" id="gal-lightbox" role="dialog" aria-modal="true" aria-labelledby="gal-lb-title" hidden>
+    <div class="gal-lb">
+      <div class="gal-lb-top">
+        <p class="gal-lb-count" aria-live="polite"><b class="display-wide" data-lb="pos">1</b> din <span data-lb="total">36</span></p>
+        <button class="key hedge hedge-r" type="button" data-sheet-close aria-label="Închide desenul"><span class="face lean-r"><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></span></button>
+      </div>
+      <div class="gal-lb-stage pass-l" data-lb="stage" aria-roledescription="desen"></div>
+      <div class="gal-lb-body">
+        <div class="grid min-w-0 content-start gap-3">
+          <h2 class="gal-lb-title" id="gal-lb-title" data-lb="title">Desen</h2>
+          <span class="tags" data-lb="tags"></span>
+          <p class="hand m-0 text-furrow" data-lb="hand"></p>
+        </div>
+        <div class="grid min-w-0 content-start gap-3">
+          <p class="m-0 text-[16px] leading-relaxed" data-lb="line"></p>
+          <p class="m-0 text-[15px] text-furrow" data-lb="tours"></p>
+          <a class="track self-start" href="../destinatii/" data-lb="link"><span class="track-label" data-lb="link-label">Toate destinațiile</span><span class="track-run" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="gal-lb-nav">
+        <button class="hedge hedge-r btn btn-fallow btn-sm" type="button" data-lb="prev"><span class="face lean-r"><span class="fallow-r"></span><span class="btn-label inline-flex items-center gap-2"><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-left"/></svg>Înapoi</span><span class="band rows-furrow" aria-hidden="true"></span></span></button>
+        <button class="hedge hedge-r btn btn-sun btn-sm" type="button" data-lb="next"><span class="face lean-r"><span class="btn-label inline-flex items-center gap-2">Următorul<svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+      </div>
+    </div>
+  </aside>
+
+</main>
+<!-- @footer -->
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 pt-20 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div class="grid content-start gap-5">
+      <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text text-chalk">LINA’S TOUR</span></a>
+      <p class="m-0 max-w-[36ch] text-[15px] leading-relaxed text-stubble">Tururi ghidate prin Republica Moldova, în grupuri mici, din Chișinău. Crame, mănăstiri în stâncă, cetăți și sate, cu oameni care le știu pe dinăuntru.</p>
+      <p class="live m-0"><span class="live-sun" aria-hidden="true"></span>Acum la Chișinău · <b data-live="time">14:32</b> · <span data-live="sun">apune la 16:15</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Destinații</h2>
+      <ul class="footer-list">
+        <li><a href="../destinatii/#orheiul-vechi">Orheiul Vechi</a></li>
+        <li><a href="../destinatii/#cricova">Cricova</a></li>
+        <li><a href="../destinatii/#cetatea-soroca">Cetatea Soroca</a></li>
+        <li><a href="../destinatii/#milestii-mici">Mileștii Mici</a></li>
+        <li><a href="../destinatii/#capriana">Mănăstirea Căpriana</a></li>
+        <li><a href="../destinatii/">Toate cele 24</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Tururi</h2>
+      <ul class="footer-list">
+        <li><a href="../tururi/drumul-vinului/">Drumul vinului</a></li>
+        <li><a href="../tururi/orheiul-vechi-si-butuceni/">Orheiul Vechi și Butuceni</a></li>
+        <li><a href="../tururi/nordul-cetatilor/">Nordul cetăților: Soroca</a></li>
+        <li><a href="../tururi/moldova-in-4-zile/">Moldova în 4 zile</a></li>
+        <li><a href="../tururi/">Toate tururile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Lina’s Tour</h2>
+      <ul class="footer-list">
+        <li><a href="../despre/">Despre noi</a></li>
+        <li><a href="../ghid/">Ghid practic</a></li>
+        <li><a href="../traditii/">Tradiții și gusturi</a></li>
+        <li><a href="../galerie/">Galerie</a></li>
+        <li><a href="../contact/">Contact și rezervare</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-chalk/15 py-6 text-[14px] text-stubble">
+    <span>© <span data-year>2026</span> Lina’s Tour · Chișinău, Republica Moldova</span>
+    <a href="../termeni/">Termeni și condiții</a>
+    <a href="../confidentialitate/">Confidențialitate</a>
+    <a href="../cookie-uri/">Cookie-uri</a>
+  </div>
+</footer>
+<div class="cookie on-dark" role="dialog" aria-modal="false" aria-labelledby="cookie-h" hidden>
+  <h2 class="m-0 font-display text-[20px] font-extrabold" id="cookie-h" style="font-variation-settings:'wdth' 115">Folosim cookie-uri puține</h2>
+  <p>Doar cele necesare ca site-ul să funcționeze și, dacă ești de acord, cele care țin minte preferințele tale și ne arată ce pagini se citesc. Detalii în <a href="../cookie-uri/">politica de cookie-uri</a>.</p>
+  <div id="cookie-prefs" class="grid gap-3" hidden>
+    <div class="check-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ck-nec-l" disabled><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true" style="transform:translateX(32px) rotate(183deg)"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-nec-l">Necesare, mereu active</span></div>
+    <div class="check-row"><button class="switch" id="ck-pref" type="button" role="switch" aria-checked="false" aria-labelledby="ck-pref-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-pref-l">Preferințe</span></div>
+    <div class="check-row"><button class="switch" id="ck-stat" type="button" role="switch" aria-checked="false" aria-labelledby="ck-stat-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-stat-l">Statistici de vizitare</span></div>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button class="hedge hedge-chalk hedge-r btn btn-sun btn-sm" type="button" data-consent="all"><span class="face lean-r"><span class="btn-label">Accept toate</span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+    <button class="hedge hedge-chalk hedge-r btn btn-chalk btn-sm" type="button" data-consent="none"><span class="face lean-r"><span class="btn-label">Doar necesare</span><span class="band rows-stubble" aria-hidden="true"></span></span></button>
+    <button class="track" type="button" data-consent="manage" aria-expanded="false" aria-controls="cookie-prefs"><span class="track-label">Aleg eu</span><span class="track-run" aria-hidden="true"></span></button>
+    <button class="track" type="button" data-consent="save"><span class="track-label">Salvează alegerea</span><span class="track-run" aria-hidden="true"></span></button>
+  </div>
+</div>
+<!-- /@footer -->
+</body>
+</html>

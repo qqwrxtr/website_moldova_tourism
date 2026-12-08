@@ -1,0 +1,1383 @@
+<style>
+/* 03 Cianotipie: paper page, brushed prussian prints, pencil notes */
+@property --d3-coat{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --d3-fin{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --d3-wash{syntax:"<percentage>";inherits:true;initial-value:100%}
+@property --d3-o{syntax:"<number>";inherits:true;initial-value:1}
+@property --d3-s1{syntax:"<number>";inherits:true;initial-value:1}
+@property --d3-s2{syntax:"<number>";inherits:true;initial-value:1}
+@property --d3-s3{syntax:"<number>";inherits:true;initial-value:1}
+@property --d3-s4{syntax:"<number>";inherits:true;initial-value:1}
+@property --d3-s5{syntax:"<number>";inherits:true;initial-value:1}
+.d3.dir{--dir-bg:var(--c-paper);--dir-ink:var(--c-graphite);--dir-ink-soft:color-mix(in srgb,var(--c-graphite) 72%,var(--c-paper));--dir-line:color-mix(in srgb,var(--c-graphite) 22%,transparent);--dir-accent:var(--c-prussian);
+  --d3-serif:"Newsreader",Georgia,serif;--d3-sans:"IBM Plex Sans",system-ui,sans-serif;--d3-hand:"Playwrite RO",cursive;
+  --d3-soft:color-mix(in srgb,var(--c-graphite) 72%,var(--c-paper));--d3-pencil:color-mix(in srgb,var(--c-graphite) 55%,transparent);
+  --d3-m:linear-gradient(var(--c-midnight),var(--c-midnight));--d3-cut:0px}
+.d3 .dir-name{font:300 italic clamp(44px,7vw,92px)/.95 var(--d3-serif);letter-spacing:-.02em;color:var(--c-prussian)}
+.d3 .defs{position:absolute;width:0;height:0;overflow:hidden}
+.d3 :focus-visible{outline:2px solid var(--c-midnight);outline-offset:4px;box-shadow:0 0 0 4px var(--c-sensitizer)}
+
+/* the coated swatch: ::before is the coat as brushed (raw), ::after the washed print revealed from the top by --d3-wash */
+.d3 .sw{position:relative;isolation:isolate;--d3-coat:var(--c-prussian);--d3-fin:var(--c-prussian);--d3-wash:100%;--d3-o:1;--d3-s1:1;--d3-s2:1;--d3-s3:1;--d3-s4:1;--d3-s5:1}
+.d3 .sw::before,.d3 .sw::after{content:"";position:absolute;inset:0 -14px;padding:0 9px;background-clip:content-box;z-index:-1;filter:url(#d3-brush);opacity:var(--d3-o);pointer-events:none}
+.d3 .sw::before{background-color:var(--d3-coat);clip-path:inset(0 0 0 var(--d3-cut));
+  mask-image:var(--d3-m),var(--d3-m);mask-repeat:no-repeat;mask-position:0 0,100% 100%;
+  mask-size:calc(var(--d3-s1)*100%) 51%,calc(var(--d3-s2)*100%) 51%}
+.d3 .sw::after{background-color:var(--d3-fin);clip-path:inset(0 0 calc(100% - var(--d3-wash)) var(--d3-cut))}
+.d3 .sw-b::before,.d3 .sw-b::after{filter:url(#d3-brush-b)}
+.d3 .sw-c::before,.d3 .sw-c::after{filter:url(#d3-brush-c)}
+.d3 .sw-s::before,.d3 .sw-s::after{filter:url(#d3-brush-s);inset:0 -6px;padding:0 4px}
+/* a whole sheet is coated in five strokes */
+.d3 .sh::before{mask-image:var(--d3-m),var(--d3-m),var(--d3-m),var(--d3-m),var(--d3-m);mask-position:0 0,100% 25%,0 50%,100% 75%,0 100%;
+  mask-size:calc(var(--d3-s1)*100%) 20.6%,calc(var(--d3-s2)*100%) 20.6%,calc(var(--d3-s3)*100%) 20.6%,calc(var(--d3-s4)*100%) 20.6%,calc(var(--d3-s5)*100%) 20.6%}
+/* unexposed: the coat only */
+.d3 .sw-raw{--d3-coat:var(--c-sensitizer);--d3-wash:0%}
+
+/* pencil: a hairline that script redraws by hand; white drawings inside prints */
+.d3 .pl{display:block;position:relative;height:1px;background:var(--d3-pencil)}
+.d3 .pl-v{width:1px;height:100%}
+.d3 .pl-on{background:none}
+.d3 .pl svg{position:absolute;left:0;top:-2px;width:100%;height:5px;overflow:visible;display:block}
+.d3 .pl-v svg{left:-2px;top:0;width:5px;height:100%}
+.d3 .pl path,.d3 .ring path{fill:none;stroke:var(--d3-pencil);stroke-width:1.1;stroke-linecap:round}
+.d3 .art{display:block;width:100%;height:100%;color:var(--c-paper);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.d3 .hand{font:300 15px/1.6 var(--d3-hand);color:var(--c-graphite)}
+
+/* lockup, nav */
+.d3 .lock{display:inline-flex;align-items:center;gap:12px;flex:none}
+.d3 .lock-t{font:italic 400 28px/1 var(--d3-serif);letter-spacing:-.01em;color:var(--c-graphite);white-space:nowrap}
+.d3 .mark{display:grid;place-items:center;width:30px;height:30px;color:var(--c-paper);flex:none}
+.d3 .mark svg{display:block;width:22px;height:22px}
+.d3 .nav{position:relative;display:flex;align-items:center;gap:18px;height:68px;padding:0 clamp(18px,3.6cqw,48px);background:var(--c-paper)}
+.d3 .nav .lock{margin-right:auto}
+.d3 .nav-rule{position:absolute;left:0;right:0;bottom:0}
+.d3 .nav-links{display:flex;gap:2px}
+.d3 .nl{height:38px;padding:0 13px;border:0;background:none;cursor:pointer;font:500 15px/1 var(--d3-sans);color:var(--c-graphite);white-space:nowrap;--d3-o:0}
+.d3 .nl:hover{color:var(--c-prussian)}
+.d3 .nl[aria-selected="true"]{--d3-o:1;color:var(--c-paper)}
+.d3 .nav-menu{display:none;place-content:center;gap:6px;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--c-graphite)}
+.d3 .nav-menu i{display:block;width:22px;height:1.5px;background:currentColor}
+.d3 .nav-menu i:nth-child(1){transform:rotate(-2deg)}
+.d3 .nav-menu i:nth-child(2){width:19px;transform:rotate(1.5deg)}
+.d3 .nav-menu i:nth-child(3){transform:rotate(-1deg) translateX(1px)}
+
+/* buttons: primary is a washed swatch, secondary an unexposed one */
+.d3 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border:0;background:none;cursor:pointer;font:600 16px/1 var(--d3-sans);color:var(--c-paper);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.d3 .btn::before,.d3 .btn::after{transition:transform 160ms linear}
+.d3 .btn-1:hover::before,.d3 .btn-1:hover::after{transform:scaleX(1.03)}
+.d3 .btn-2{color:var(--c-midnight);--d3-coat:var(--c-sensitizer);--d3-fin:var(--c-paper);--d3-wash:0%;transition:--d3-coat 500ms linear}
+.d3 .btn-2:hover{--d3-coat:color-mix(in srgb,var(--c-sensitizer) 50%,var(--c-bronze))}
+.d3 .btn-sm{height:42px;padding:0 20px;font-size:15px}
+.d3 .btn .ic{font-size:18px}
+
+/* hero */
+.d3 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4cqw,56px);align-items:center;padding:clamp(28px,3.4cqw,42px) clamp(18px,3.6cqw,48px) clamp(34px,4cqw,52px);background:var(--c-paper)}
+.d3 .eyebrow{margin:0 0 18px;font:500 13px/1.3 var(--d3-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--d3-soft)}
+.d3 .hl{margin:0;font:300 clamp(40px,6.2cqw,88px)/1 var(--d3-serif);letter-spacing:-.025em;color:var(--c-graphite)}
+.d3 .hl em{font-style:italic;color:var(--c-prussian);white-space:nowrap}
+.d3 .lede{margin:20px 0 0;max-width:46ch;font:400 18px/1.55 var(--d3-sans);color:var(--c-graphite)}
+.d3 .hero-b{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:26px;padding-left:5px}
+.d3 .facts{display:flex;flex-wrap:wrap;gap:6px 30px;list-style:none;margin:28px 0 0;padding:0}
+.d3 .facts li{display:flex;align-items:baseline;gap:9px}
+.d3 .facts b{font:italic 300 40px/1 var(--d3-serif);color:var(--c-prussian)}
+.d3 .live{margin:14px 0 0}
+.d3 .hp{margin:0;min-width:0}
+.d3 .hp-sheet{padding:20px 26px 12px 40px}
+.d3 .hp-sheet .s3{height:380px;cursor:grab}
+.d3 .hp-sheet .s3:active{cursor:grabbing}
+.d3 .s3-fallback{position:absolute;inset:0}
+.d3 .hp-dims{display:flex;flex-wrap:wrap;gap:4px 26px;margin:8px 0 0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--c-paper) 38%,transparent);font:500 13px/1.3 var(--d3-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--c-paper)}
+.d3 .wedge{position:absolute;left:14px;bottom:14px;display:grid;outline:1px solid color-mix(in srgb,var(--c-paper) 50%,transparent)}
+.d3 .wedge i{display:block;width:12px;height:12px;background:color-mix(in srgb,var(--c-paper) var(--d3-k),var(--c-prussian))}
+.d3 .cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0;padding:10px 4px 0}
+.d3 .cap span:first-child{flex:1;min-width:0}
+.d3 .cap .sig{font-size:19px;line-height:1.2}
+
+/* Unde mergem */
+.d3 .um{padding:clamp(28px,4cqw,52px) clamp(18px,3.6cqw,48px) clamp(36px,4.6cqw,60px);background:var(--c-paper)}
+.d3 .um-h{margin:0 0 26px;font:300 clamp(34px,4cqw,48px)/1.05 var(--d3-serif);letter-spacing:-.02em;color:var(--c-graphite)}
+.d3 .um-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4cqw,44px)}
+.d3 .dest{display:grid;justify-items:start;align-content:start;min-width:0;cursor:pointer}
+.d3 .dest-p{justify-self:stretch;aspect-ratio:4/3;padding:7% 9%;--d3-coat:var(--c-blueprint);--d3-wash:0%;transition:--d3-wash 220ms linear}
+.d3 .dest-p .art{opacity:.7;transition:opacity 220ms linear}
+.d3 .dest:hover .dest-p,.d3 .dest:focus-visible .dest-p{--d3-wash:100%;transition-duration:500ms}
+.d3 .dest:hover .art,.d3 .dest:focus-visible .art{opacity:1;transition-duration:500ms}
+.d3 .dest .cap{justify-self:stretch}
+.d3 .dest-n{margin:14px 0 0;font:400 26px/1.15 var(--d3-serif);letter-spacing:-.01em;color:var(--c-graphite)}
+.d3 .dest-km{margin:4px 0 0;font:500 14px/1.4 var(--d3-sans);color:var(--d3-soft)}
+.d3 .dest-l{margin:10px 0 14px;max-width:38ch;font:400 16px/1.5 var(--d3-sans);color:var(--c-graphite)}
+.d3 .um-more{margin-top:34px}
+
+/* tags: small swatches with one ragged end */
+.d3 .tag{display:inline-flex;align-items:center;height:28px;padding:0 14px 0 11px;font:600 13px/1 var(--d3-sans);color:var(--c-paper);white-space:nowrap;--d3-cut:10px}
+.d3 .tag::before,.d3 .tag::after{inset:0 -14px 0 -10px;padding:0 9px 0 0}
+.d3 .t-haze{--d3-coat:var(--c-haze);--d3-fin:var(--c-haze);color:var(--c-midnight)}
+.d3 .t-blue{--d3-coat:var(--c-blueprint);--d3-fin:var(--c-blueprint)}
+.d3 .t-sens{--d3-coat:var(--c-sensitizer);--d3-fin:var(--c-sensitizer);color:var(--c-midnight)}
+.d3 .t-rust{--d3-coat:var(--c-rust);--d3-fin:var(--c-rust)}
+
+/* tertiary: lettering, a pencil line, a pencil arrow */
+.d3 .ter{display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:0 10px;padding:8px 0 6px;border:0;background:none;cursor:pointer;font:600 16px/1.2 var(--d3-sans);color:var(--c-graphite);text-align:left}
+.d3 .ter .pl{grid-column:1/-1;margin-top:5px}
+.d3 .ter .pl-2{margin-top:3px;opacity:0}
+.d3 .ter:hover .pl-2,.d3 .ter:focus-visible .pl-2{opacity:1}
+.d3 .ter-a{display:block;width:28px;height:16px;color:var(--d3-pencil)}
+
+@container (max-width:920px){
+  .d3 .site-screen .nav-links{display:none}
+  .d3 .site-screen .nav-menu{display:grid}
+}
+@container (max-width:760px){
+  .d3 .site-screen .nav .btn{display:none}
+  .d3 .site-screen .hero{grid-template-columns:minmax(0,1fr)}
+  .d3 .site-screen .hp-sheet{padding:14px 18px 10px 34px}
+  .d3 .site-screen .hp-sheet .s3{height:300px}
+  .d3 .site-screen .um-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .d3 .site-screen .lede{font-size:17px}
+}
+.d3 .hero-t{min-width:0}
+.d3 .hp-sheet{user-select:none;-webkit-user-select:none}
+
+/* phone */
+.d3 .phone-status{color:var(--c-graphite)}
+.d3 .phone-screen[data-menu="open"] .phone-status{color:var(--c-paper)}
+.d3 .ph{position:absolute;inset:0;display:flex;flex-direction:column;padding:52px 0 64px;background:var(--c-paper);overflow:hidden}
+.d3 .ph-top{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 10px 0 23px;flex:none}
+.d3 .ph-top .lock-t{font-size:24px}
+.d3 .ph-top .mark{width:26px;height:26px}
+.d3 .ph-top .nav-menu{display:grid}
+.d3 .ph-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.d3 .ph-hero{padding:8px 18px 6px}
+.d3 .ph-eye{margin:0 0 4px;font:500 13px/1.3 var(--d3-sans);color:var(--d3-soft);white-space:nowrap;overflow:hidden}
+.d3 .ph-hl{margin:0;font:300 9cqw/1.04 var(--d3-serif);letter-spacing:-.02em;color:var(--c-graphite)}
+.d3 .ph-hl em{font-style:italic;color:var(--c-prussian)}
+.d3 .ph-row{display:flex;align-items:flex-end;gap:20px;margin-top:10px;padding:0 5px}
+.d3 .ph-print{flex:1;min-width:0;height:78px;padding:6px 8px}
+.d3 .ph-cta{flex:none;height:44px;padding:0 15px}
+.d3 .ph-live{margin:6px 0 0;line-height:1.55}
+.d3 .ph-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 20px;align-items:start;padding:10px 18px 4px 23px;cursor:pointer}
+.d3 .ph-card .dest-p{--d3-wash:100%;padding:6px 8px}
+.d3 .ph-card .art{opacity:1}
+.d3 .ph-card .dest-n{margin:2px 0 0;font-size:22px}
+.d3 .ph-card .dest-km{margin:2px 0 8px;font-size:13px}
+.d3 .ph-card .cap{grid-column:1/-1;padding:0;line-height:1.5}
+.d3 .ph-tour{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;padding:8px 18px}
+.d3 .ph-tour-n{margin:0;font:400 18px/1.2 var(--d3-serif);color:var(--c-graphite)}
+.d3 .ph-tour-m{margin:0;font:500 13px/1.4 var(--d3-sans);color:var(--d3-soft)}
+.d3 .ph-price{grid-row:1/3;grid-column:2;text-align:right;font:500 13px/1.3 var(--d3-sans);color:var(--d3-soft)}
+.d3 .ph-price b{display:block;font:italic 300 30px/1 var(--d3-serif);color:var(--c-prussian);white-space:nowrap}
+.d3 .ph-dep{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;padding:5px 18px 5px 23px}
+.d3 .dep-d{display:grid;padding:4px 6px;font:600 13px/1.3 var(--d3-sans);color:var(--c-paper);white-space:nowrap}
+.d3 .dep-n{margin:0;font:500 14px/1.25 var(--d3-sans);color:var(--c-graphite)}
+.d3 .dep-s{margin:1px 0 0;font:400 13px/1.3 var(--d3-sans);color:var(--d3-soft)}
+.d3 .ph-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:22px;height:64px;padding:0 23px 0 18px;background:var(--c-paper)}
+.d3 .ph-bar>.pl{position:absolute;left:0;right:0;top:0}
+.d3 .ph-bar .btn{height:44px;padding:0 16px}
+.d3 .ph-bar .btn-1{flex:1}
+/* a pencil-outlined button */
+.d3 .btn-o{position:relative;color:var(--c-graphite)}
+.d3 .btn-o>svg:first-child{position:absolute;inset:0;width:100%;height:100%;color:var(--d3-pencil);overflow:visible}
+/* the menu: a sheet coated over the screen, exposed to prussian */
+.d3 .pm{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;padding:54px 26px 26px;visibility:hidden;color:var(--c-paper);--d3-o:0}
+.d3 .pm::before,.d3 .pm::after{filter:none;inset:0;padding:0}
+.d3 .phone-screen[data-menu="open"] .pm,.d3 .site-screen[data-menu="open"] .pm-site{visibility:visible;--d3-o:1}
+.d3 .pm-site{bottom:auto;height:min(100%,600px);padding:18px clamp(20px,5cqw,48px) 28px}
+.d3 .pm-site .pm-cta{align-self:start;margin-inline:0;min-width:min(100%,280px)}
+.d3 .pm-x{align-self:flex-end;display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;font-size:24px}
+.d3 .pm-links{display:grid;justify-items:start;margin-top:6px}
+.d3 .pm-l{padding:3px 0;border:0;background:none;cursor:pointer;font:300 34px/1.2 var(--d3-serif);letter-spacing:-.015em;color:var(--c-paper);text-align:left}
+.d3 .pm-l:hover{font-style:italic}
+.d3 .pm :focus-visible{outline-color:var(--c-paper);box-shadow:none}
+.d3 .pm-cta{margin-top:auto;align-self:stretch;margin-inline:5px;color:var(--c-prussian);--d3-coat:var(--c-paper);--d3-fin:var(--c-paper)}
+
+/* specimen */
+.d3 .sp{display:grid;gap:clamp(30px,4vw,48px)}
+.d3 .sp-block{display:grid;gap:12px;justify-items:start;min-width:0}
+.d3 .sp-block>.pl{justify-self:stretch}
+.d3 .sp-lock{display:flex;align-items:center;flex-wrap:wrap;gap:12px clamp(16px,2.2vw,26px);padding:6px 0 10px 6px}
+.d3 .sp-lock .mark{width:clamp(54px,6vw,78px);height:clamp(54px,6vw,78px)}
+.d3 .sp-lock .mark svg{width:72%;height:72%}
+.d3 .sp-lock .lock-t{font-size:clamp(54px,7vw,98px);white-space:normal}
+.d3 .sp-note{margin:0;max-width:62ch;font:400 14px/1.5 var(--d3-sans);color:var(--d3-soft)}
+.d3 .sp-k{margin:10px 0 0;font:500 13px/1.4 var(--d3-sans);letter-spacing:.04em;color:var(--d3-soft)}
+.d3 .sp-h{margin:0;font:300 clamp(34px,4.4vw,54px)/1.05 var(--d3-serif);letter-spacing:-.02em;color:var(--c-graphite)}
+.d3 .sp-h em{font-style:italic;color:var(--c-prussian)}
+.d3 .sp-s{margin:0;font:italic 400 24px/1.25 var(--d3-serif);color:var(--c-graphite)}
+.d3 .sp-p{margin:0;max-width:56ch;font:400 17px/1.6 var(--d3-sans);color:var(--c-graphite)}
+.d3 .sp-l{margin:0;font:500 13px/1.3 var(--d3-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--d3-soft)}
+.d3 .sp-photo{width:min(100%,540px);margin:0;padding:0 6px}
+.d3 .sp-photo .dest-p{--d3-coat:var(--c-prussian);--d3-wash:100%;aspect-ratio:3/2}
+.d3 .sp-photo .art{opacity:1}
+
+/* the other buttons */
+.d3 .cell-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding:0 6px}
+.d3 .hold{--d3-fin:var(--c-bleach);--d3-wash:0%;touch-action:none;user-select:none;-webkit-user-select:none}
+.d3 .hold-b{position:absolute;inset:0;display:grid;place-items:center;color:var(--c-graphite);clip-path:inset(0 0 calc(100% - var(--d3-wash)) 0)}
+.d3 .hold-hint{margin:0}
+.d3 .send{min-width:236px}
+.d3 .send-ok{display:none}
+.d3 .send[data-st="done"] .send-ok{display:block}
+.d3 .dis{--d3-coat:color-mix(in srgb,var(--c-bronze) 40%,var(--c-paper));--d3-fin:color-mix(in srgb,var(--c-bronze) 40%,var(--c-paper));color:var(--c-graphite);cursor:not-allowed}
+.d3 .tg{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;font-size:22px;color:var(--c-graphite);--d3-o:0}
+.d3 .tg[aria-pressed="true"]{--d3-o:1;color:var(--c-paper)}
+.d3 .sq{position:absolute;inset:0;width:100%;height:100%;color:var(--d3-pencil);pointer-events:none}
+.d3 .tg[aria-pressed="true"] .sq{opacity:0}
+/* the switch: a test strip under a paper cover card */
+.d3 .swi-row{display:flex;align-items:center;gap:18px;padding-left:6px}
+.d3 .swi{width:64px;height:28px;padding:0;border:0;background:none;cursor:pointer;flex:none;--d3-coat:var(--c-sensitizer);--d3-fin:var(--c-sensitizer)}
+.d3 .swi-on{position:absolute;left:-2px;top:0;bottom:0;width:36px;background:var(--c-prussian);filter:url(#d3-brush-s);transform:scaleX(0);transform-origin:0 50%}
+.d3 .swi-card{position:absolute;left:-3px;top:-4px;bottom:-4px;width:36px;background:var(--c-paper);border:1px solid var(--d3-pencil)}
+.d3 .swi[aria-checked="true"] .swi-on{transform:scaleX(1)}
+.d3 .swi[aria-checked="true"] .swi-card{transform:translateX(34px)}
+.d3 .swi-l{font:500 16px/1.3 var(--d3-sans);color:var(--c-graphite)}
+.d3 .tags{display:flex;flex-wrap:wrap;gap:12px 24px}
+.d3 .hold-a{display:block}
+
+/* cards */
+.d3 .dest-solo{width:min(100%,340px);padding:0 6px}
+.d3 .tour{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:stretch;width:min(100%,680px);padding:0 6px}
+.d3 .tour-p{flex:1 1 190px;min-height:200px;padding:16px 18px}
+.d3 .tour-b{flex:2 1 270px;display:grid;justify-items:start;align-content:start;gap:10px;min-width:0}
+.d3 .tour-n{margin:0;font:400 28px/1.12 var(--d3-serif);letter-spacing:-.01em;color:var(--c-graphite)}
+.d3 .tour-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0;padding:0;list-style:none;font:500 15px/1.4 var(--d3-sans);color:var(--c-graphite)}
+.d3 .tour-f li+li::before{content:"";display:inline-block;width:1px;height:14px;margin-right:12px;vertical-align:-2px;background:var(--d3-pencil);transform:rotate(14deg)}
+.d3 .tour-i{margin:0;max-width:40ch;font:400 15px/1.5 var(--d3-sans);color:var(--d3-soft)}
+.d3 .price{display:flex;align-items:baseline;gap:9px;margin:2px 0 6px;font:500 14px/1.2 var(--d3-sans);color:var(--d3-soft)}
+.d3 .price b{font:italic 300 44px/1 var(--d3-serif);color:var(--c-prussian);white-space:nowrap}
+.d3 .rev{width:min(100%,460px);margin:0}
+.d3 .rev-t{margin:0;font:300 17px/38px var(--d3-hand);color:var(--c-graphite);background-image:linear-gradient(to top,var(--d3-pencil) 1px,transparent 1px);background-size:100% 38px;background-position:0 -5px}
+.d3 .rev-s{margin:14px 0 0;font:500 13px/1.5 var(--d3-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--d3-soft)}
+.d3 .stat{display:grid;justify-items:start;gap:8px;padding:0 6px}
+.d3 .stat-n{padding:14px 30px 20px 26px;font:italic 300 76px/1 var(--d3-serif);letter-spacing:-.02em;color:var(--c-paper);white-space:nowrap}
+.d3 .deps{display:grid;width:min(100%,580px)}
+.d3 .dep{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:13px 8px 13px 11px;border:0;background:none;cursor:pointer;text-align:left;font:500 16px/1.3 var(--d3-sans);color:var(--c-graphite)}
+.d3 .dep-stroke{position:absolute;inset:5px 2px;z-index:-1;background:color-mix(in srgb,var(--c-sensitizer) 55%,var(--c-paper));filter:url(#d3-brush-c);transform:scaleX(0);transform-origin:0 50%;transition:transform 110ms linear}
+.d3 .dep:hover .dep-stroke,.d3 .dep:focus-visible .dep-stroke{transform:scaleX(1)}
+.d3 .dep .dep-d{display:block;padding:6px 8px}
+.d3 .dep-free{font:400 14px/1.3 var(--d3-sans);color:var(--d3-soft);white-space:nowrap}
+.d3 .dep-last{color:var(--c-rust);font-weight:600}
+
+/* navigation on its own, and the filter */
+.d3 .nav-box{max-width:100%;overflow-x:auto}
+.d3 .nav-box .nav{width:900px}
+.d3 .fl{display:flex;flex-wrap:wrap;gap:16px 26px;padding:12px 18px}
+.d3 .fl-i{height:40px;padding:0 16px;border:0;background:none;cursor:pointer;font:500 16px/1 var(--d3-sans);color:var(--c-graphite);--d3-o:0}
+.d3 .fl-i[aria-selected="true"]{--d3-o:1;color:var(--c-paper)}
+.d3 .ring{position:absolute;left:-12px;top:-7px;width:calc(100% + 24px);height:calc(100% + 14px);overflow:visible;pointer-events:none}
+
+/* booking form: pencil-ruled lines, filled in by hand */
+.d3 .fm{display:grid;gap:24px;width:min(100%,560px);padding:0 6px}
+.d3 .fm-h{margin:0 0 2px;font:300 40px/1.05 var(--d3-serif);letter-spacing:-.02em;color:var(--c-graphite)}
+.d3 .fm-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 36px;align-items:end}
+.d3 .fld{display:grid;min-width:0}
+.d3 .lab{font:500 13px/1.3 var(--d3-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--d3-soft)}
+.d3 .fld-in{position:relative;isolation:isolate;display:flex;align-items:center}
+.d3 .fld-stroke{position:absolute;inset:3px -2px 1px;z-index:-1;background:var(--c-sensitizer);filter:url(#d3-brush-b);transform:scaleX(0);transform-origin:0 50%;transition:transform 200ms linear}
+.d3 .fld-in:focus-within .fld-stroke{transform:scaleX(1)}
+.d3 .fm input[type="text"],.d3 .sel{flex:1;min-width:0;min-height:46px;padding:4px 6px;border:0;border-radius:0;background:none;font:300 17px/1.5 var(--d3-hand);color:var(--c-graphite);text-align:left}
+.d3 .fm input[type="text"]:focus-visible,.d3 .sel:focus-visible{outline:none;box-shadow:none;color:var(--c-midnight)}
+.d3 .fld-ok{display:none;place-items:center;width:26px;height:26px;margin:0 8px;flex:none;color:var(--c-paper);font-size:16px}
+.d3 .fld[data-state="ok"] .fld-ok{display:grid}
+.d3 .fld-err{margin:6px 0 0;color:var(--c-rust)}
+.d3 .sel{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.d3 .sel .ic{font-size:20px;color:var(--d3-soft);flex:none}
+.d3 .sel[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.d3 .sel-list{display:grid;padding:8px 6px 0}
+.d3 .opt{min-height:44px;padding:8px 14px;border:0;background:none;cursor:pointer;text-align:left;font:500 15px/1.35 var(--d3-sans);color:var(--c-graphite);--d3-o:0}
+.d3 .opt[aria-checked="true"]{--d3-o:1;color:var(--c-paper)}
+.d3 .step{display:flex;align-items:center;gap:8px;min-height:50px}
+.d3 .step-b{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;font-size:18px;color:var(--c-graphite)}
+.d3 .step-b:disabled{opacity:.35;cursor:default}
+.d3 .step-n{min-width:52px;text-align:center;font:italic 300 38px/1 var(--d3-serif);color:var(--c-prussian)}
+.d3 .rds{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:8px}
+.d3 .rd{display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:0 4px;border:0;background:none;cursor:pointer;font:500 16px/1.2 var(--d3-sans);color:var(--c-graphite)}
+.d3 .rd-dot{display:grid;place-items:center;width:22px;height:22px;flex:none;--d3-o:0}
+.d3 .rd-dot::before,.d3 .rd-dot::after{inset:0 -4px;padding:0 4px;border-radius:50%}
+.d3 .rd-dot i{width:7px;height:7px;border-radius:50%;background:var(--c-paper);opacity:0}
+.d3 .ci{position:absolute;inset:-1px;width:24px;height:24px;color:var(--d3-pencil)}
+.d3 .rd[aria-checked="true"] .rd-dot{--d3-o:1}
+.d3 .rd[aria-checked="true"] .rd-dot i{opacity:1}
+.d3 .rd[aria-checked="true"] .ci{opacity:0}
+.d3 .ck{position:relative;display:flex;align-items:center;gap:14px;min-height:44px;font:500 16px/1.3 var(--d3-sans);color:var(--c-graphite);cursor:pointer}
+.d3 .ck input{position:absolute;left:0;top:50%;width:30px;height:30px;margin:-15px 0 0;opacity:0;cursor:pointer}
+.d3 .ck-box{display:grid;place-items:center;width:30px;height:30px;flex:none;color:var(--c-paper);font-size:18px;--d3-o:0}
+.d3 .ck-box .ic{opacity:0}
+.d3 .ck input:checked+.ck-box{--d3-o:1}
+.d3 .ck input:checked+.ck-box .ic{opacity:1}
+.d3 .ck input:checked+.ck-box .sq{opacity:0}
+.d3 .ck input:focus-visible+.ck-box{outline:2px solid var(--c-midnight);outline-offset:4px;box-shadow:0 0 0 4px var(--c-sensitizer)}
+.d3 .fm .send{justify-self:start;margin-left:5px}
+.d3 .sel-list[hidden]{display:none}
+
+/* itinerary and numbers */
+.d3 .it{position:relative;width:min(100%,520px)}
+.d3 .it ol{display:grid;gap:18px;margin:0;padding:4px 0;list-style:none}
+.d3 .it li{display:grid;grid-template-columns:52px 46px minmax(0,1fr);align-items:center;font:400 16px/1.4 var(--d3-sans);color:var(--c-graphite)}
+.d3 .it time{font:600 15px/1.4 var(--d3-sans);font-variant-numeric:tabular-nums}
+.d3 .it-line{position:absolute;left:60px;top:2px;bottom:2px;height:auto}
+.d3 .it-m{display:flex;align-items:center;gap:7px;padding-left:9px}
+.d3 .it-m::before{content:"";width:9px;height:1px;background:var(--d3-pencil)}
+.d3 .it-s{display:block;width:14px;height:14px}
+.d3 .it-now{--d3-coat:var(--c-sensitizer);--d3-fin:var(--c-sensitizer)}
+.d3 .it-next{--d3-o:0}
+.d3 .it-cur{font-weight:600}
+.d3 .seats{display:grid;gap:10px;width:min(100%,324px)}
+.d3 .wd12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.d3 .wd12>*{position:relative;aspect-ratio:1}
+.d3 .wd12 i{background:color-mix(in srgb,var(--c-prussian) var(--d3-k),var(--c-haze))}
+.d3 .pc{display:grid;gap:10px;justify-items:start}
+.d3 .pc-price{margin:4px 0 0;border:0;padding:0;background:none;cursor:pointer;text-align:left;flex-wrap:wrap}
+.d3 .pc-price b{font-size:64px}
+.d3 .dest-p,.d3 .tour-p,.d3 .ph-print{display:grid;place-items:center}
+.d3 .dest-p .art,.d3 .tour-p .art,.d3 .ph-print .art{min-width:0;min-height:0}
+.d3 .tour-p .art{height:auto}
+.d3 .cap-3{display:grid;grid-template-columns:minmax(0,1.7fr) auto minmax(0,1fr)}
+.d3 .cap-3 .sig{justify-self:end}
+.d3 .sp .hand{margin:0}
+</style>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="d3-brush" x="-6%" y="-2%" width="112%" height="104%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.5" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 1 0 0  0 0 0 0 1" result="m"/>
+      <feDisplacementMap in="SourceGraphic" in2="m" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="d3-brush-b" x="-6%" y="-2%" width="112%" height="104%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.42" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 1 0 0  0 0 0 0 1" result="m"/>
+      <feDisplacementMap in="SourceGraphic" in2="m" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="d3-brush-c" x="-6%" y="-2%" width="112%" height="104%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.6" numOctaves="2" seed="27" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 1 0 0  0 0 0 0 1" result="m"/>
+      <feDisplacementMap in="SourceGraphic" in2="m" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="d3-brush-s" x="-20%" y="-4%" width="140%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.7" numOctaves="2" seed="5" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 1 0 0  0 0 0 0 1" result="m"/>
+      <feDisplacementMap in="SourceGraphic" in2="m" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="d3-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" fill="currentColor" stroke="none"/>
+      <path d="M12 2.6v3.2M12 18.2v3.2M2.6 12h3.2M18.2 12h3.2M5.4 5.4l2.2 2.2M16.4 16.4l2.2 2.2M5.4 18.6l2.2-2.2M16.4 7.6l2.2-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="d3-sq" viewBox="0 0 48 48">
+      <path d="M2.6 4.4C16 3.6 32 4.3 45.6 3.5M44.5 2.2c.7 14 .2 29 .9 43.4M46.2 44.4C32 45.2 17 44.3 2.9 45.3M4.1 46.3C3.3 32 4.2 17 3.2 2.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </symbol>
+    <symbol id="d3-ci" viewBox="0 0 24 24">
+      <path d="M13.6 2.4C7.4 1.5 2.3 6 2.3 12.1c0 5.6 4.4 9.8 9.9 9.7 5.6-.1 9.7-4.6 9.5-10C21.5 6.300 17 1.9 11.200 2.700" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="d3-arrow" viewBox="0 0 28 16">
+      <path d="M2 8.300C8 7.5 15 8.800 25 7.900M18.6 3.200c2.300 1.900 4.300 3.300 6.800 4.700-2.700 1.300-4.700 2.800-6.600 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- Cetatea Soroca in plan: ring wall, four round towers, the square gate tower, the diameter -->
+    <symbol id="d3-art-soroca" viewBox="0 0 320 240">
+      <circle cx="160" cy="116" r="66"/><circle cx="160" cy="116" r="56"/>
+      <circle cx="222.800" cy="136.400" r="17"/><circle cx="222.800" cy="136.400" r="9"/>
+      <circle cx="198.800" cy="62.600" r="17"/><circle cx="198.800" cy="62.600" r="9"/>
+      <circle cx="121.200" cy="62.600" r="17"/><circle cx="121.200" cy="62.600" r="9"/>
+      <circle cx="97.200" cy="136.400" r="17"/><circle cx="97.200" cy="136.400" r="9"/>
+      <path d="M146 166h28v32h-28zM152 172h16v20h-16z"/>
+      <circle cx="160" cy="116" r="3.500"/>
+      <path d="M84 116h152M160 36v124" stroke-dasharray="9 4 1.500 4" opacity=".6"/>
+      <path d="M94 224h132M94 218v12M226 218v12"/>
+    </symbol>
+    <!-- the same fortress in elevation -->
+    <symbol id="d3-art-soroca-el" viewBox="0 0 320 240">
+      <path d="M10 200h300"/>
+      <path d="M40 200V88h44v112M34 88h56M36 88l26-42 26 42M62 120v14"/>
+      <path d="M236 200V88h44v112M230 88h56M232 88l26-42 26 42M258 120v14"/>
+      <path d="M138 200V76h44v124M132 76h56M134 76l26-36 26 36M150 200v-28a10 10 0 0 1 20 0v28M160 104v14"/>
+      <path d="M84 136v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h8v8M182 136v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h6v8"/>
+      <path d="M300 200V88M294 200h12M294 88h12" opacity=".6"/>
+    </symbol>
+    <!-- Orheiul Vechi: the bell tower on its cliff, the Răut below -->
+    <symbol id="d3-art-orhei" viewBox="0 0 320 240">
+      <path d="M0 196l38-6 14-22 32-4 12-24 54-4 10-8h54l8 12 14 10 6 26 20 10 6 18 52 4"/>
+      <path d="M100 150l46-3M58 178l24-3M226 160l12 6M246 192l14 5" opacity=".6"/>
+      <path d="M176 128V84h24v44M180 84V62h16v22M177 62l11-24 11 24zM188 38V24M183 29h10"/>
+      <path d="M185 128v-14a3 3 0 0 1 6 0v14M185 80V70a3 3 0 0 1 6 0v10"/>
+      <path d="M0 222c40-6 70 6 110 0s80-6 120 2 60-6 90 0M40 233c30-4 60 4 100-1" opacity=".8"/>
+    </symbol>
+    <!-- Cricova: a vaulted gallery in section, three barrels -->
+    <symbol id="d3-art-cricova" viewBox="0 0 320 240">
+      <path d="M24 206h272M44 206v-84a116 96 0 0 1 232 0v84M60 206v-82a100 82 0 0 1 200 0v82"/>
+      <path d="M160 26v16M218 39l-8 12M102 39l8 12M260 74l-13 9M60 74l13 9" opacity=".6"/>
+      <circle cx="104" cy="180" r="24"/><circle cx="104" cy="180" r="16"/><circle cx="104" cy="180" r="2"/>
+      <circle cx="160" cy="180" r="24"/><circle cx="160" cy="180" r="16"/><circle cx="160" cy="180" r="2"/>
+      <circle cx="216" cy="180" r="24"/><circle cx="216" cy="180" r="16"/><circle cx="216" cy="180" r="2"/>
+      <path d="M84 206l7-8M124 206l-7-8M140 206l7-8M180 206l-7-8M196 206l7-8M236 206l-7-8"/>
+    </symbol>
+    <!-- a route: two places and the road between them -->
+    <symbol id="d3-art-route" viewBox="0 0 320 240">
+      <circle cx="56" cy="184" r="7"/><circle cx="252" cy="58" r="7"/><circle cx="252" cy="58" r="2" fill="currentColor"/>
+      <path d="M63 180c47-26 33-80 87-72s62 16 96-43" stroke-dasharray="7 7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="dir-head">
+  <span class="dir-num">03</span>
+  <h2 class="dir-name" id="d3-name">Cianotipie</h2>
+  <p class="dir-thesis">A cyanotype is a sun print: paper brushed with a yellow-green iron coat turns blue in the sun and clears to white in the wash. Every part of the site is a print at some stage of that process, with Lina’s pencil notes written underneath.</p>
+  <p class="dir-facts">Newsreader, IBM Plex Sans, Playwrite RO · brushed swatches with ragged ends, pencil hairlines · coat, expose, wash, at constant speed</p>
+</header>
+<div class="dir-pal"></div>
+<div class="dir-tokens"></div>
+<div class="dir-stage">
+  <div class="site">
+    <div class="site-screen">
+      <div class="nav" data-nav>
+        <span class="lock"><span class="mark sw sw-s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d3-sun"/></svg></span><span class="lock-t">Lina’s Tour</span></span>
+        <div class="nav-links" role="tablist" aria-label="Meniu principal">
+          <button type="button" class="nl sw sw-c" aria-selected="true">Destinații</button>
+          <button type="button" class="nl sw">Tururi</button>
+          <button type="button" class="nl sw sw-c">Drumul vinului</button>
+          <button type="button" class="nl sw">Tradiții</button>
+          <button type="button" class="nl sw sw-c">Galerie</button>
+          <button type="button" class="nl sw">Despre noi</button>
+        </div>
+        <button type="button" class="btn btn-1 btn-sm sw" data-b="1">Rezervă un tur</button>
+        <button type="button" class="nav-menu site-menu" aria-label="Meniu" aria-expanded="false" aria-controls="d3-pm-site"><i></i><i></i><i></i></button>
+        <span class="pl nav-rule"></span>
+      </div>
+      <div class="pm pm-site sw sh" id="d3-pm-site">
+        <button type="button" class="pm-x" aria-label="Închide meniul"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <div class="pm-links">
+          <button type="button" class="pm-l">Destinații</button>
+          <button type="button" class="pm-l">Tururi</button>
+          <button type="button" class="pm-l">Drumul vinului</button>
+          <button type="button" class="pm-l">Tradiții</button>
+          <button type="button" class="pm-l">Galerie</button>
+          <button type="button" class="pm-l">Despre noi</button>
+        </div>
+        <button type="button" class="btn sw pm-cta">Rezervă un tur</button>
+      </div>
+      <section class="hero">
+        <div class="hero-t">
+          <p class="eyebrow">Tururi ghidate · Republica Moldova</p>
+          <h3 class="hl">Moldova, developată <em>la soare.</em></h3>
+          <p class="lede">Crame săpate în calcar, mănăstiri în stâncă, sate cu porți deschise. Te luăm din Chișinău dimineața și te aducem înapoi seara, cu povești de dus acasă.</p>
+          <div class="hero-b">
+            <button type="button" class="btn btn-1 sw" data-b="1">Vezi tururile</button>
+            <button type="button" class="btn btn-2 sw sw-c" data-b="2">Harta destinațiilor</button>
+          </div>
+          <ul class="facts">
+            <li><b>24</b><span class="hand">de destinații</span></li>
+            <li><b>12</b><span class="hand">tururi</span></li>
+            <li><span class="hand">din</span><b>2016</b></li>
+          </ul>
+          <p class="live hand">Acum la Chișinău · <span data-live="time">14:32</span> · <span data-live="sun">apune la 16:15</span></p>
+        </div>
+        <figure class="hp">
+          <div class="hp-sheet sw sh sw-b">
+            <div class="s3">
+              <div class="s3-fallback">
+                <svg class="art" viewBox="0 0 640 300" role="img" aria-label="Cetatea Soroca, plan și elevație">
+                  <use href="#d3-art-soroca" x="0" y="20" width="340" height="255"/>
+                  <use href="#d3-art-soroca-el" x="322" y="38" width="310" height="232"/>
+                </svg>
+              </div>
+            </div>
+            <p class="hp-dims"><span data-dim="a">Ø 37,5 m</span><span data-dim="b">5 turnuri</span></p>
+            <span class="wedge" aria-hidden="true"><i style="--d3-k:100%"></i><i style="--d3-k:80%"></i><i style="--d3-k:60%"></i><i style="--d3-k:42%"></i><i style="--d3-k:26%"></i><i style="--d3-k:12%"></i></span>
+          </div>
+          <figcaption class="cap cap-3 hand"><span data-cap="t">Cetatea Soroca, 1543–1546</span><span data-cap="e">1/24</span><span class="sig">Lina</span></figcaption>
+        </figure>
+      </section>
+      <section class="um">
+        <h3 class="um-h">Unde mergem</h3>
+        <div class="um-grid">
+          <article class="dest" data-dest>
+            <div class="dest-p sw sh sw-b"><svg class="art" viewBox="0 0 320 240" aria-hidden="true"><use href="#d3-art-orhei"/></svg></div>
+            <p class="cap hand"><span>Orheiul Vechi, clopotnița</span><span>2/24</span></p>
+            <h4 class="dest-n">Orheiul Vechi</h4>
+            <p class="dest-km">55 km din Chișinău</p>
+            <p class="dest-l">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</p>
+            <span class="tag sw">Mănăstiri</span>
+          </article>
+          <article class="dest" data-dest>
+            <div class="dest-p sw sh sw-c"><svg class="art" viewBox="0 0 320 240" aria-hidden="true"><use href="#d3-art-cricova"/></svg></div>
+            <p class="cap hand"><span>Cricova, galerie</span><span>3/24</span></p>
+            <h4 class="dest-n">Cricova</h4>
+            <p class="dest-km">15 km din Chișinău</p>
+            <p class="dest-l">Un oraș sub pământ: 120 km de galerii, cu străzi numite după vinuri.</p>
+            <span class="tag sw t-blue">Vin</span>
+          </article>
+          <article class="dest" data-dest>
+            <div class="dest-p sw sh"><svg class="art" viewBox="0 0 320 240" aria-hidden="true"><use href="#d3-art-soroca"/></svg></div>
+            <p class="cap hand"><span>Cetatea Soroca, plan</span><span>1/24</span></p>
+            <h4 class="dest-n">Cetatea Soroca</h4>
+            <p class="dest-km">160 km din Chișinău</p>
+            <p class="dest-l">Cetate rotundă de piatră pe malul Nistrului, ridicată între 1543 și 1546.</p>
+            <span class="tag sw t-haze">Cetăți</span>
+          </article>
+        </div>
+        <button type="button" class="ter um-more" data-ter>Toate cele 24 de destinații<svg class="ter-a" viewBox="0 0 28 16" aria-hidden="true"><use href="#d3-arrow"/></svg><span class="pl"></span><span class="pl pl-2"></span></button>
+      </section>
+    </div>
+  </div>
+  <div class="dir-row">
+    <div class="dir-phone-col">
+      <div class="phone"><div class="phone-screen">
+        <div class="phone-status"></div>
+        <div class="ph">
+          <div class="ph-top">
+            <span class="lock"><span class="mark sw sw-s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d3-sun"/></svg></span><span class="lock-t">Lina’s Tour</span></span>
+            <button type="button" class="nav-menu ph-menu" aria-label="Meniu" aria-expanded="false" aria-controls="d3-pm"><i></i><i></i><i></i></button>
+          </div>
+          <span class="pl"></span>
+          <div class="ph-main">
+            <div class="ph-hero">
+              <p class="ph-eye">Tururi ghidate · Republica Moldova</p>
+              <h3 class="ph-hl">Moldova, developată <em>la soare.</em></h3>
+              <div class="ph-row">
+                <div class="ph-print sw sh sw-c"><svg class="art" viewBox="0 0 320 240" role="img" aria-label="Cetatea Soroca, plan"><use href="#d3-art-soroca"/></svg></div>
+                <button type="button" class="btn btn-1 sw ph-cta" data-b="1">Vezi tururile</button>
+              </div>
+              <p class="ph-live hand">Acum la Chișinău · <span data-live="time">14:32</span> · <span data-live="sun">apune la 16:15</span></p>
+            </div>
+            <span class="pl"></span>
+            <article class="ph-card" data-dest data-in>
+              <div class="dest-p sw sh sw-b"><svg class="art" viewBox="0 0 320 240" aria-hidden="true"><use href="#d3-art-orhei"/></svg></div>
+              <div>
+                <h4 class="dest-n">Orheiul Vechi</h4>
+                <p class="dest-km">55 km din Chișinău</p>
+                <span class="tag sw">Mănăstiri</span>
+              </div>
+              <p class="cap hand"><span>clopotnița</span><span>2/24</span></p>
+            </article>
+            <span class="pl"></span>
+            <div class="ph-tour" data-in>
+              <h4 class="ph-tour-n">Drumul vinului: Cricova și Mileștii Mici</h4>
+              <p class="ph-tour-m">1 zi · 8 ore</p>
+              <p class="ph-price">de la <b data-price>115 €</b></p>
+            </div>
+            <span class="pl"></span>
+            <div>
+              <div class="ph-dep" data-in>
+                <span class="dep-d sw sw-s"><span>Sâm, 12 dec</span><span>08:30</span></span>
+                <div><p class="dep-n">Drumul vinului</p><p class="dep-s">6 locuri libere</p></div>
+              </div>
+              <div class="ph-dep" data-in>
+                <span class="dep-d sw sw-s"><span>Dum, 13 dec</span><span>09:00</span></span>
+                <div><p class="dep-n">Orheiul Vechi și Butuceni</p><p class="dep-s">3 locuri libere</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="ph-bar">
+            <span class="pl"></span>
+            <button type="button" class="btn btn-o" data-b="o"><svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3.600C30 2.800 70 3.500 98 2.700M97 1.600c.6 13 .2 28 .8 41M98.600 41.400C70 42.200 30 41.300 2.400 42.300M3.200 43.200C2.600 30 3.300 16 2.500 1.800" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Sună</button>
+            <button type="button" class="btn btn-1 sw" data-b="1">Rezervă un tur</button>
+          </div>
+          <div class="pm sw sh" id="d3-pm">
+            <button type="button" class="pm-x" aria-label="Închide meniul"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+            <div class="pm-links">
+              <button type="button" class="pm-l">Destinații</button>
+              <button type="button" class="pm-l">Tururi</button>
+              <button type="button" class="pm-l">Drumul vinului</button>
+              <button type="button" class="pm-l">Tradiții</button>
+              <button type="button" class="pm-l">Galerie</button>
+              <button type="button" class="pm-l">Despre noi</button>
+            </div>
+            <button type="button" class="btn sw pm-cta">Rezervă un tur</button>
+          </div>
+        </div>
+      </div></div>
+      <button class="replay" type="button">Replay</button>
+    </div>
+    <div class="dir-specimen">
+      <div class="sp">
+        <div class="sp-block">
+          <div class="sp-lock"><span class="mark sw sw-c"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d3-sun"/></svg></span><span class="lock-t">Lina’s Tour</span></div>
+          <span class="pl"></span>
+          <p class="sp-note">The logo itself is generated after the pick; this lockup sets its voice: an italic serif beside a sun left white in a brushed blue swatch.</p>
+        </div>
+        <div class="sp-block">
+          <p class="sp-k">Newsreader 300, italic for the phrase that matters</p>
+          <h3 class="sp-h">Țara lui Ștefan, <em>văzută în albastru.</em></h3>
+          <p class="sp-k">Newsreader 400 italic</p>
+          <p class="sp-s">O mănăstire în stâncă, un câmp, o cramă.</p>
+          <p class="sp-k">IBM Plex Sans 400</p>
+          <p class="sp-p">Plecăm din Chișinău dimineața, prin câmp și prin Codri, până la o mănăstire săpată în stâncă. Seara ne întoarcem în oraș, cu povești de dus acasă.</p>
+          <p class="sp-k">IBM Plex Sans 500, capitals · Playwrite RO 300, the pencil</p>
+          <p class="sp-l">Tururi ghidate · 55 km din Chișinău</p>
+          <p class="hand">Orheiul Vechi, sâmbătă dimineața · Lina</p>
+        </div>
+        <div class="sp-block">
+          <figure class="sp-photo">
+            <div class="dest-p sw sh sw-b"><svg class="art" viewBox="0 0 320 240" role="img" aria-label="Clopotnița de la Orheiul Vechi, pe stâncă"><use href="#d3-art-orhei"/></svg></div>
+            <figcaption class="cap cap-3 hand"><span>Orheiul Vechi, clopotnița</span><span>2/24</span><span class="sig">Lina</span></figcaption>
+          </figure>
+          <p class="sp-note">Photo treatment. In lists and cards every photograph is printed as a cyanotype: a blue duotone with brushed edges and a pencil caption. On a destination’s own page the same photograph arrives in full colour, large, with its blue print beside it as a thumbnail. Blue in lists, colour on arrival.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dir-groups">
+  <section class="grp" data-grp="buttons"><h3 class="grp-h">Buttons</h3><p class="grp-note">A button is a small swatch of coated paper, and its state is the stage of the print: yellow-green while it waits, blue once it is washed, pale yellow when it is bleached away. Nothing bounces; every change runs at the constant speed of a brush, a dose of light or running water.</p><div class="grp-body">
+    <div class="cell"><div class="cell-row"><button type="button" class="btn btn-1 sw" data-b="1">Rezervă un tur</button></div><p class="cell-cap">Primary. A coated, washed swatch. Hover spreads the ragged ends; pressing is a splash of peroxide: midnight in 150 ms, drying back over 600 ms.</p></div>
+    <div class="cell"><div class="cell-row"><button type="button" class="btn btn-2 sw sw-c" data-b="2">Vezi traseul</button></div><p class="cell-cap">Secondary. An unexposed swatch. Hover starts to expose it; pressing runs the wash line down it in 120 ms, and two strokes coat it again.</p></div>
+    <div class="cell"><div class="cell-row"><button type="button" class="ter" data-ter>Toate destinațiile<svg class="ter-a" viewBox="0 0 28 16" aria-hidden="true"><use href="#d3-arrow"/></svg><span class="pl"></span><span class="pl pl-2"></span></button></div><p class="cell-cap">Tertiary. Lettering, a pencil line and a pencil arrow. Hover draws the line a second time, just under the first.</p></div>
+    <div class="cell"><div class="cell-row"><button type="button" class="btn sw sw-c hold" data-hold><span class="hold-a">Anulează rezervarea</span><span class="hold-b" aria-hidden="true">Anulează rezervarea</span></button><p class="hand hold-hint">Ține apăsat</p></div><p class="cell-cap">Destructive. Hold it and washing soda bleaches the print from the top; let go early and it re-oxidises in 400 ms.</p></div>
+    <div class="cell"><div class="cell-row"><button type="button" class="btn btn-1 sw send" data-send data-idle="Trimite cererea"><svg class="ic send-ok" aria-hidden="true"><use href="#i-check"/></svg><span class="send-l">Trimite cererea</span></button></div><p class="cell-cap">Loading to done. Tap: a fresh coat reads „Se trimite…”, exposes for 900 ms, then the wash line leaves it prussian with the check left white. Tap again to reset.</p></div>
+    <div class="cell"><div class="cell-row"><button type="button" class="btn sw sw-b dis" disabled>Complet · 0 locuri</button></div><p class="cell-cap">Disabled. Over-exposed: bronze at 40% over paper, pencil lettering.</p></div>
+    <div class="cell"><div class="cell-row">
+      <button type="button" class="tg sw sw-s" data-tg aria-label="Salvează turul" aria-pressed="false"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button>
+      <button type="button" class="tg sw sw-s" data-tg aria-label="Anunță-mă la plecări noi" aria-pressed="true"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    </div><p class="cell-cap">Icon toggles. Off: a pencil square. On: the square is coated, exposed for 300 ms and washed, and the icon stays white like a photogram.</p></div>
+    <div class="cell"><div class="swi-row"><button type="button" class="swi sw sw-s" role="switch" aria-checked="false" id="d3-sw-transfer" aria-labelledby="d3-sw-transfer-l" data-swi><span class="swi-on"></span><span class="swi-card"></span></button><span class="swi-l" id="d3-sw-transfer-l">Transfer de la aeroport</span></div><p class="cell-cap">Switch. A test strip under a paper cover card: the card slides in 200 ms with friction, and the part it uncovers prints prussian.</p></div>
+    <div class="cell"><div class="tags cell-row"><span class="tag sw t-haze">1 zi</span><span class="tag sw t-blue">Vin</span><span class="tag sw">Mănăstiri</span><span class="tag sw t-sens">Nou</span><span class="tag sw t-rust">Ultimele 3 locuri</span></div><p class="cell-cap">Tags. Test swatches with one ragged end; the tone says the kind, rust is the iron stain of the last seats.</p></div>
+  </div></section>
+  <section class="grp" data-grp="cards"><h3 class="grp-h">Cards</h3><p class="grp-note">A card is a print lying on the paper page, annotated in pencil the way a printer signs an edition: title at the left, number at the right. Everything that is not a print is paper, a hairline and handwriting.</p><div class="grp-body">
+    <div class="cell">
+      <article class="dest dest-solo" data-dest>
+        <div class="dest-p sw sh sw-b"><svg class="art" viewBox="0 0 320 240" aria-hidden="true"><use href="#d3-art-orhei"/></svg></div>
+        <p class="cap hand"><span>Orheiul Vechi, clopotnița</span><span>2/24</span></p>
+        <h4 class="dest-n">Orheiul Vechi</h4>
+        <p class="dest-km">55 km din Chișinău</p>
+        <p class="dest-l">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</p>
+        <span class="tag sw">Mănăstiri</span>
+      </article>
+      <p class="cell-cap">Destination. The print waits exposed; hover runs the wash line down it in 500 ms and the drawing clears from 70% to white. Pressing flattens it under the glass.</p>
+    </div>
+    <div class="cell">
+      <article class="tour">
+        <div class="tour-p sw sh sw-c"><svg class="art" viewBox="0 0 320 240" role="img" aria-label="Traseul: din Chișinău la Cricova și Mileștii Mici"><use href="#d3-art-route"/></svg></div>
+        <div class="tour-b">
+          <h4 class="tour-n">Drumul vinului: Cricova și Mileștii Mici</h4>
+          <ul class="tour-f"><li>1 zi</li><li>8 ore</li><li>sâmbăta</li></ul>
+          <p class="tour-i">Transport, ghid, două degustări, prânz. Grup de cel mult 12.</p>
+          <p class="price">de la <b>115 €</b> de persoană</p>
+          <button type="button" class="btn btn-1 sw" data-b="1">Rezervă un tur</button>
+        </div>
+      </article>
+      <p class="cell-cap">Tour. The route is a dashed white line between two places on a brushed sheet; facts are separated by pencil ticks; the price is set in the italic numerals.</p>
+    </div>
+    <div class="cell">
+      <figure class="rev">
+        <blockquote class="rev-t">Am coborât la Cricova crezând că e un beci. E un oraș. Lina știe fiecare stradă pe nume.</blockquote>
+        <figcaption class="rev-s">Ioana M., Cluj-Napoca · Drumul vinului, octombrie 2026</figcaption>
+      </figure>
+      <p class="cell-cap">Review. A note in the school cursive on pencil-ruled paper; no print, because nothing here was photographed.</p>
+    </div>
+    <div class="cell">
+      <div class="stat" data-stat>
+        <div class="stat-n sw sh sw-c">120 km</div>
+        <p class="hand hold-hint">de galerii subterane la Cricova</p>
+      </div>
+      <p class="cell-cap">Stat. The number is a photogram: left white while the swatch around it is coated in five strokes, exposed and washed on entry.</p>
+    </div>
+    <div class="cell">
+      <div class="deps">
+        <span class="pl"></span>
+        <button type="button" class="dep" data-dep><span class="dep-stroke"></span><span class="dep-d sw sw-s">Sâm, 12 dec · 08:30</span><span>Drumul vinului</span><span class="dep-free">6 locuri libere</span></button>
+        <span class="pl"></span>
+        <button type="button" class="dep" data-dep><span class="dep-stroke"></span><span class="dep-d sw sw-s">Dum, 13 dec · 09:00</span><span>Orheiul Vechi și Butuceni</span><span class="dep-free dep-last">3 locuri libere</span></button>
+        <span class="pl"></span>
+      </div>
+      <p class="cell-cap">Departure rows. Pencil-ruled; the date is a small print. Hover brushes one pale stroke of sensitizer in behind the row, 110 ms.</p>
+    </div>
+  </div></section>
+  <section class="grp" data-grp="navigation"><h3 class="grp-h">Navigation</h3><p class="grp-note">The header is a strip of paper with a pencil line under it. The link you are on is the one that has been printed: choosing another bleaches the old swatch out in 250 ms while the new one is coated, exposed and washed.</p><div class="grp-body">
+    <div class="cell">
+      <div class="nav-box">
+        <div class="nav" data-nav>
+          <span class="lock"><span class="mark sw sw-s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d3-sun"/></svg></span><span class="lock-t">Lina’s Tour</span></span>
+          <div class="nav-links" role="tablist" aria-label="Meniul din antet">
+            <button type="button" class="nl sw">Destinații</button>
+            <button type="button" class="nl sw sw-c" aria-selected="true">Tururi</button>
+            <button type="button" class="nl sw">Drumul vinului</button>
+            <button type="button" class="nl sw sw-c">Tradiții</button>
+            <button type="button" class="nl sw">Galerie</button>
+            <button type="button" class="nl sw sw-c">Despre noi</button>
+          </div>
+          <button type="button" class="btn btn-1 btn-sm sw" data-b="1">Rezervă un tur</button>
+          <span class="pl nav-rule"></span>
+        </div>
+      </div>
+      <p class="cell-cap">Desktop header. Two strokes of 110 ms, 350 ms of exposure, a 120 ms wash line; the lettering turns from ink to white as the blue arrives.</p>
+    </div>
+    <div class="cell">
+      <div class="fl" role="tablist" aria-label="Filtru" data-fl>
+        <button type="button" class="fl-i sw" aria-selected="true">Toate</button>
+        <button type="button" class="fl-i sw sw-c">Vin</button>
+        <button type="button" class="fl-i sw">Mănăstiri</button>
+        <button type="button" class="fl-i sw sw-c">Natură</button>
+        <button type="button" class="fl-i sw">Sate</button>
+      </div>
+      <p class="cell-cap">Filter. The chosen label is a print, and a pencil circle is drawn round it in 280 ms, the way a printer marks the right step on a test strip.</p>
+    </div>
+  </div></section>
+  <section class="grp" data-grp="form"><h3 class="grp-h">Booking form</h3><p class="grp-note">A form is the back of a print: pencil-ruled lines, and what the visitor writes appears in the school cursive, as if in pencil. A field in use gets one stroke of sensitizer brushed in behind it; a field that is right gets a small washed swatch with a check.</p><div class="grp-body">
+    <div class="cell">
+      <form class="fm" novalidate data-form>
+        <h4 class="fm-h">Cere o rezervare</h4>
+        <div class="fld" data-fld="name" data-state="ok">
+          <label class="lab" for="d3-f-name">Numele tău</label>
+          <div class="fld-in"><span class="fld-stroke"></span><input id="d3-f-name" type="text" autocomplete="off" value="Ioana M."><span class="fld-ok sw sw-s"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+          <span class="pl"></span>
+        </div>
+        <div class="fld" data-fld="contact">
+          <label class="lab" for="d3-f-contact">Telefon sau e-mail</label>
+          <div class="fld-in"><span class="fld-stroke"></span><input id="d3-f-contact" type="text" autocomplete="off" aria-describedby="d3-f-contact-e"><span class="fld-ok sw sw-s"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+          <span class="pl"></span>
+          <p class="fld-err hand" id="d3-f-contact-e" hidden>Scrie un telefon sau un e-mail.</p>
+        </div>
+        <div class="fld">
+          <label class="lab" for="d3-f-tour">Turul</label>
+          <div class="fld-in"><span class="fld-stroke"></span><button type="button" class="sel" id="d3-f-tour" aria-expanded="false" aria-controls="d3-f-tour-l"><span class="sel-v">Drumul vinului: Cricova și Mileștii Mici</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
+          <span class="pl"></span>
+          <div class="sel-list" id="d3-f-tour-l" role="radiogroup" aria-label="Turul" hidden>
+            <button type="button" class="opt sw" aria-checked="true">Drumul vinului: Cricova și Mileștii Mici</button><span class="pl"></span>
+            <button type="button" class="opt sw sw-c">Orheiul Vechi și Butuceni</button><span class="pl"></span>
+            <button type="button" class="opt sw">Nordul cetăților: Soroca</button><span class="pl"></span>
+            <button type="button" class="opt sw sw-c">Moldova în 4 zile</button><span class="pl"></span>
+          </div>
+        </div>
+        <div class="fm-2">
+          <div class="fld" data-fld="date" data-state="ok">
+            <label class="lab" for="d3-f-date">Data</label>
+            <div class="fld-in"><span class="fld-stroke"></span><input id="d3-f-date" type="text" autocomplete="off" value="12 decembrie 2026"><span class="fld-ok sw sw-s"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+            <span class="pl"></span>
+          </div>
+          <div class="fld">
+            <label class="lab" for="d3-f-pers">Persoane</label>
+            <div class="step" data-step data-min="1" data-max="12">
+              <button type="button" class="step-b" aria-label="Mai puține persoane"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <output class="step-n" id="d3-f-pers">2</output>
+              <button type="button" class="step-b" aria-label="Mai multe persoane"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="fld">
+          <span class="lab" id="d3-f-lang-l">Limba ghidului</span>
+          <div class="rds" role="radiogroup" aria-labelledby="d3-f-lang-l">
+            <button type="button" class="rd" id="d3-f-lang-ro"><span class="rd-dot sw sw-s"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#d3-ci"/></svg><i></i></span>Română</button>
+            <button type="button" class="rd" id="d3-f-lang-ru"><span class="rd-dot sw sw-s"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#d3-ci"/></svg><i></i></span>Русский</button>
+            <button type="button" class="rd" id="d3-f-lang-en"><span class="rd-dot sw sw-s"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><use href="#d3-ci"/></svg><i></i></span>English</button>
+          </div>
+        </div>
+        <label class="ck" for="d3-f-transfer"><input type="checkbox" id="d3-f-transfer"><span class="ck-box sw sw-s"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Vreau transfer de la aeroport</label>
+        <button type="submit" class="btn btn-1 sw send" data-idle="Trimite cererea"><svg class="ic send-ok" aria-hidden="true"><use href="#i-check"/></svg><span class="send-l">Trimite cererea</span></button>
+      </form>
+      <p class="cell-cap">The whole form, live. Leave „Telefon sau e-mail” empty and send to see the rust pencil note; fill it and the button coats, exposes for 900 ms and washes to „Trimis · te sunăm azi”.</p>
+    </div>
+  </div></section>
+  <section class="grp" data-grp="itinerary"><h3 class="grp-h">Itinerary and numbers</h3><p class="grp-note">A day is a pencil line with a tick at every stop, and each stop carries a test swatch: washed blue when it is behind you, yellow-green while you are there, a pencil outline while it is still ahead. Quantities are step wedges; a number that changes is bleached and printed again.</p><div class="grp-body">
+    <div class="cell">
+      <div class="it" data-it>
+        <span class="pl pl-v it-line"></span>
+        <ol>
+          <li><time>08:30</time><span class="it-m"><span class="it-s sw sw-s"></span></span><span>Te luăm de la hotel</span></li>
+          <li><time>09:15</time><span class="it-m"><span class="it-s sw sw-s"></span></span><span>Cricova: cu trenulețul electric prin galerii</span></li>
+          <li><time>11:00</time><span class="it-m"><span class="it-s sw sw-s"></span></span><span>Degustare: patru vinuri și un spumant</span></li>
+          <li><time>13:00</time><span class="it-m"><span class="it-s sw sw-s it-now"></span></span><span class="it-cur">Prânz moldovenesc: zeamă, plăcinte, sarmale</span></li>
+          <li><time>15:00</time><span class="it-m"><span class="it-s sw sw-s it-next"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg></span></span><span>Mileștii Mici: Colecția de Aur</span></li>
+          <li><time>17:30</time><span class="it-m"><span class="it-s sw sw-s it-next"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg></span></span><span>Înapoi în Chișinău</span></li>
+        </ol>
+      </div>
+      <p class="cell-cap">Itinerary, Drumul vinului. On entry the pencil line is drawn at about 900 px a second and the swatches expose one after another, 150 ms apart.</p>
+    </div>
+    <div class="cell">
+      <div class="seats" data-seats>
+        <div class="wd12" aria-hidden="true"><i style="--d3-k:0%"></i><i style="--d3-k:20%"></i><i style="--d3-k:40%"></i><i style="--d3-k:60%"></i><i style="--d3-k:80%"></i><i style="--d3-k:100%"></i><b><svg class="sq" viewBox="0 0 48 48"><use href="#d3-sq"/></svg></b><b><svg class="sq" viewBox="0 0 48 48"><use href="#d3-sq"/></svg></b><b><svg class="sq" viewBox="0 0 48 48"><use href="#d3-sq"/></svg></b><b><svg class="sq" viewBox="0 0 48 48"><use href="#d3-sq"/></svg></b><b><svg class="sq" viewBox="0 0 48 48"><use href="#d3-sq"/></svg></b><b><svg class="sq" viewBox="0 0 48 48"><use href="#d3-sq"/></svg></b></div>
+        <p class="hand hold-hint">6 din 12 locuri ocupate</p>
+      </div>
+      <p class="cell-cap">Seats taken. A step wedge of twelve: six steps printed, each one stop darker from haze to prussian, six still pencil outlines.</p>
+    </div>
+    <div class="cell">
+      <div class="pc" data-pc>
+        <label class="lab" for="d3-pc-n">Persoane</label>
+        <div class="step" data-step data-min="1" data-max="3">
+          <button type="button" class="step-b" aria-label="Mai puține persoane"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <output class="step-n" id="d3-pc-n">1</output>
+          <button type="button" class="step-b" aria-label="Mai multe persoane"><svg class="sq" viewBox="0 0 48 48" aria-hidden="true"><use href="#d3-sq"/></svg><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+        <button type="button" class="price pc-price" aria-live="polite"><b class="pc-n">115 €</b><span class="pc-l">pentru o persoană</span></button>
+      </div>
+      <p class="cell-cap">A number that changes. Step it or tap it: 115 €, 230 €, 345 €. The old numeral bleaches out in 200 ms and the new one exposes in 350 ms.</p>
+    </div>
+  </div></section>
+  <section class="grp" data-grp="motion"><h3 class="grp-h">Motion</h3><div class="mt-wrap"><table class="mt"><thead><tr><th>Motion</th><th>Duration</th><th>Curve</th><th>Physics</th></tr></thead><tbody>
+    <tr><td>Coat</td><td>110 ms a stroke</td><td>linear</td><td>A brush crosses at constant speed, alternating direction. Five strokes cover a sheet, two a control; the colour is sensitizer.</td></tr>
+    <tr><td>Exposure</td><td>900 ms hero · 350 ms control</td><td>linear</td><td>A dose of light, so progress is proportional to time: sensitizer, a green-grey, then blueprint.</td></tr>
+    <tr><td>Wash line</td><td>500 ms sheet · 120 ms button</td><td>linear</td><td>Water runs down at constant speed. Above the line whites are paper and blues prussian; below it the print is still exposed grey.</td></tr>
+    <tr><td>Peroxide flash</td><td>150 ms in · 600 ms out</td><td>linear · ease-out cubic</td><td>Press and confirm: prussian goes to midnight at once, then dries back.</td></tr>
+    <tr><td>Bleach</td><td>1300 ms hold · 400 ms back · 250 ms out</td><td>with the hold · ease-out</td><td>A line descends with the finger; above it the print is bleach yellow. Let go early and it re-oxidises. A deselected swatch bleaches out whole.</td></tr>
+    <tr><td>Pencil line and circle</td><td>900 px/s · circle 280 ms</td><td>ease-in-out cubic</td><td>A slightly unsteady path drawn with stroke-dashoffset; a note writes itself from the left in 300 ms.</td></tr>
+    <tr><td>Flatten</td><td>80 ms down · 140 ms up</td><td>linear · ease-out</td><td>The glass of the contact frame comes down on a print: scale .985, no bounce.</td></tr>
+    <tr><td>Cover card (switch)</td><td>200 ms</td><td>ease-out cubic</td><td>A paper card slides along the test strip with friction; the part it uncovers takes its dose in 350 ms.</td></tr>
+    <tr><td>Turntable and model change (3D)</td><td>40 s a turn · every 9 s</td><td>linear · inertia e<sup>−2.4t</sup></td><td>A drag turns the model and lets go with inertia. The lines bleach out in 300 ms; the next model comes in sensitizer-coloured and turns white over 900 ms.</td></tr>
+  </tbody></table></div></section>
+</div>
+
+<script>
+const $ = (sel, el) => (el || root).querySelector(sel);
+const $$ = (sel, el) => Array.from((el || root).querySelectorAll(sel));
+// the process colours, for keyframes
+const C = {
+  sens: rt.hex('sensitizer'), dose: rt.mix('sensitizer', 'bronze', 0.5), bp: rt.hex('blueprint'), pru: rt.hex('prussian'),
+  mid: rt.hex('midnight'), paper: rt.hex('paper'), bleach: rt.hex('bleach'), ink: rt.hex('graphite'),
+};
+const STROKE = 110;
+
+// ── pencil: every .pl hairline is redrawn as a slightly unsteady path at its real length
+const plState = new WeakMap();
+let plSeed = 7;
+function pencilPath(len, seed, vertical) {
+  const r = rt.rand(seed);
+  const n = Math.max(2, Math.round(len / 46));
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push([(len * i) / n, 2.5 + (r() - 0.5) * 1.5]);
+  const P = (p) => (vertical ? `${p[1].toFixed(2)} ${p[0].toFixed(1)}` : `${p[0].toFixed(1)} ${p[1].toFixed(2)}`);
+  let d = `M${P(pts[0])}`;
+  for (let i = 1; i < n; i++) d += ` Q${P(pts[i])} ${P([(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2])}`;
+  return `${d} L${P(pts[n])}`;
+}
+function rule(host) {
+  const vertical = host.classList.contains('pl-v');
+  const len = Math.round(vertical ? host.offsetHeight : host.offsetWidth);
+  const st = plState.get(host) || { seed: plSeed++, len: 0 };
+  if (!len || st.len === len) return;
+  plState.set(host, { seed: st.seed, len });
+  let s = host.firstElementChild;
+  if (!s) {
+    s = rt.svg('svg', { 'aria-hidden': 'true' });
+    s.appendChild(rt.svg('path', {}));
+    host.appendChild(s);
+    host.classList.add('pl-on');
+  }
+  s.firstElementChild.setAttribute('d', pencilPath(len, st.seed, vertical));
+}
+const plRO = new ResizeObserver((ents) => ents.forEach((en) => rule(en.target)));
+$$('.pl').forEach((h) => { rule(h); plRO.observe(h); });
+// draw a pencil path at about 900 px a second
+function drawPath(p, delay = 0, ms = 0) {
+  if (!p) return null;
+  const L = p.getTotalLength();
+  if (!L) return null;
+  return rt.anim(p, [{ strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDasharray: `${L} ${L}`, strokeDashoffset: 0 }],
+    { duration: ms || Math.max(140, L / 0.9), easing: rt.ease.inOut, delay, fill: 'backwards' });
+}
+const drawIn = (host, delay = 0) => (host ? drawPath(host.querySelector('path'), delay) : null);
+// a pencil note writes itself from the left
+const writeOn = (el, delay = 0, ms = 300) => rt.anim(el, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: ms, easing: rt.ease.inOut, delay, fill: 'backwards' });
+
+// ── the process: coat (strokes of 110 ms), expose (a dose: linear), wash (a line running down)
+function develop(el, o = {}) {
+  const n = o.strokes === undefined ? 2 : o.strokes;
+  const tc = n * STROKE;
+  const te = o.expose === undefined ? 350 : o.expose;
+  const tw = o.wash === undefined ? 120 : o.wash;
+  const T = tc + te + tw;
+  const to = o.to || C.bp;
+  const frames = [];
+  const push = (t, coat, wash, ink) => {
+    const f = { offset: t / T, '--d3-coat': coat, '--d3-wash': wash };
+    for (let i = 1; i <= 5; i++) f[`--d3-s${i}`] = t >= tc ? 1 : rt.clamp(t / STROKE - (i - 1), 0, 1);
+    if (o.ink !== false) f.color = ink;
+    frames.push(f);
+  };
+  for (let k = 0; k <= n; k++) push(k * STROKE, C.sens, '0%', C.mid);
+  push(tc + te / 2, C.dose, '0%', C.mid);
+  push(tc + te, to, '0%', C.paper);
+  push(T, to, '100%', C.paper);
+  return rt.anim(el, frames, { duration: T, easing: 'linear', delay: o.delay || 0, fill: 'backwards' });
+}
+// washing soda: the print goes pale yellow and is gone
+function bleachOut(el, ms = 250) {
+  return rt.anim(el, [
+    { offset: 0, '--d3-o': 1, '--d3-coat': C.pru, '--d3-fin': C.pru, '--d3-wash': '100%', color: C.paper },
+    { offset: 0.55, '--d3-o': 1, '--d3-coat': C.bleach, '--d3-fin': C.bleach, '--d3-wash': '100%', color: C.ink },
+    { offset: 1, '--d3-o': 0, '--d3-coat': C.bleach, '--d3-fin': C.bleach, '--d3-wash': '100%', color: C.ink },
+  ], { duration: ms, easing: 'linear' });
+}
+// peroxide: prussian to midnight in 150 ms while pressed, dries back over 600 ms
+function peroxide(el, tap) {
+  let a = null;
+  const deep = { '--d3-fin': C.mid, '--d3-coat': C.mid };
+  const dry = { '--d3-fin': C.pru, '--d3-coat': C.pru };
+  rt.press(el, {
+    down() { if (a) a.cancel(); a = rt.anim(el, [dry, deep], { duration: 150, easing: 'linear', fill: 'forwards' }); },
+    up() { if (a) a.cancel(); a = rt.anim(el, [deep, dry], { duration: 600, easing: rt.ease.out }); },
+    tap,
+  });
+}
+// an unexposed swatch under the tap: the wash line takes the coat off (120 ms), then two strokes put it back
+function rinse(el, tap) {
+  let a = null;
+  rt.press(el, {
+    down() { if (a) a.cancel(); a = rt.anim(el, [{ '--d3-wash': '0%' }, { '--d3-wash': '100%' }], { duration: 120, easing: 'linear', fill: 'forwards' }); },
+    up() {
+      if (a) a.cancel();
+      a = rt.anim(el, [{ '--d3-s1': 0, '--d3-s2': 0, offset: 0 }, { '--d3-s1': 1, '--d3-s2': 0, offset: 0.5 }, { '--d3-s1': 1, '--d3-s2': 1, offset: 1 }], { duration: 2 * STROKE, easing: 'linear' });
+    },
+    tap,
+  });
+}
+// the glass of the contact frame comes down on a print
+function flatten(target, print, tap) {
+  let a = null;
+  rt.press(target, {
+    down() { if (a) a.cancel(); a = rt.anim(print, [{ transform: 'scale(1)' }, { transform: 'scale(.985)' }], { duration: 80, easing: 'linear', fill: 'forwards' }); },
+    up() { if (a) a.cancel(); a = rt.anim(print, [{ transform: 'scale(.985)' }, { transform: 'scale(1)' }], { duration: 140, easing: rt.ease.out }); },
+    tap,
+  });
+}
+const washDown = (el, ms = 500, delay = 0) => rt.anim(el, [{ '--d3-wash': '0%' }, { '--d3-wash': '100%' }], { duration: ms, easing: 'linear', delay, fill: 'backwards' });
+
+// ── wiring shared by the frame, the phone and the parts
+$$('[data-b="1"]').forEach((b) => peroxide(b));
+$$('[data-b="2"]').forEach((b) => rinse(b));
+$$('[data-nav]').forEach((nav) => {
+  const links = $$('.nl', nav);
+  rt.radio(links, (i, prev, el) => { bleachOut(links[prev]); develop(el); }, Math.max(0, links.findIndex((l) => l.getAttribute('aria-selected') === 'true')));
+});
+// the filter: the chosen label is a print with a pencil circle round it
+function ringRound(el, delay) {
+  const w = el.offsetWidth + 24; const h = el.offsetHeight + 14;
+  const s = rt.svg('svg', { class: 'ring', viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  let d = '';
+  for (let k = 0; k <= 48; k++) {
+    const a = -2.3 + (k / 48) * (Math.PI * 2 + 0.55);
+    const grow = 0.93 + (k / 48) * 0.07;
+    d += `${k ? 'L' : 'M'}${(w / 2 + Math.cos(a) * (w / 2 - 1) * grow).toFixed(1)} ${(h / 2 + Math.sin(a) * (h / 2 - 1) * grow).toFixed(1)}`;
+  }
+  const p = rt.svg('path', { d });
+  s.appendChild(p);
+  el.appendChild(s);
+  drawPath(p, delay, 280);
+}
+$$('[data-fl]').forEach((fl) => {
+  const items = $$('.fl-i', fl);
+  ringRound(items[0], 0);
+  rt.radio(items, (i, prev, el) => {
+    $$('.ring', fl).forEach((r) => r.remove());
+    bleachOut(items[prev]);
+    develop(el);
+    ringRound(el, 2 * STROKE + 350);
+  }, 0);
+});
+$$('[data-dep]').forEach((row) => rt.press(row, {
+  tap() { rt.anim($('.dep-stroke', row), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: STROKE, easing: 'linear' }); },
+}));
+$$('[data-stat]').forEach((stat) => rt.onEnter(stat, () => {
+  develop($('.stat-n', stat), { strokes: 5, expose: 900, wash: 500 });
+  writeOn($('.hand', stat), 5 * STROKE + 1400, 300);
+}));
+$$('[data-dest]').forEach((card) => {
+  const print = $('.dest-p', card);
+  flatten(card, print, () => washDown(print));
+});
+$$('[data-ter]').forEach((b) => {
+  const second = $('.pl-2', b);
+  b.addEventListener('pointerenter', () => drawIn(second));
+  b.addEventListener('focus', () => drawIn(second));
+  rt.press(b, { tap() { drawIn($('.pl', b)); } });
+});
+rt.clock((now) => {
+  $$('[data-live="time"]').forEach((e) => { e.textContent = now.time; });
+  $$('[data-live="sun"]').forEach((e) => { e.textContent = now.sunLine; });
+});
+$$('[data-b="o"]').forEach((b) => rt.press(b, { tap() { drawPath(b.querySelector('path'), 0, 280); } }));
+
+// ── menus: a sheet coated over the screen, the links stand out white; the phone and the frame share it
+function sheetMenu(host, btn, pm) {
+  const items = $$('.pm-l', pm).concat($('.pm-cta', pm));
+  let isOpen = false;
+  let current = null;
+  const menu = (open) => {
+    if (open === isOpen) return;
+    isOpen = open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (current) current.cancel();
+    if (open) {
+      host.dataset.menu = 'open';
+      // five strokes of sensitizer, then the dose takes it to prussian (500 ms)
+      current = develop(pm, { strokes: 5, expose: 500, wash: 1, to: C.pru });
+      items.forEach((el, i) => rt.anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 250, delay: 5 * STROKE + 250 + i * 40, easing: 'linear', fill: 'backwards' }));
+      $('.pm-x', pm).focus({ preventScroll: true });
+      return;
+    }
+    const fades = items.map((el) => rt.anim(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'linear', fill: 'forwards' }));
+    const closing = rt.anim(pm, [
+      { offset: 0, '--d3-o': 1, '--d3-coat': C.pru, '--d3-fin': C.pru, color: C.paper },
+      { offset: 0.55, '--d3-o': 1, '--d3-coat': C.bleach, '--d3-fin': C.bleach, color: C.ink },
+      { offset: 1, '--d3-o': 0, '--d3-coat': C.bleach, '--d3-fin': C.bleach, color: C.ink },
+    ], { duration: 250, easing: 'linear', fill: 'forwards' });
+    current = closing;
+    closing.finished.then(() => {
+      if (!isOpen) delete host.dataset.menu;
+      closing.cancel();
+      fades.forEach((a) => a.cancel());
+      if (pm.contains(document.activeElement)) btn.focus({ preventScroll: true });
+    }, () => fades.forEach((a) => a.cancel()));
+  };
+  rt.press(btn, { tap: () => menu(true) });
+  rt.press($('.pm-x', pm), { tap: () => menu(false) });
+  items.forEach((el) => rt.press(el, { tap: () => menu(false) }));
+  host.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+  return menu;
+}
+const site = $('.site-screen');
+const siteMenu = sheetMenu(site, $('.site-menu', site), $('.pm-site', site));
+// the frame grows past the width where the links fit: the sheet has nothing left to do
+new ResizeObserver(() => { if (site.getBoundingClientRect().width > 920) siteMenu(false); }).observe(site);
+
+// ── phone: the same sheet over the screen; the home page develops on entry
+const screen = $('.phone-screen');
+const menu = sheetMenu(screen, $('.ph-menu', screen), $('.pm', screen));
+
+rt.onEnter(screen, () => {
+  menu(false);
+  const print = $('.ph-print', screen);
+  const T = 5 * STROKE + 900 + 500;
+  // the hero print: five strokes, 900 ms in the sun, then the wash line clears the drawing to white
+  develop(print, { strokes: 5, expose: 900, wash: 500, ink: false });
+  rt.anim($('.art', print), [
+    { offset: 0, opacity: 0, color: C.sens },
+    { offset: (5 * STROKE) / T, opacity: 0, color: C.sens },
+    { offset: (5 * STROKE + 60) / T, opacity: 1, color: C.sens },
+    { offset: (T - 500) / T, opacity: 1, color: C.sens },
+    { offset: 1, opacity: 1, color: C.paper },
+  ], { duration: T, easing: 'linear', fill: 'backwards' });
+  writeOn($('.ph-live', screen), T - 200, 300);
+  // what is under it follows, a wash line each, 120 ms apart
+  $$('[data-in]', screen).forEach((el, i) => {
+    rt.anim(el, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 300, delay: 700 + i * 120, easing: 'linear', fill: 'backwards' });
+  });
+  washDown($('.ph-card .dest-p', screen), 500, 700);
+  // the price exposes last
+  rt.anim($('[data-price]', screen), [{ color: C.sens, opacity: 0.4 }, { color: C.dose, opacity: 1 }, { color: C.pru, opacity: 1 }], { duration: 350, delay: T, easing: 'linear', fill: 'backwards' });
+});
+
+// ── buttons
+// hold to cancel: washing soda bleaches the print from the top; let go early and it re-oxidises in 400 ms
+$$('[data-hold]').forEach((btn) => {
+  const labels = $$('span', btn);
+  const idle = labels[0].textContent;
+  let back = 0;
+  const setWash = (p) => btn.style.setProperty('--d3-wash', `${(p * 100).toFixed(1)}%`);
+  const reoxidise = (from) => {
+    btn.style.removeProperty('--d3-wash');
+    delete btn.dataset.done;
+    labels.forEach((l) => { l.textContent = idle; });
+    rt.anim(btn, [{ '--d3-wash': `${(from * 100).toFixed(1)}%` }, { '--d3-wash': '0%' }], { duration: 400, easing: rt.ease.out });
+  };
+  rt.hold(btn, {
+    ms: 1300,
+    start() { clearTimeout(back); if (btn.dataset.done) reoxidise(1); },
+    progress: setWash,
+    done() {
+      setWash(1);
+      btn.dataset.done = '1';
+      labels.forEach((l) => { l.textContent = 'Rezervare anulată'; });
+      back = setTimeout(() => reoxidise(1), 2600);
+    },
+    cancel: reoxidise,
+  });
+});
+// loading to done: a fresh coat, 900 ms of sun, the wash line, and the check is left white
+async function send(btn) {
+  const label = $('.send-l', btn);
+  if (btn.dataset.st === 'load') return false;
+  if (btn.dataset.st === 'done') { delete btn.dataset.st; label.textContent = btn.dataset.idle; develop(btn, { strokes: 2, expose: 350, wash: 120 }); return false; }
+  btn.dataset.st = 'load';
+  label.textContent = 'Se trimite…';
+  develop(btn, { strokes: 2, expose: 900, wash: 120 });
+  await rt.wait(2 * STROKE + 900);
+  btn.dataset.st = 'done';
+  label.textContent = 'Trimis · te sunăm azi';
+  return true;
+}
+$$('[data-send]').forEach((btn) => rt.press(btn, { tap: () => { send(btn); } }));
+$$('[data-tg]').forEach((el) => {
+  rt.toggle(el, (on) => (on ? develop(el, { strokes: 2, expose: 300, wash: 120 }) : bleachOut(el)), el.getAttribute('aria-pressed') === 'true');
+});
+$$('[data-swi]').forEach((el) => {
+  const card = $('.swi-card', el);
+  const strip = $('.swi-on', el);
+  rt.toggle(el, (on) => {
+    const a = on ? 0 : 34; const b = on ? 34 : 0;
+    // the cover card slides with friction, no bounce; what it uncovers takes its dose
+    rt.anim(card, [{ transform: `translateX(${a}px)` }, { transform: `translateX(${b}px)` }], { duration: 200, easing: rt.ease.out });
+    rt.anim(strip, [{ transform: `scaleX(${on ? 0 : 1})` }, { transform: `scaleX(${on ? 1 : 0})` }], { duration: 200, easing: rt.ease.out });
+    if (on) rt.anim(strip, [{ backgroundColor: C.sens }, { backgroundColor: C.dose }, { backgroundColor: C.pru }], { duration: 350, easing: 'linear' });
+  }, el.getAttribute('aria-checked') === 'true');
+});
+
+// ── numbers: the old numeral bleaches (200 ms), the new one exposes (350 ms)
+const numState = new WeakMap();
+async function renumber(el, text) {
+  const prev = numState.get(el);
+  if (prev) prev.a.cancel();
+  const st = { a: rt.anim(el, [{ color: C.pru, opacity: 1 }, { color: C.bleach, opacity: 0.2 }], { duration: 200, easing: 'linear', fill: 'forwards' }) };
+  numState.set(el, st);
+  await rt.wait(200);
+  if (numState.get(el) !== st) return;
+  el.textContent = text;
+  st.a.cancel();
+  st.a = rt.anim(el, [{ color: C.sens }, { color: C.dose }, { color: C.pru }], { duration: 350, easing: 'linear' });
+}
+function stepper(box, onChange) {
+  const [minus, plus] = $$('.step-b', box);
+  const out = $('.step-n', box);
+  const min = +box.dataset.min; const max = +box.dataset.max;
+  let n = +out.textContent;
+  const set = (v) => {
+    const next = rt.clamp(v, min, max);
+    if (next === n) return;
+    n = next;
+    minus.disabled = n <= min;
+    plus.disabled = n >= max;
+    renumber(out, String(n));
+    if (onChange) onChange(n);
+  };
+  minus.disabled = n <= min;
+  plus.disabled = n >= max;
+  rt.press(minus, { tap: () => set(n - 1) });
+  rt.press(plus, { tap: () => set(n + 1) });
+  return { set, get value() { return n; } };
+}
+
+// ── booking form
+$$('[data-form]').forEach((form) => {
+  const rules = {
+    name: (v) => v.trim().length > 1,
+    contact: (v) => /^[+\d][\d\s().-]{5,}$/.test(v.trim()) || /^\S+@\S+\.\S+$/.test(v.trim()),
+    date: (v) => v.trim().length > 3,
+  };
+  const check = (fld, loud) => {
+    const input = $('input', fld);
+    const err = $('.fld-err', fld);
+    const ok = rules[fld.dataset.fld](input.value);
+    const was = fld.dataset.state;
+    const state = ok ? 'ok' : (loud ? 'err' : '');
+    fld.dataset.state = state;
+    input.setAttribute('aria-invalid', String(state === 'err'));
+    if (err) { const show = state === 'err'; if (show && err.hidden) { err.hidden = false; writeOn(err, 0, 320); } else if (!show) err.hidden = true; }
+    if (ok && was !== 'ok') develop($('.fld-ok', fld), { strokes: 2, expose: 350, wash: 120, ink: false });
+    return ok;
+  };
+  const fields = $$('[data-fld]', form);
+  fields.forEach((fld) => {
+    const input = $('input', fld);
+    input.addEventListener('blur', () => check(fld, input.value.trim() !== ''));
+    input.addEventListener('input', () => { if (fld.dataset.state === 'err') check(fld, true); });
+  });
+  // the select: a list of pencil-ruled rows, the chosen one a print
+  const sel = $('.sel', form);
+  const list = $('.sel-list', form);
+  const opts = $$('.opt', list);
+  const openList = (open) => {
+    list.hidden = !open;
+    sel.setAttribute('aria-expanded', String(open));
+    if (open) $$('.pl', list).forEach((h, i) => { rule(h); drawIn(h, i * 60); });
+  };
+  rt.press(sel, { tap: () => openList(list.hidden) });
+  rt.radio(opts, (i, prev, el) => {
+    bleachOut(opts[prev]);
+    develop(el);
+    const v = $('.sel-v', sel);
+    v.textContent = el.textContent;
+    writeOn(v, 0, 320);
+  }, 0, { role: 'radio' });
+  $$('[data-step]', form).forEach((box) => stepper(box));
+  const rds = $$('.rd', form);
+  rt.radio(rds, (i, prev, el) => {
+    bleachOut($('.rd-dot', rds[prev]));
+    develop($('.rd-dot', el), { strokes: 2, expose: 350, wash: 120, ink: false });
+  }, 0, { role: 'radio' });
+  const ck = $('.ck input', form);
+  ck.addEventListener('change', () => {
+    const box = $('.ck-box', form);
+    if (ck.checked) develop(box, { strokes: 2, expose: 350, wash: 120, ink: false }); else bleachOut(box);
+  });
+  const submit = $('.send', form);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submit.dataset.st !== 'done') {
+      const bad = fields.filter((fld) => !check(fld, true));
+      if (bad.length) { $('input', bad[0]).focus(); return; }
+    }
+    openList(false);
+    send(submit);
+  });
+});
+
+// ── itinerary and numbers
+$$('[data-it]').forEach((it) => rt.onEnter(it, () => {
+  drawIn($('.it-line', it));
+  $$('.it-s', it).forEach((s, i) => {
+    const delay = 200 + i * 150;
+    if (s.classList.contains('it-next')) rt.anim(s, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay, easing: 'linear', fill: 'backwards' });
+    else if (s.classList.contains('it-now')) rt.anim(s, [{ '--d3-s1': 0, '--d3-s2': 0 }, { '--d3-s1': 1, '--d3-s2': 0 }, { '--d3-s1': 1, '--d3-s2': 1 }], { duration: 2 * STROKE, delay, easing: 'linear', fill: 'backwards' });
+    else develop(s, { strokes: 1, expose: 350, wash: 120, ink: false, delay });
+  });
+}));
+$$('[data-seats]').forEach((seats) => rt.onEnter(seats, () => {
+  $$('.wd12 > *', seats).forEach((step, i) => rt.anim(step, [{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: i * 70, easing: 'linear', fill: 'backwards' }));
+  writeOn($('.hand', seats), 12 * 70, 300);
+}));
+$$('[data-pc]').forEach((pc) => {
+  const price = $('.pc-n', pc);
+  const label = $('.pc-l', pc);
+  const st = stepper($('[data-step]', pc), (n) => {
+    renumber(price, `${115 * n} €`);
+    label.textContent = n === 1 ? 'pentru o persoană' : `pentru ${n} persoane`;
+  });
+  rt.press($('.pc-price', pc), { tap: () => st.set((st.value % 3) + 1) });
+});
+
+// ── the hero: a blueprint that develops. White line models on a turntable, one sheet after another.
+const SHEETS = [
+  ['Ø 37,5 m', '5 turnuri', 'Cetatea Soroca, 1543–1546', '1/24'],
+  ['Deasupra Răutului', '55 km din Chișinău', 'Orheiul Vechi, clopotnița', '2/24'],
+  ['120 km de galerii', '15 km din Chișinău', 'Cricova, galerie', '3/24'],
+];
+const sheetNotes = [$('[data-dim="a"]'), $('[data-dim="b"]'), $('[data-cap="t"]'), $('[data-cap="e"]')];
+function noteSheet(i) {
+  sheetNotes.forEach((el, k) => { if (el) { el.textContent = SHEETS[i][k]; writeOn(el, k * 60); } });
+}
+rt.stage3d($('.s3'), (ctx) => {
+  const { THREE, scene, camera, pointer } = ctx;
+  const cPaper = ctx.color('paper');
+  const cSens = ctx.color('sensitizer');
+  const lines = new THREE.LineBasicMaterial({ color: cPaper.clone(), transparent: true, opacity: 1 });
+  const table = new THREE.LineBasicMaterial({ color: ctx.color('haze'), transparent: true, opacity: 0.6 });
+  const dummy = new THREE.Object3D();
+  // collects line segments; solids go in as their edges, already placed
+  const drawing = () => {
+    const pts = [];
+    return {
+      solid(geom, x, y, z, ry = 0, rz = 0, angle = 20) {
+        const edges = new THREE.EdgesGeometry(geom, angle);
+        dummy.position.set(x, y, z);
+        dummy.rotation.set(0, ry, rz);
+        dummy.updateMatrix();
+        edges.applyMatrix4(dummy.matrix);
+        const arr = edges.attributes.position.array;
+        for (let i = 0; i < arr.length; i++) pts.push(arr[i]);
+        edges.dispose();
+        geom.dispose();
+      },
+      seg(ax, ay, az, bx, by, bz) { pts.push(ax, ay, az, bx, by, bz); },
+      strip(list) { for (let i = 0; i < list.length - 1; i++) pts.push(list[i][0], list[i][1], list[i][2], list[i + 1][0], list[i + 1][1], list[i + 1][2]); },
+      done(material) {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+        return new THREE.LineSegments(g, material);
+      },
+    };
+  };
+  const TAU = Math.PI * 2;
+
+  // 1. Cetatea Soroca: ring wall, merlons, four round towers, the square gate tower, two dimensions
+  const R = 1; const H = 0.55;
+  const fort = drawing();
+  fort.solid(new THREE.CylinderGeometry(R, R, H, 40, 1, true), 0, H / 2, 0);
+  fort.solid(new THREE.CylinderGeometry(R - 0.13, R - 0.13, H, 40, 1, true), 0, H / 2, 0);
+  const towerAt = [0, 1, 2, 3, 4].map((k) => Math.PI / 2 + (k / 5) * TAU);
+  for (let i = 0; i < 30; i++) {
+    const a = (i / 30) * TAU;
+    const nearTower = towerAt.some((ta) => Math.abs(Math.atan2(Math.sin(a - ta), Math.cos(a - ta))) < 0.3);
+    if (!nearTower) fort.solid(new THREE.BoxGeometry(0.13, 0.08, 0.1), Math.cos(a) * (R - 0.065), H + 0.04, Math.sin(a) * (R - 0.065), -a);
+  }
+  towerAt.forEach((a, k) => {
+    const x = Math.cos(a) * R; const z = Math.sin(a) * R;
+    if (k === 0) {
+      fort.solid(new THREE.BoxGeometry(0.46, 0.85, 0.46), x, 0.425, z, -a);
+      fort.solid(new THREE.ConeGeometry(0.36, 0.3, 4), x, 1.0, z, -a + Math.PI / 4);
+    } else {
+      fort.solid(new THREE.CylinderGeometry(0.26, 0.26, 0.8, 12), x, 0.4, z);
+      fort.solid(new THREE.ConeGeometry(0.3, 0.26, 12), x, 0.93, z, 0, 0, 12);
+    }
+  });
+  fort.solid(new THREE.CylinderGeometry(0.08, 0.08, 0.08, 8), 0, 0.04, 0);
+  fort.seg(-R, 0, 1.56, R, 0, 1.56); fort.seg(-R, 0, 1.48, -R, 0, 1.64); fort.seg(R, 0, 1.48, R, 0, 1.64);
+  fort.seg(-1.5, 0, 0, -1.5, H, 0); fort.seg(-1.56, 0, 0, -1.44, 0, 0); fort.seg(-1.56, H, 0, -1.44, H, 0);
+
+  // 2. Orheiul Vechi: a stepped cliff, the bell tower of two boxes, a four-sided roof, a cross, the river
+  const bell = drawing();
+  const cliff = [[-1.5, 0], [-1.12, 0.06], [-1.0, 0.3], [-0.62, 0.34], [-0.5, 0.6], [0.62, 0.62], [0.72, 0.44], [0.96, 0.4], [1.06, 0.12], [1.5, 0.05]];
+  [-0.5, 0.5].forEach((z) => bell.strip(cliff.map((p) => [p[0], p[1], z])));
+  cliff.forEach((p) => bell.seg(p[0], p[1], -0.5, p[0], p[1], 0.5));
+  bell.solid(new THREE.BoxGeometry(0.34, 0.5, 0.34), 0.1, 0.86, 0);
+  bell.solid(new THREE.BoxGeometry(0.24, 0.3, 0.24), 0.1, 1.26, 0);
+  bell.solid(new THREE.ConeGeometry(0.2, 0.34, 4), 0.1, 1.58, 0, Math.PI / 4);
+  bell.seg(0.1, 1.75, 0, 0.1, 1.96, 0); bell.seg(0.04, 1.89, 0, 0.16, 1.89, 0);
+  const river = [];
+  for (let i = 0; i <= 24; i++) river.push([-1.5 + i * 0.125, 0, 0.95 + Math.sin(i * 0.8) * 0.06]);
+  bell.strip(river);
+
+  // 3. Cricova: a vault as six arches receding, a row of barrels on their sides along one wall
+  const gallery = drawing();
+  const arch = (z) => {
+    const a = [[-0.8, 0, z], [-0.8, 0.35, z]];
+    for (let i = 1; i < 16; i++) { const t = Math.PI - (i / 16) * Math.PI; a.push([Math.cos(t) * 0.8, 0.35 + Math.sin(t) * 0.8, z]); }
+    a.push([0.8, 0.35, z], [0.8, 0, z]);
+    return a;
+  };
+  for (let k = 0; k < 6; k++) gallery.strip(arch(-1.25 + k * 0.5));
+  [[-0.8, 0], [0.8, 0], [-0.8, 0.35], [0.8, 0.35], [0, 1.15]].forEach((p) => gallery.seg(p[0], p[1], -1.25, p[0], p[1], 1.25));
+  for (let k = 0; k < 5; k++) gallery.solid(new THREE.CylinderGeometry(0.17, 0.17, 0.3, 10), -0.5, 0.17, -1 + k * 0.5, 0, Math.PI / 2);
+
+  // the turntable: a ring with a tick every ten degrees
+  const turn = drawing();
+  const ring = [];
+  for (let i = 0; i <= 72; i++) ring.push([Math.cos((i / 72) * TAU) * 1.8, 0, Math.sin((i / 72) * TAU) * 1.8]);
+  turn.strip(ring);
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * TAU; const r2 = i % 3 ? 1.86 : 1.93;
+    turn.seg(Math.cos(a) * 1.8, 0, Math.sin(a) * 1.8, Math.cos(a) * r2, 0, Math.sin(a) * r2);
+  }
+
+  const spin = new THREE.Group();
+  spin.position.y = -0.3;
+  scene.add(spin);
+  spin.add(turn.done(table));
+  const models = [fort.done(lines), bell.done(lines), gallery.done(lines)];
+  models[1].scale.setScalar(0.82);
+  models.forEach((m, i) => { m.visible = i === 0; spin.add(m); });
+
+  // the camera looks down at 28 degrees and backs off on a narrow stage
+  const PITCH = (28 * Math.PI) / 180;
+  const HALF = Math.tan((16 * Math.PI) / 180);
+  const place = (w, h) => {
+    const d = Math.max(5.9, 2.1 / (HALF * (w / Math.max(1, h))));
+    camera.position.set(0, 0.1 + Math.sin(PITCH) * d, Math.cos(PITCH) * d);
+    camera.lookAt(0, 0.1, 0);
+  };
+  place(4, 3);
+
+  const EVERY = 9; const BLEACH = 0.3; const EXPOSE = 0.9;
+  let shown = 0; let rot = 0.55; let omega = 0;
+  const frame = (dt, t) => {
+    const cycle = Math.floor(t / EVERY);
+    const tau = t - cycle * EVERY;
+    const idx = cycle % models.length;
+    if (idx !== shown) { models[shown].visible = false; models[idx].visible = true; shown = idx; noteSheet(idx); }
+    // a new sheet comes in sensitizer-coloured and turns paper white with the dose; the old one bleaches out
+    let dose = 1; let opacity = 1;
+    if (cycle > 0 && tau < EXPOSE) { dose = tau / EXPOSE; opacity = Math.min(1, tau / BLEACH); }
+    if (tau > EVERY - BLEACH) opacity = Math.min(opacity, (EVERY - tau) / BLEACH);
+    lines.opacity = opacity;
+    lines.color.copy(cSens).lerp(cPaper, dose);
+    // one turn in 40 s; a drag turns it and lets go with inertia
+    if (pointer.down && pointer.dx) {
+      const step = pointer.dx * 0.008;
+      rot += step;
+      if (dt > 0) omega = rt.clamp(step / dt, -7, 7);
+    } else {
+      rot += omega * dt;
+      omega *= Math.exp(-2.4 * dt);
+    }
+    rot += dt * (TAU / 40);
+    spin.rotation.y = rot;
+  };
+  return { frame, resize: place };
+}, { fov: 32 });
+</script>

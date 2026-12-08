@@ -1,0 +1,62 @@
+/* Lina's Tour · Contact și rezervare: the booking form in three steps, the
+   price parcel beside it, and the answer that replaces the form once it is sent.
+   The question parcels under the form use ghid.css. */
+
+@layer components {
+  .book { gap: clamp(44px, 5vw, 64px); }
+  .book-step { display: grid; gap: 28px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .book-legend { display: flex; align-items: baseline; gap: 14px; margin: 0 0 24px; padding: 0 0 18px; position: relative; font: 800 clamp(22px, 2.3vw, 30px)/1.1 var(--f-display); font-variation-settings: "wdth" 115; }
+  .book-legend::after { content: ""; position: absolute; left: 0; bottom: 0; width: min(100%, 220px); height: 10px; background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-furrow) 60%, transparent) 0 1px, transparent 1px 4px); --rk: 6px; clip-path: polygon(0 0, 100% 0, calc(100% - var(--rk)) 100%, 0 100%); }
+  .book-legend b { font: 900 15px/1 var(--f-display); font-variation-settings: "wdth" 150; letter-spacing: .08em; color: var(--c-furrow); }
+  .book-pair { display: grid; gap: 28px 40px; }
+  @media (min-width: 720px) { .book-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .field-hint { margin: 2px 0 0; font: 500 14px/1.35 var(--f-text); color: var(--c-furrow); }
+  .field[data-err="true"] .field-hint { display: none; }
+  .select-list { max-height: min(62vh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 0 4px 4px 0; }
+  .option small { display: block; margin-top: 4px; font: 500 14px/1.3 var(--f-text); opacity: .86; }
+
+  /* departures of the chosen tour: tap one to fill the date */
+  .dep-pick { display: grid; gap: 10px; margin-top: 6px; }
+  .dep-pick[hidden] { display: none; }
+  .dep-pick .plot { font-size: 14px; }
+  .dep-pick .plot b { margin-left: 6px; font-weight: 800; }
+  .dep-pick .plot.few b { color: var(--c-poppy); }
+  .dep-pick .plot.few[aria-pressed="true"] b { color: var(--c-chalk); }
+  .seat-note { margin: 0; font: 600 14px/1.4 var(--f-text); color: var(--c-poppy); }
+  .seat-note[hidden] { display: none; }
+
+  .book-send { display: grid; justify-items: start; gap: 16px; }
+  .book-fine { margin: 0; max-width: 52ch; font: 500 14px/1.5 var(--f-text); color: var(--c-furrow); }
+  .book-fine a { color: var(--c-forest); text-underline-offset: 3px; }
+
+  /* when the request has left, only the answer stays on the field */
+  .form[data-sent="true"] > :not(.form-sent) { display: none; }
+  .form-sent { gap: 30px; outline: 0; }
+  .sent-face { display: grid; gap: 22px; padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px) clamp(30px, 4vw, 44px); background: var(--c-vine); color: var(--c-chalk); }
+  .sent-title { margin: 0; font: 900 clamp(38px, 5.4vw, 72px)/.92 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.015em; }
+  .sent-sum { display: grid; margin: 0; }
+  .sent-sum > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 20px; padding: 12px 0; border-top: 2px dashed color-mix(in srgb, var(--c-chalk) 45%, transparent); }
+  @media (min-width: 560px) { .sent-sum > div { grid-template-columns: 12ch minmax(0, 1fr); } }
+  .sent-sum dt { font: 600 15px/1.4 var(--f-text); }
+  .sent-sum dd { margin: 0; font: 700 17px/1.4 var(--f-text); overflow-wrap: anywhere; }
+  .sent-next { display: grid; gap: 10px; margin: 0; padding: 0 0 0 4px; list-style: none; counter-reset: nx; }
+  .sent-next li { position: relative; padding-left: 40px; max-width: 60ch; counter-increment: nx; }
+  .sent-next li::before { content: counter(nx); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 28px; height: 28px; background: var(--c-sun); color: var(--c-forest); font: 900 15px/1 var(--f-display); font-variation-settings: "wdth" 150; --rk: 5px; clip-path: polygon(0 0, 100% 0, calc(100% - var(--rk)) 100%, 0 100%); }
+
+  /* beside the form: the price parcel and what happens next */
+  .book-side { display: grid; align-content: start; gap: 56px; min-width: 0; }
+  @media (min-width: 1024px) { .book-side .price { position: sticky; top: 104px; } }
+  .price { display: grid; gap: 3px; }
+  .price-top { display: grid; gap: 14px; padding: 34px 30px 24px 26px; background: var(--c-sun); color: var(--c-forest); --rk: 12px; }
+  .price-name { margin: 0; font: 800 20px/1.2 var(--f-display); font-variation-settings: "wdth" 115; }
+  .price-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font: 800 22px/1 var(--f-display); font-variation-settings: "wdth" 140; font-variant-numeric: tabular-nums; }
+  .price-total { margin: 0; font: 900 clamp(64px, 7.4vw, 104px)/.86 var(--f-display); font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price-total small { margin-left: 6px; font-size: .42em; }
+  .price-note { margin: 0; font: 600 14px/1.45 var(--f-text); }
+  .price-inc { display: grid; gap: 8px; margin: 0; padding: 18px 28px 20px 26px; background: var(--c-stubble); font: 500 15px/1.4 var(--f-text); }
+  .price-inc ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .price-inc li { position: relative; padding-left: 20px; }
+  .price-inc li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--c-vine); box-shadow: 2px 2px 0 var(--c-forest); }
+  .price-inc[hidden] { display: none; }
+  .price-top.is-custom .price-sum, .price-top.is-custom .price-total { display: none; }
+}

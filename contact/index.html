@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ro" data-root="../">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8EE">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&family=Playwrite+RO:wght@100..400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@theme inline {
+  --color-*: initial;
+  --color-chalk: var(--c-chalk);
+  --color-stubble: var(--c-stubble);
+  --color-wheat: var(--c-wheat);
+  --color-sun: var(--c-sun);
+  --color-sprout: var(--c-sprout);
+  --color-vine: var(--c-vine);
+  --color-forest: var(--c-forest);
+  --color-furrow: var(--c-furrow);
+  --color-poppy: var(--c-poppy);
+  --color-field: var(--c-field);
+  --font-sans: var(--f-text);
+  --font-display: var(--f-display);
+  --font-hand: var(--f-hand);
+}
+</style>
+<script type="module" src="../assets/js/site.js"></script>
+<!-- /@head -->
+<title>Rezervă un tur · Lina’s Tour</title>
+<meta name="description" content="Rezervă un tur prin Republica Moldova: alegi turul, data și câte persoane sunteți. Îți răspundem în aceeași zi; plătești doar la confirmare.">
+<link rel="stylesheet" href="../assets/css/pages/ghid.css">
+<link rel="stylesheet" href="../assets/css/pages/contact.css">
+<script type="module" src="../assets/js/pages/contact.js"></script>
+</head>
+<body data-page="contact">
+<!-- @header -->
+<a class="skip sr-only-focusable" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap site-header-in">
+    <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text">LINA’S TOUR</span></a>
+    <nav class="nav-plots" aria-label="Meniu principal">
+      <a class="plot" href="../destinatii/" data-nav="destinatii"><span class="crop"></span>Destinații</a>
+      <a class="plot" href="../tururi/" data-nav="tururi"><span class="crop"></span>Tururi</a>
+      <a class="plot" href="../vin/" data-nav="vin"><span class="crop"></span>Drumul vinului</a>
+      <a class="plot" href="../traditii/" data-nav="traditii"><span class="crop"></span>Tradiții</a>
+      <a class="plot" href="../galerie/" data-nav="galerie"><span class="crop"></span>Galerie</a>
+      <a class="plot" href="../despre/" data-nav="despre"><span class="crop"></span>Despre noi</a>
+    </nav>
+    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/"><span class="face lean-r"><span class="btn-label">Rezervă un tur</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu-bands"><span class="menu-btn-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu-bands" id="menu-bands" data-open="false" aria-label="Meniu">
+  <a class="menu-band" href="../destinatii/" data-nav="destinatii">Destinații</a>
+  <a class="menu-band" href="../tururi/" data-nav="tururi">Tururi</a>
+  <a class="menu-band" href="../vin/" data-nav="vin">Drumul vinului</a>
+  <a class="menu-band" href="../traditii/" data-nav="traditii">Tradiții</a>
+  <a class="menu-band" href="../galerie/" data-nav="galerie">Galerie</a>
+  <a class="menu-band" href="../despre/" data-nav="despre">Despre noi</a>
+  <a class="menu-band" href="../contact/" data-nav="contact">Rezervă un tur</a>
+</nav>
+<!-- /@header -->
+<main id="main">
+  <section class="page-head wrap" aria-labelledby="book-title">
+    <nav class="crumbs" aria-label="Fir de navigare"><a href="../">Acasă</a><span aria-hidden="true">/</span><span aria-current="page">Contact și rezervare</span></nav>
+    <h1 class="page-title" id="book-title">Rezervă un tur</h1>
+    <p class="lede mt-8 mb-0">Spune-ne ce tur vrei, când și câți sunteți. Îți răspundem în aceeași zi. Nu plătești nimic acum: confirmăm rezervarea la telefon sau pe e-mail, cu prețul final.</p>
+  </section>
+
+  <div class="wrap grid gap-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+    <form class="form book min-w-0" data-form novalidate aria-labelledby="book-title" action="./">
+      <!-- 01 · Cine ești -->
+      <fieldset class="book-step">
+        <legend class="book-legend"><b>01</b>Cine ești</legend>
+        <div class="book-pair">
+          <div class="field" data-rule="name"><label class="field-label" for="f-name">Numele tău</label><input id="f-name" name="nume" type="text" autocomplete="name" aria-describedby="f-name-err"><span class="field-line" aria-hidden="true"></span><svg class="field-ok" aria-hidden="true"><use href="../assets/icons/sprite.svg#seed"/></svg><p class="field-msg" id="f-name-err">Scrie-ți numele.</p></div>
+          <div class="field" data-rule="contact"><label class="field-label" for="f-contact">Telefon sau e-mail</label><input id="f-contact" name="contact" type="text" autocomplete="email" aria-describedby="f-contact-err"><span class="field-line" aria-hidden="true"></span><svg class="field-ok" aria-hidden="true"><use href="../assets/icons/sprite.svg#seed"/></svg><p class="field-msg" id="f-contact-err">Scrie un telefon sau un e-mail.</p></div>
+        </div>
+      </fieldset>
+
+      <!-- 02 · Turul și data -->
+      <fieldset class="book-step">
+        <legend class="book-legend"><b>02</b>Turul și data</legend>
+        <div class="field" data-select data-tour-select>
+          <span class="field-label" id="f-tour-l">Turul</span>
+          <button class="select-btn" type="button" aria-expanded="false" aria-controls="f-tour-list" aria-labelledby="f-tour-l f-tour-v"><span class="select-value" id="f-tour-v">Drumul vinului: Cricova și Mileștii Mici</span><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-down"/></svg></button>
+          <span class="field-line" aria-hidden="true"></span>
+          <div class="select-list" id="f-tour-list" role="radiogroup" aria-labelledby="f-tour-l" data-open="false">
+            <button class="option" type="button" aria-checked="true" data-value="drumul-vinului" data-label="Drumul vinului: Cricova și Mileștii Mici"><span class="crop"></span>Drumul vinului: Cricova și Mileștii Mici<small>1 zi · 115 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="orheiul-vechi-si-butuceni" data-label="Orheiul Vechi și Butuceni"><span class="crop"></span>Orheiul Vechi și Butuceni<small>1 zi · 85 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="nordul-cetatilor" data-label="Nordul cetăților: Soroca"><span class="crop"></span>Nordul cetăților: Soroca<small>1 zi · 95 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="moldova-in-4-zile" data-label="Moldova în 4 zile"><span class="crop"></span>Moldova în 4 zile<small>4 zile, 3 nopți · 590 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="manastirile-codrilor" data-label="Mănăstirile Codrilor: Căpriana și Hâncu"><span class="crop"></span>Mănăstirile Codrilor: Căpriana și Hâncu<small>1 zi · 80 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="saharna-si-tipova" data-label="Saharna și Țipova: mănăstiri pe Nistru"><span class="crop"></span>Saharna și Țipova: mănăstiri pe Nistru<small>1 zi · 90 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="sudul-vinului" data-label="Sudul vinului: Castel Mimi și Purcari"><span class="crop"></span>Sudul vinului: Castel Mimi și Purcari<small>1 zi · 125 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="chisinau-pe-jos" data-label="Chișinăul pe jos"><span class="crop"></span>Chișinăul pe jos<small>4 ore · 35 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="prutul-de-jos" data-label="Prutul de Jos: pelicanii de la Beleu"><span class="crop"></span>Prutul de Jos: pelicanii de la Beleu<small>1 zi · 110 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="codrii-si-balanesti" data-label="Codrii și cel mai înalt deal"><span class="crop"></span>Codrii și cel mai înalt deal<small>1 zi · 75 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="nordul-indepartat" data-label="Nordul îndepărtat: Duruitoarea, Țaul și Rudi"><span class="crop"></span>Nordul îndepărtat: Duruitoarea, Țaul și Rudi<small>2 zile, o noapte · 260 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="comrat-si-manuc-bei" data-label="Spre sud: Manuc Bei și Comrat"><span class="crop"></span>Spre sud: Manuc Bei și Comrat<small>1 zi · 85 € de persoană</small></button>
+            <button class="option" type="button" aria-checked="false" data-value="privat" data-label="Un tur doar pentru noi"><span class="crop"></span>Un tur doar pentru noi<small>Traseul și prețul le stabilim împreună</small></button>
+          </div>
+          <input type="hidden" name="tur" value="drumul-vinului">
+        </div>
+        <div class="grid gap-2">
+          <div class="field" data-rule="date"><label class="field-label" for="f-date">Data dorită</label><input id="f-date" name="data" type="text" autocomplete="off" aria-describedby="f-date-hint f-date-err"><span class="field-line" aria-hidden="true"></span><svg class="field-ok" aria-hidden="true"><use href="../assets/icons/sprite.svg#seed"/></svg><p class="field-msg" id="f-date-err">Scrie data la care vrei să vii.</p></div>
+          <p class="field-hint" id="f-date-hint">ex. 12 decembrie</p>
+          <div class="dep-pick" data-dep-pick hidden>
+            <p class="field-hint" id="dep-pick-l">Plecările turului ales, cu locurile libere:</p>
+            <div class="plots" role="group" aria-labelledby="dep-pick-l" data-dep-list></div>
+            <p class="seat-note" data-seat-note hidden></p>
+          </div>
+        </div>
+        <div class="book-pair">
+          <div class="field">
+            <span class="field-label" id="f-pers-l">Persoane</span>
+            <div class="stepper" data-stepper data-min="1" data-max="12" role="group" aria-labelledby="f-pers-l" data-persons><button class="key hedge hedge-r" type="button" aria-label="Mai puține persoane"><span class="face lean-r"><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-minus"/></svg></span></button><output class="stepper-num" aria-live="polite">2</output><button class="key hedge hedge-r" type="button" aria-label="Mai multe persoane"><span class="face lean-r"><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></span></button><input type="hidden" name="persoane" value="2"></div>
+          </div>
+          <div class="field">
+            <span class="field-label" id="f-lang-l">Limba ghidului</span>
+            <div class="plots" role="radiogroup" aria-labelledby="f-lang-l" data-plots="radio" data-lang>
+              <button class="plot" type="button" aria-checked="true" data-value="română"><span class="crop"></span>Română</button>
+              <button class="plot" type="button" aria-checked="false" data-value="rusă" lang="ru"><span class="crop"></span>Русский</button>
+              <button class="plot" type="button" aria-checked="false" data-value="engleză" lang="en"><span class="crop"></span>English</button>
+            </div>
+            <input type="hidden" name="limba" value="română">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 03 · Încă ceva -->
+      <fieldset class="book-step">
+        <legend class="book-legend"><b>03</b>Încă ceva</legend>
+        <div class="check-row"><button class="check" id="f-transfer" type="button" aria-pressed="false" aria-labelledby="f-transfer-l"><span class="check-frame lean-r"><span class="crop"></span><svg class="ic check-ok" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span></button><label id="f-transfer-l" for="f-transfer">Vreau transfer de la aeroport</label><input type="hidden" name="transfer" value="nu"></div>
+        <div class="field"><label class="field-label" for="f-msg">Mesaj, dacă vrei</label><textarea id="f-msg" name="mesaj" rows="4" placeholder="Ce vreți să vedeți, ce nu mâncați, de unde să vă luăm."></textarea><span class="field-line" aria-hidden="true"></span></div>
+      </fieldset>
+
+      <div class="book-send">
+        <button class="hedge hedge-r btn btn-sun btn-send" type="submit" data-done="Trimis · te contactăm azi">
+          <span class="face lean-r">
+            <span class="grow" aria-hidden="true"></span>
+            <span class="harvest" aria-hidden="true"><svg class="bale"><use href="../assets/icons/sprite.svg#bale"/></svg><svg class="bale"><use href="../assets/icons/sprite.svg#bale"/></svg><svg class="bale"><use href="../assets/icons/sprite.svg#bale"/></svg></span>
+            <svg class="ic btn-ok" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg>
+            <span class="btn-label">Trimite cererea</span>
+            <span class="band rows-sown" aria-hidden="true"></span>
+          </span>
+        </button>
+        <p class="book-fine">Trimițând cererea, ești de acord cu <a href="../termeni/">termenii și condițiile</a>. Datele tale le folosim doar ca să-ți răspundem, după <a href="../confidentialitate/">politica de confidențialitate</a>.</p>
+      </div>
+
+      <div class="form-sent" tabindex="-1">
+        <div class="hedge hedge-t hedge-4 w-full">
+          <div class="face lean-t sent-face">
+            <p class="eyebrow m-0 text-chalk">Cerere trimisă</p>
+            <h2 class="sent-title">Cererea a plecat.</h2>
+            <dl class="sent-sum" data-sent-sum></dl>
+          </div>
+        </div>
+        <div class="grid gap-4">
+          <h3 class="m-0 display-mid text-[22px]">Ce se întâmplă acum</h3>
+          <ol class="sent-next">
+            <li>Îți scriem sau te sunăm azi, la contactul pe care ni l-ai lăsat.</li>
+            <li>Confirmăm împreună data, locurile și prețul final. Abia atunci plătești.</li>
+            <li>În ziua turului ne vedem la ora din program, cu ghidul în limba aleasă.</li>
+          </ol>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <button class="hedge hedge-r btn btn-fallow btn-sm" type="button" data-again><span class="face lean-r"><span class="fallow-r"></span><span class="btn-label">Trimite încă o cerere</span><span class="band rows-furrow" aria-hidden="true"></span></span></button>
+          <a class="track" href="../ghid/"><span class="track-label">Citește ghidul practic</span><span class="track-run" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </form>
+    <aside class="book-side" aria-label="Pașii următori și prețul">
+      <section class="grid gap-7" aria-labelledby="next-h">
+        <h2 class="m-0 display-mid text-[clamp(24px,2.4vw,30px)]" id="next-h">Ce urmează</h2>
+        <ol class="itinerary">
+          <li data-now="true"><svg class="van" aria-hidden="true"><use href="../assets/icons/sprite.svg#van-top"/></svg><svg class="post" aria-hidden="true"><use href="../assets/icons/sprite.svg#post-now"/></svg><span class="itin-time">Azi</span><span class="itin-text">Îți răspundem în aceeași zi, la telefonul sau e-mailul pe care ni l-ai lăsat.</span></li>
+          <li><svg class="post" aria-hidden="true"><use href="../assets/icons/sprite.svg#post"/></svg><span class="itin-time">Apoi</span><span class="itin-text">Confirmăm data, locurile și prețul final. Plătești abia la confirmare, nu acum.</span></li>
+          <li><svg class="post" aria-hidden="true"><use href="../assets/icons/sprite.svg#post"/></svg><span class="itin-time">În zi</span><span class="itin-text">Ne vedem la ora din program. Ghidul vorbește limba pe care ai ales-o.</span></li>
+        </ol>
+      </section>
+
+      <section class="price" aria-labelledby="price-h" data-price>
+        <div class="hedge hedge-t hedge-4 w-full">
+          <div class="face lean-t price-top">
+            <p class="eyebrow m-0 text-forest" id="price-h">Prețul turului</p>
+            <p class="price-name" data-price-name>Drumul vinului: Cricova și Mileștii Mici</p>
+            <p class="price-note" data-price-meta>1 zi · pleacă sâmbăta · cel mult 12 persoane</p>
+            <p class="price-sum" aria-hidden="true"><span><span data-price-n>2</span> pers.</span><span>×</span><span><span data-price-each>115</span> €</span><span>=</span></p>
+            <p class="price-total" aria-hidden="true"><span data-price-total>230</span><small>€</small></p>
+            <p class="price-note" data-price-note>Prețul final îl confirmăm odată cu rezervarea.</p>
+            <p class="sr-only" aria-live="polite" data-price-say>2 persoane × 115 € = 230 €.</p>
+          </div>
+        </div>
+        <div class="price-inc lean-r" data-price-inc>
+          <b>Prețul include</b>
+          <ul data-price-inc-list>
+            <li>Transport cu duba, din Chișinău și înapoi</li>
+            <li>Ghid în română, rusă sau engleză</li>
+            <li>Intrările la ambele crame</li>
+            <li>Două degustări</li>
+            <li>Prânzul</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="wrap section" aria-labelledby="cfaq-h">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+      <div class="grid content-start justify-items-start gap-5">
+        <h2 class="section-title guide-h" id="cfaq-h" data-pass>Înainte să trimiți</h2>
+        <p class="m-0 max-w-[36ch] text-[18px] leading-relaxed">Trei lucruri pe care ni le întreabă aproape toată lumea. Restul sunt în <a class="underline underline-offset-4" href="../ghid/#intrebari">ghidul practic</a>.</p>
+      </div>
+      <ul class="faq" data-faq>
+        <li><h3 class="faq-h"><button class="faq-q hedge hedge-r" type="button" id="cq-1" aria-expanded="false" aria-controls="ca-1"><span class="face lean-r"><span class="crop"></span><span class="faq-n">01</span><span class="faq-t">Plătesc ceva acum?</span><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></span></button></h3>
+          <div class="faq-a" id="ca-1" role="region" aria-labelledby="cq-1" hidden><p>Nu. Cererea nu te obligă la nimic. Îți confirmăm data, locurile și prețul final, iar plata se face abia la confirmare.</p></div></li>
+        <li><h3 class="faq-h"><button class="faq-q hedge hedge-r" type="button" id="cq-2" aria-expanded="false" aria-controls="ca-2"><span class="face lean-r"><span class="crop"></span><span class="faq-n">02</span><span class="faq-t">Dacă trebuie să anulez?</span><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></span></button></h3>
+          <div class="faq-a" id="ca-2" role="region" aria-labelledby="cq-2" hidden><p>Anularea e gratuită până cu 72 de ore înainte de plecare. În ultimele 72 de ore reținem 50% din preț, iar dacă nu vii deloc, banii nu se mai întorc. Detaliile sunt în <a class="underline underline-offset-4" href="../termeni/#anulare">termeni și condiții</a>.</p></div></li>
+        <li><h3 class="faq-h"><button class="faq-q hedge hedge-r" type="button" id="cq-3" aria-expanded="false" aria-controls="ca-3"><span class="face lean-r"><span class="crop"></span><span class="faq-n">03</span><span class="faq-t">Și dacă anulați voi?</span><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></span></button></h3>
+          <div class="faq-a" id="ca-3" role="region" aria-labelledby="cq-3" hidden><p>Se poate întâmpla din cauza vremii sau dacă nu se strânge grupul minim. Atunci îți dăm înapoi toți banii, iar dacă vrei, îți propunem altă dată.</p></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<!-- @footer -->
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 pt-20 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div class="grid content-start gap-5">
+      <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text text-chalk">LINA’S TOUR</span></a>
+      <p class="m-0 max-w-[36ch] text-[15px] leading-relaxed text-stubble">Tururi ghidate prin Republica Moldova, în grupuri mici, din Chișinău. Crame, mănăstiri în stâncă, cetăți și sate, cu oameni care le știu pe dinăuntru.</p>
+      <p class="live m-0"><span class="live-sun" aria-hidden="true"></span>Acum la Chișinău · <b data-live="time">14:32</b> · <span data-live="sun">apune la 16:15</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Destinații</h2>
+      <ul class="footer-list">
+        <li><a href="../destinatii/#orheiul-vechi">Orheiul Vechi</a></li>
+        <li><a href="../destinatii/#cricova">Cricova</a></li>
+        <li><a href="../destinatii/#cetatea-soroca">Cetatea Soroca</a></li>
+        <li><a href="../destinatii/#milestii-mici">Mileștii Mici</a></li>
+        <li><a href="../destinatii/#capriana">Mănăstirea Căpriana</a></li>
+        <li><a href="../destinatii/">Toate cele 24</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Tururi</h2>
+      <ul class="footer-list">
+        <li><a href="../tururi/drumul-vinului/">Drumul vinului</a></li>
+        <li><a href="../tururi/orheiul-vechi-si-butuceni/">Orheiul Vechi și Butuceni</a></li>
+        <li><a href="../tururi/nordul-cetatilor/">Nordul cetăților: Soroca</a></li>
+        <li><a href="../tururi/moldova-in-4-zile/">Moldova în 4 zile</a></li>
+        <li><a href="../tururi/">Toate tururile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Lina’s Tour</h2>
+      <ul class="footer-list">
+        <li><a href="../despre/">Despre noi</a></li>
+        <li><a href="../ghid/">Ghid practic</a></li>
+        <li><a href="../traditii/">Tradiții și gusturi</a></li>
+        <li><a href="../galerie/">Galerie</a></li>
+        <li><a href="../contact/">Contact și rezervare</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-chalk/15 py-6 text-[14px] text-stubble">
+    <span>© <span data-year>2026</span> Lina’s Tour · Chișinău, Republica Moldova</span>
+    <a href="../termeni/">Termeni și condiții</a>
+    <a href="../confidentialitate/">Confidențialitate</a>
+    <a href="../cookie-uri/">Cookie-uri</a>
+  </div>
+</footer>
+<div class="cookie on-dark" role="dialog" aria-modal="false" aria-labelledby="cookie-h" hidden>
+  <h2 class="m-0 font-display text-[20px] font-extrabold" id="cookie-h" style="font-variation-settings:'wdth' 115">Folosim cookie-uri puține</h2>
+  <p>Doar cele necesare ca site-ul să funcționeze și, dacă ești de acord, cele care țin minte preferințele tale și ne arată ce pagini se citesc. Detalii în <a href="../cookie-uri/">politica de cookie-uri</a>.</p>
+  <div id="cookie-prefs" class="grid gap-3" hidden>
+    <div class="check-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ck-nec-l" disabled><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true" style="transform:translateX(32px) rotate(183deg)"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-nec-l">Necesare, mereu active</span></div>
+    <div class="check-row"><button class="switch" id="ck-pref" type="button" role="switch" aria-checked="false" aria-labelledby="ck-pref-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-pref-l">Preferințe</span></div>
+    <div class="check-row"><button class="switch" id="ck-stat" type="button" role="switch" aria-checked="false" aria-labelledby="ck-stat-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-stat-l">Statistici de vizitare</span></div>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button class="hedge hedge-chalk hedge-r btn btn-sun btn-sm" type="button" data-consent="all"><span class="face lean-r"><span class="btn-label">Accept toate</span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+    <button class="hedge hedge-chalk hedge-r btn btn-chalk btn-sm" type="button" data-consent="none"><span class="face lean-r"><span class="btn-label">Doar necesare</span><span class="band rows-stubble" aria-hidden="true"></span></span></button>
+    <button class="track" type="button" data-consent="manage" aria-expanded="false" aria-controls="cookie-prefs"><span class="track-label">Aleg eu</span><span class="track-run" aria-hidden="true"></span></button>
+    <button class="track" type="button" data-consent="save"><span class="track-label">Salvează alegerea</span><span class="track-run" aria-hidden="true"></span></button>
+  </div>
+</div>
+<!-- /@footer -->
+</body>
+</html>

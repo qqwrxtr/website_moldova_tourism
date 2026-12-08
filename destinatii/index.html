@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ro" data-root="../">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8EE">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&family=Playwrite+RO:wght@100..400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@theme inline {
+  --color-*: initial;
+  --color-chalk: var(--c-chalk);
+  --color-stubble: var(--c-stubble);
+  --color-wheat: var(--c-wheat);
+  --color-sun: var(--c-sun);
+  --color-sprout: var(--c-sprout);
+  --color-vine: var(--c-vine);
+  --color-forest: var(--c-forest);
+  --color-furrow: var(--c-furrow);
+  --color-poppy: var(--c-poppy);
+  --color-field: var(--c-field);
+  --font-sans: var(--f-text);
+  --font-display: var(--f-display);
+  --font-hand: var(--f-hand);
+}
+</style>
+<script type="module" src="../assets/js/site.js"></script>
+<!-- /@head -->
+<title>Destinații · Lina’s Tour</title>
+<meta name="description" content="Cele 24 de locuri din tururile noastre, pe harta Moldovei: crame, mănăstiri, cetăți, natură și sate, cu distanța pe drum de la Chișinău.">
+<link rel="stylesheet" href="../assets/css/pages/destinatii.css">
+<script type="module" src="../assets/js/pages/destinations.js"></script>
+</head>
+<body data-page="destinatii">
+<!-- @header -->
+<a class="skip sr-only-focusable" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap site-header-in">
+    <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text">LINA’S TOUR</span></a>
+    <nav class="nav-plots" aria-label="Meniu principal">
+      <a class="plot" href="../destinatii/" data-nav="destinatii"><span class="crop"></span>Destinații</a>
+      <a class="plot" href="../tururi/" data-nav="tururi"><span class="crop"></span>Tururi</a>
+      <a class="plot" href="../vin/" data-nav="vin"><span class="crop"></span>Drumul vinului</a>
+      <a class="plot" href="../traditii/" data-nav="traditii"><span class="crop"></span>Tradiții</a>
+      <a class="plot" href="../galerie/" data-nav="galerie"><span class="crop"></span>Galerie</a>
+      <a class="plot" href="../despre/" data-nav="despre"><span class="crop"></span>Despre noi</a>
+    </nav>
+    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/"><span class="face lean-r"><span class="btn-label">Rezervă un tur</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu-bands"><span class="menu-btn-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu-bands" id="menu-bands" data-open="false" aria-label="Meniu">
+  <a class="menu-band" href="../destinatii/" data-nav="destinatii">Destinații</a>
+  <a class="menu-band" href="../tururi/" data-nav="tururi">Tururi</a>
+  <a class="menu-band" href="../vin/" data-nav="vin">Drumul vinului</a>
+  <a class="menu-band" href="../traditii/" data-nav="traditii">Tradiții</a>
+  <a class="menu-band" href="../galerie/" data-nav="galerie">Galerie</a>
+  <a class="menu-band" href="../despre/" data-nav="despre">Despre noi</a>
+  <a class="menu-band" href="../contact/" data-nav="contact">Rezervă un tur</a>
+</nav>
+<!-- /@header -->
+<main id="main">
+
+  <!-- 1 · page head -->
+  <header class="page-head wrap">
+    <nav class="crumbs" aria-label="Unde ești"><a href="../">Acasă</a><span aria-hidden="true">/</span><span aria-current="page">Destinații</span></nav>
+    <div class="mt-2 grid items-end gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div class="relative min-w-0 pb-7" data-pass>
+        <h1 class="page-title">Destinații</h1>
+      </div>
+      <div class="grid min-w-0 gap-7 lg:pb-3">
+        <p class="lede m-0">24 de locuri, așezate pe șase teme: vin, mănăstiri, cetăți și monumente, natură, sate și cultură, orașul. Fiecare distanță e socotită pe drum, de la Arcul de Triumf din Chișinău, și rotunjită la 5&nbsp;km.</p>
+        <div class="facts" aria-label="Pe scurt">
+          <span class="fact lean-p bg-sun"><b>24</b>locuri</span>
+          <span class="fact lean-p bg-stubble"><b>6</b>teme</span>
+          <span class="fact lean-p bg-forest text-chalk"><b>215</b>km, cel mai departe</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2 · the map -->
+  <section class="section pt-6 md:pt-10" id="harta" aria-labelledby="harta-h">
+    <div class="wrap">
+      <div class="grid gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,.9fr)] lg:items-end">
+        <div class="min-w-0">
+          <p class="eyebrow m-0">Harta</p>
+          <h2 class="section-title mt-3" id="harta-h">Toată țara, de sus</h2>
+        </div>
+        <p class="m-0 max-w-[46ch] text-[16px] leading-relaxed text-furrow">Fiecare steag e un loc. Apasă pe unul ca să te apropii de el și să-i deschizi fișa. Filtrul lasă sus doar steagurile temei alese; celelalte coboară în bernă.</p>
+      </div>
+
+      <div class="plots mt-9" role="tablist" aria-label="Arată locurile după temă" data-plots id="filtru">
+        <button class="plot" type="button" role="tab" aria-selected="true" data-value="toate"><span class="crop"></span>Toate<span class="plot-n">24</span></button>
+        <button class="plot" type="button" role="tab" aria-selected="false" data-value="vin"><span class="crop"></span>Vin<span class="plot-n">6</span></button>
+        <button class="plot" type="button" role="tab" aria-selected="false" data-value="manastiri"><span class="crop"></span>Mănăstiri<span class="plot-n">6</span></button>
+        <button class="plot" type="button" role="tab" aria-selected="false" data-value="cetati"><span class="crop"></span>Cetăți<span class="plot-n">3</span></button>
+        <button class="plot" type="button" role="tab" aria-selected="false" data-value="natura"><span class="crop"></span>Natură<span class="plot-n">5</span></button>
+        <button class="plot" type="button" role="tab" aria-selected="false" data-value="sate"><span class="crop"></span>Sate<span class="plot-n">3</span></button>
+        <button class="plot" type="button" role="tab" aria-selected="false" data-value="oras"><span class="crop"></span>Oraș<span class="plot-n">1</span></button>
+      </div>
+
+      <div class="mt-6 grid gap-y-12">
+        <div class="map-wrap min-w-0" data-map>
+          <div class="s3 map-stage" role="img" aria-label="Harta Republicii Moldova, cu Prutul, Nistrul și cele 24 de locuri">
+            <div class="s3-fallback"><canvas class="map-still" aria-hidden="true"></canvas></div>
+          </div>
+          <span class="map-town" aria-hidden="true">Chișinău</span>
+          <span class="survey map-hint">Alege un steag sau un loc din listă</span>
+          <div class="map-card hedge hedge-t" id="map-card" hidden>
+            <div class="face lean-t map-card-face">
+              <p class="map-card-meta"><span class="map-card-theme" data-card="theme">Vin</span><span data-card="km">15 km din Chișinău</span></p>
+              <p class="map-card-name" data-card="name">Cricova</p>
+              <p class="map-card-line" data-card="line">Un oraș sub pământ.</p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+                <button class="hedge hedge-r btn btn-sun btn-sm" type="button" data-card="open" aria-haspopup="dialog" aria-controls="fisa"><span class="face lean-r"><span class="btn-label">Deschide fișa</span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+                <button class="map-card-x" type="button" data-card="close" aria-label="Închide cartonașul"><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <p class="sr-only-focusable" aria-live="polite" data-map-status></p>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 border-forest pb-3">
+            <h3 class="m-0 display-mid text-[22px]" id="log-h">Pe drum, din Chișinău</h3>
+            <span class="text-[14px] font-semibold text-furrow">de la aproape la departe, în km</span>
+          </div>
+          <ol class="road-log" aria-labelledby="log-h">
+            <li data-theme="oras"><button class="log-row" type="button" data-pick="chisinau" aria-pressed="false"><span class="crop"></span><span class="log-km">0</span><span class="log-name">Chișinău</span></button></li>
+            <li data-theme="vin"><button class="log-row" type="button" data-pick="cricova" aria-pressed="false"><span class="crop"></span><span class="log-km">15</span><span class="log-name">Cricova</span></button></li>
+            <li data-theme="vin"><button class="log-row" type="button" data-pick="milestii-mici" aria-pressed="false"><span class="crop"></span><span class="log-km">15</span><span class="log-name">Mileștii Mici</span></button></li>
+            <li data-theme="vin"><button class="log-row" type="button" data-pick="asconi" aria-pressed="false"><span class="crop"></span><span class="log-km">30</span><span class="log-name">Asconi</span></button></li>
+            <li data-theme="manastiri"><button class="log-row" type="button" data-pick="capriana" aria-pressed="false"><span class="crop"></span><span class="log-km">35</span><span class="log-name">Mănăstirea Căpriana</span></button></li>
+            <li data-theme="sate"><button class="log-row" type="button" data-pick="manuc-bei" aria-pressed="false"><span class="crop"></span><span class="log-km">35</span><span class="log-name">Conacul lui Manuc Bei</span></button></li>
+            <li data-theme="natura"><button class="log-row" type="button" data-pick="rezervatia-codrii" aria-pressed="false"><span class="crop"></span><span class="log-km">45</span><span class="log-name">Rezervația Codrii</span></button></li>
+            <li data-theme="vin"><button class="log-row" type="button" data-pick="castel-mimi" aria-pressed="false"><span class="crop"></span><span class="log-km">50</span><span class="log-name">Castel Mimi</span></button></li>
+            <li data-theme="vin"><button class="log-row" type="button" data-pick="chateau-vartely" aria-pressed="false"><span class="crop"></span><span class="log-km">50</span><span class="log-name">Château Vartely</span></button></li>
+            <li data-theme="cetati"><button class="log-row" type="button" data-pick="orheiul-vechi" aria-pressed="false"><span class="crop"></span><span class="log-km">55</span><span class="log-name">Orheiul Vechi</span></button></li>
+            <li data-theme="sate"><button class="log-row" type="button" data-pick="butuceni" aria-pressed="false"><span class="crop"></span><span class="log-km">55</span><span class="log-name">Butuceni</span></button></li>
+            <li data-theme="manastiri"><button class="log-row" type="button" data-pick="curchi" aria-pressed="false"><span class="crop"></span><span class="log-km">60</span><span class="log-name">Mănăstirea Curchi</span></button></li>
+            <li data-theme="manastiri"><button class="log-row" type="button" data-pick="hancu" aria-pressed="false"><span class="crop"></span><span class="log-km">60</span><span class="log-name">Mănăstirea Hâncu</span></button></li>
+            <li data-theme="natura"><button class="log-row" type="button" data-pick="dealul-balanesti" aria-pressed="false"><span class="crop"></span><span class="log-km">80</span><span class="log-name">Dealul Bălănești</span></button></li>
+            <li data-theme="manastiri"><button class="log-row" type="button" data-pick="tipova" aria-pressed="false"><span class="crop"></span><span class="log-km">95</span><span class="log-name">Țipova</span></button></li>
+            <li data-theme="manastiri"><button class="log-row" type="button" data-pick="saharna" aria-pressed="false"><span class="crop"></span><span class="log-km">100</span><span class="log-name">Mănăstirea Saharna</span></button></li>
+            <li data-theme="sate"><button class="log-row" type="button" data-pick="comrat" aria-pressed="false"><span class="crop"></span><span class="log-km">100</span><span class="log-name">Comrat</span></button></li>
+            <li data-theme="vin"><button class="log-row" type="button" data-pick="purcari" aria-pressed="false"><span class="crop"></span><span class="log-km">115</span><span class="log-name">Château Purcari</span></button></li>
+            <li data-theme="cetati"><button class="log-row" type="button" data-pick="cetatea-soroca" aria-pressed="false"><span class="crop"></span><span class="log-km">155</span><span class="log-name">Cetatea Soroca</span></button></li>
+            <li data-theme="cetati"><button class="log-row" type="button" data-pick="lumanarea-recunostintei" aria-pressed="false"><span class="crop"></span><span class="log-km">155</span><span class="log-name">Lumânarea Recunoștinței</span></button></li>
+            <li data-theme="manastiri"><button class="log-row" type="button" data-pick="rudi" aria-pressed="false"><span class="crop"></span><span class="log-km">195</span><span class="log-name">Rudi și Arcul Struve</span></button></li>
+            <li data-theme="natura"><button class="log-row" type="button" data-pick="defileul-duruitoarea" aria-pressed="false"><span class="crop"></span><span class="log-km">200</span><span class="log-name">Defileul Duruitoarea</span></button></li>
+            <li data-theme="natura"><button class="log-row" type="button" data-pick="parcul-taul" aria-pressed="false"><span class="crop"></span><span class="log-km">210</span><span class="log-name">Parcul Țaul</span></button></li>
+            <li data-theme="natura"><button class="log-row" type="button" data-pick="prutul-de-jos" aria-pressed="false"><span class="crop"></span><span class="log-km">215</span><span class="log-name">Prutul de Jos și lacul Beleu</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · the list -->
+  <section class="section pt-0" id="locuri" aria-labelledby="locuri-h">
+    <div class="wrap">
+      <div class="grid gap-x-14 gap-y-5 border-t-2 border-forest pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div class="min-w-0">
+          <p class="eyebrow m-0">Lista</p>
+          <h2 class="section-title mt-3" id="locuri-h">Cele 24, pe teme</h2>
+        </div>
+        <div class="grid justify-items-start gap-2 md:justify-items-end">
+          <p class="list-count m-0" aria-live="polite">Arăt <b data-count>24</b> <span data-count-unit>de locuri</span></p>
+          <a class="track" href="#harta"><span class="track-label">Schimbă tema, deasupra hărții</span><span class="track-run" aria-hidden="true"></span></a>
+        </div>
+      </div>
+
+      <section class="theme-group" data-theme="vin" aria-labelledby="g-vin">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">06</span>
+          <h3 class="group-name" id="g-vin">Vin</h3>
+          <p class="group-km">15–115 km</p>
+          <p class="group-line">Orașe de vin săpate în calcar, un castel între vii și crama înființată în 1827.</p>
+        </header>
+        <div class="group-cards">
+          <article id="cricova">
+            <button class="dest-card lean-t" type="button" data-open="cricova" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="print dest-print" data-print="cricova"><span class="print-sheet lean-t"><svg class="print-art" aria-hidden="true"></svg></span><span class="print-cap" aria-hidden="true"><span>Cricova, galerie</span><span>3/24</span><span>Lina</span></span></span>
+              <span class="dest-body"><span class="dest-name">Cricova</span><span class="dest-km">15 km din Chișinău</span><span class="dest-line">Un oraș sub pământ: peste 120 km de galerii, cu străzi numite după vinuri.</span><span class="tag tag-vine lean-p">Vin</span></span>
+            </button>
+          </article>
+          <article id="milestii-mici">
+            <button class="dest-card lean-t" type="button" data-open="milestii-mici" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="milestii-mici"><canvas data-tile="cricova" data-seed="22"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Mileștii Mici</span><span class="dest-km">15 km din Chișinău</span><span class="dest-line">Cea mai mare colecție de vinuri din lume, în Cartea Recordurilor din 2005.</span><span class="tag tag-vine lean-p">Vin</span></span>
+            </button>
+          </article>
+          <article id="purcari">
+            <button class="dest-card lean-t" type="button" data-open="purcari" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="purcari"><canvas data-tile="vines" data-seed="44"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Château Purcari</span><span class="dest-km">115 km din Chișinău</span><span class="dest-line">Prima podgorie specializată din Basarabia, înființată în 1827.</span><span class="tag tag-vine lean-p">Vin</span></span>
+            </button>
+          </article>
+          <article id="castel-mimi">
+            <button class="dest-card lean-t" type="button" data-open="castel-mimi" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="print dest-print" data-print="mimi"><span class="print-sheet lean-t"><svg class="print-art" aria-hidden="true"></svg></span><span class="print-cap" aria-hidden="true"><span>Castel Mimi, Bulboaca</span><span>5/24</span><span>Lina</span></span></span>
+              <span class="dest-body"><span class="dest-name">Castel Mimi</span><span class="dest-km">50 km din Chișinău</span><span class="dest-line">Castelul din viile de la Bulboaca, început de Constantin Mimi în 1893.</span><span class="tag tag-vine lean-p">Vin</span></span>
+            </button>
+          </article>
+          <article id="chateau-vartely">
+            <button class="dest-card lean-t" type="button" data-open="chateau-vartely" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="chateau-vartely"><canvas data-tile="vines" data-seed="51"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Château Vartely</span><span class="dest-km">50 km din Chișinău</span><span class="dest-line">Cramă la marginea Orheiului, cu struguri din regiunile Codru și Valul lui Traian.</span><span class="tag tag-vine lean-p">Vin</span></span>
+            </button>
+          </article>
+          <article id="asconi">
+            <button class="dest-card lean-t" type="button" data-open="asconi" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="asconi"><canvas data-tile="village" data-seed="66"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Asconi</span><span class="dest-km">30 km din Chișinău</span><span class="dest-line">Cramă de familie la Puhoi, cu căsuțe acoperite cu stuf.</span><span class="tag tag-vine lean-p">Vin</span></span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="theme-group" data-theme="manastiri" aria-labelledby="g-manastiri">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">06</span>
+          <h3 class="group-name" id="g-manastiri">Mănăstiri</h3>
+          <p class="group-km">35–195 km</p>
+          <p class="group-line">În pădurile Codrilor, într-un defileu, în stânca de deasupra Nistrului și lângă un punct al Arcului Struve.</p>
+        </header>
+        <div class="group-cards">
+          <article id="capriana">
+            <button class="dest-card lean-t" type="button" data-open="capriana" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="print dest-print" data-print="capriana"><span class="print-sheet lean-t tone-wheat"><svg class="print-art" aria-hidden="true"></svg></span><span class="print-cap" aria-hidden="true"><span>Căpriana, biserica mare</span><span>4/24</span><span>Lina</span></span></span>
+              <span class="dest-body"><span class="dest-name">Mănăstirea Căpriana</span><span class="dest-km">35 km din Chișinău</span><span class="dest-line">Una dintre cele mai vechi mănăstiri ale Moldovei, atestată la 1429, în inima Codrilor.</span><span class="tag tag-wheat lean-p">Mănăstiri</span></span>
+            </button>
+          </article>
+          <article id="curchi">
+            <button class="dest-card lean-t" type="button" data-open="curchi" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="curchi"><canvas data-tile="church" data-seed="64"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Mănăstirea Curchi</span><span class="dest-km">60 km din Chișinău</span><span class="dest-line">Mănăstirea refăcută din ruine cu bani strânși din toată țara.</span><span class="tag tag-wheat lean-p">Mănăstiri</span></span>
+            </button>
+          </article>
+          <article id="hancu">
+            <button class="dest-card lean-t" type="button" data-open="hancu" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="hancu"><canvas data-tile="church" data-seed="68"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Mănăstirea Hâncu</span><span class="dest-km">60 km din Chișinău</span><span class="dest-line">Mănăstire de maici în pădurea de lângă satul Bursuc, întemeiată de boierul Mihalcea Hâncu.</span><span class="tag tag-wheat lean-p">Mănăstiri</span></span>
+            </button>
+          </article>
+          <article id="saharna">
+            <button class="dest-card lean-t" type="button" data-open="saharna" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="saharna"><canvas data-tile="gorge" data-seed="29"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Mănăstirea Saharna</span><span class="dest-km">100 km din Chișinău</span><span class="dest-line">Mănăstire într-un defileu, cu un pârâu care cade în trepte spre Nistru.</span><span class="tag tag-wheat lean-p">Mănăstiri</span></span>
+            </button>
+          </article>
+          <article id="tipova">
+            <button class="dest-card lean-t" type="button" data-open="tipova" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="tipova"><canvas data-tile="river" data-seed="33"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Mănăstirea rupestră Țipova</span><span class="dest-km">95 km din Chișinău</span><span class="dest-line">Biserici și chilii săpate în stânca de deasupra Nistrului.</span><span class="tag tag-wheat lean-p">Mănăstiri</span></span>
+            </button>
+          </article>
+          <article id="rudi">
+            <button class="dest-card lean-t" type="button" data-open="rudi" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="rudi"><canvas data-tile="forest" data-seed="41"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Rudi și Arcul Geodezic Struve</span><span class="dest-km">195 km din Chișinău</span><span class="dest-line">O mănăstire în pădure și singurul loc din Moldova aflat în Patrimoniul Mondial UNESCO.</span><span class="tag tag-wheat lean-p">Mănăstiri</span></span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="theme-group" data-theme="cetati" aria-labelledby="g-cetati">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">03</span>
+          <h3 class="group-name" id="g-cetati">Cetăți și monumente</h3>
+          <p class="group-km">55–155 km</p>
+          <p class="group-line">O cetate rotundă de piatră pe Nistru, lumânarea de deasupra ei și peșterile din stânca Răutului.</p>
+        </header>
+        <div class="group-cards">
+          <article id="orheiul-vechi">
+            <button class="dest-card lean-t" type="button" data-open="orheiul-vechi" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="print dest-print" data-print="orhei"><span class="print-sheet lean-t tone-forest"><svg class="print-art" aria-hidden="true"></svg></span><span class="print-cap" aria-hidden="true"><span>Orheiul Vechi, clopotnița</span><span>2/24</span><span>Lina</span></span></span>
+              <span class="dest-body"><span class="dest-name">Orheiul Vechi</span><span class="dest-km">55 km din Chișinău</span><span class="dest-line">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</span><span class="tag tag-forest lean-p">Cetăți și monumente</span></span>
+            </button>
+          </article>
+          <article id="cetatea-soroca">
+            <button class="dest-card lean-t" type="button" data-open="cetatea-soroca" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="print dest-print" data-print="soroca"><span class="print-sheet lean-t tone-forest"><svg class="print-art" aria-hidden="true"></svg></span><span class="print-cap" aria-hidden="true"><span>Cetatea Soroca, 1543–1546</span><span>1/24</span><span>Lina</span></span></span>
+              <span class="dest-body"><span class="dest-name">Cetatea Soroca</span><span class="dest-km">155 km din Chișinău</span><span class="dest-line">Cetate rotundă de piatră pe malul Nistrului, ridicată între 1543 și 1546.</span><span class="tag tag-forest lean-p">Cetăți și monumente</span></span>
+            </button>
+          </article>
+          <article id="lumanarea-recunostintei">
+            <button class="dest-card lean-t" type="button" data-open="lumanarea-recunostintei" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="print dest-print" data-print="lumanarea"><span class="print-sheet lean-t tone-forest"><svg class="print-art" aria-hidden="true"></svg></span><span class="print-cap" aria-hidden="true"><span>Soroca, Lumânarea</span><span>6/24</span><span>Lina</span></span></span>
+              <span class="dest-body"><span class="dest-name">Lumânarea Recunoștinței</span><span class="dest-km">155 km din Chișinău</span><span class="dest-line">Un monument de 29,5&nbsp;m deasupra Nistrului, la care urci pe aproape 600 de trepte.</span><span class="tag tag-forest lean-p">Cetăți și monumente</span></span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="theme-group" data-theme="natura" aria-labelledby="g-natura">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">05</span>
+          <h3 class="group-name" id="g-natura">Natură</h3>
+          <p class="group-km">45–215 km</p>
+          <p class="group-line">Cel mai înalt deal, pădurile primei rezervații, lacul pelicanilor, recifele unei mări vechi și un parc plantat în 1900–1904.</p>
+        </header>
+        <div class="group-cards">
+          <article id="dealul-balanesti">
+            <button class="dest-card lean-t" type="button" data-open="dealul-balanesti" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="dealul-balanesti"><canvas data-tile="hill" data-seed="91"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Dealul Bălănești</span><span class="dest-km">80 km din Chișinău</span><span class="dest-line">Cel mai înalt punct al Republicii Moldova: 429,5&nbsp;m.</span><span class="tag tag-sprout lean-p">Natură</span></span>
+            </button>
+          </article>
+          <article id="rezervatia-codrii">
+            <button class="dest-card lean-t" type="button" data-open="rezervatia-codrii" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="rezervatia-codrii"><canvas data-tile="forest" data-seed="37"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Rezervația Codrii</span><span class="dest-km">45 km din Chișinău</span><span class="dest-line">Prima rezervație naturală a Moldovei, cu păduri de stejar, gorun și fag.</span><span class="tag tag-sprout lean-p">Natură</span></span>
+            </button>
+          </article>
+          <article id="prutul-de-jos">
+            <button class="dest-card lean-t" type="button" data-open="prutul-de-jos" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="prutul-de-jos"><canvas data-tile="lake" data-seed="19"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Prutul de Jos și lacul Beleu</span><span class="dest-km">215 km din Chișinău</span><span class="dest-line">Un lac rămas din limanul Dunării, unde se adună pelicanii.</span><span class="tag tag-sprout lean-p">Natură</span></span>
+            </button>
+          </article>
+          <article id="defileul-duruitoarea">
+            <button class="dest-card lean-t" type="button" data-open="defileul-duruitoarea" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="defileul-duruitoarea"><canvas data-tile="gorge" data-seed="77"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Defileul Duruitoarea</span><span class="dest-km">200 km din Chișinău</span><span class="dest-line">Un defileu prin recifele unei mări vechi și o peșteră locuită în Paleolitic.</span><span class="tag tag-sprout lean-p">Natură</span></span>
+            </button>
+          </article>
+          <article id="parcul-taul">
+            <button class="dest-card lean-t" type="button" data-open="parcul-taul" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="parcul-taul"><canvas data-tile="lake" data-seed="83"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Parcul Țaul</span><span class="dest-km">210 km din Chișinău</span><span class="dest-line">Un parc dendrologic de 46&nbsp;ha, plantat între 1900 și 1904.</span><span class="tag tag-sprout lean-p">Natură</span></span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="theme-group" data-theme="sate" aria-labelledby="g-sate">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">03</span>
+          <h3 class="group-name" id="g-sate">Sate și cultură</h3>
+          <p class="group-km">35–100 km</p>
+          <p class="group-line">Un sat de piatră sub Orheiul Vechi, capitala Găgăuziei și palatul unui negustor armean.</p>
+        </header>
+        <div class="group-cards">
+          <article id="butuceni">
+            <button class="dest-card lean-t" type="button" data-open="butuceni" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="butuceni"><canvas data-tile="village" data-seed="52"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Butuceni</span><span class="dest-km">55 km din Chișinău</span><span class="dest-line">Satul de piatră de sub Orheiul Vechi, cu porți vechi și case-muzeu.</span><span class="tag tag-stubble lean-p">Sate și cultură</span></span>
+            </button>
+          </article>
+          <article id="comrat">
+            <button class="dest-card lean-t" type="button" data-open="comrat" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="comrat"><canvas data-tile="village" data-seed="95"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Comrat și cultura găgăuză</span><span class="dest-km">100 km din Chișinău</span><span class="dest-line">Capitala Găgăuziei, cu limba, bucătăria și obiceiurile ei.</span><span class="tag tag-stubble lean-p">Sate și cultură</span></span>
+            </button>
+          </article>
+          <article id="manuc-bei">
+            <button class="dest-card lean-t" type="button" data-open="manuc-bei" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="manuc-bei"><canvas data-tile="castle" data-seed="79"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Conacul lui Manuc Bei</span><span class="dest-km">35 km din Chișinău</span><span class="dest-line">Palatul unui negustor și diplomat armean, la Hâncești.</span><span class="tag tag-stubble lean-p">Sate și cultură</span></span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="theme-group" data-theme="oras" aria-labelledby="g-oras">
+        <header class="group-head">
+          <span class="group-num" aria-hidden="true">01</span>
+          <h3 class="group-name" id="g-oras">Oraș</h3>
+          <p class="group-km">0 km</p>
+          <p class="group-line">Capitala, de unde pleacă toate tururile noastre.</p>
+        </header>
+        <div class="group-cards">
+          <article id="chisinau">
+            <button class="dest-card lean-t" type="button" data-open="chisinau" aria-haspopup="dialog" aria-controls="fisa">
+              <span class="aerial aerial-4x3" data-photo="chisinau"><canvas data-tile="city" data-seed="3"></canvas><span class="cloud" aria-hidden="true"></span></span>
+              <span class="dest-body"><span class="dest-name">Chișinău</span><span class="dest-km">Punctul de plecare</span><span class="dest-line">Capitala, atestată la 17 iulie 1436, de unde pleacă toate tururile noastre.</span><span class="tag tag-sun lean-p">Oraș</span></span>
+            </button>
+          </article>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 5 · closing band -->
+  <section class="wrap" aria-labelledby="start-h">
+    <div class="closing on-dark lean-t">
+      <div class="grid items-end gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div class="relative min-w-0 pb-7" data-pass>
+          <p class="eyebrow m-0">12 tururi, din Chișinău</p>
+          <h2 class="section-title mt-4" id="start-h">Nu știi de unde să începi?</h2>
+          <span class="band rows-vine" aria-hidden="true"></span>
+        </div>
+        <div class="grid min-w-0 gap-8">
+          <p class="lede m-0">De la patru ore pe jos prin Chișinău la patru zile prin toată țara. Sau spune-ne ce îți place, vin, mănăstiri ori drum lung spre nord, și îți facem traseul.</p>
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-5">
+            <a class="hedge hedge-r hedge-chalk btn btn-sun" href="../tururi/"><span class="face lean-r"><span class="btn-label">Vezi toate tururile</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+            <a class="track" href="../contact/"><span class="track-label">Scrie-ne ce îți place</span><span class="track-run" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · the sheet, filled by script for the place picked -->
+  <aside class="sheet fisa" id="fisa" role="dialog" aria-labelledby="fisa-name" hidden>
+    <div class="fisa-bar">
+      <p class="eyebrow m-0" data-fisa="eyebrow">Fișa locului</p>
+      <button class="key hedge hedge-r" type="button" data-sheet-close aria-label="Închide fișa"><span class="face lean-r"><svg class="ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></span></button>
+    </div>
+    <div class="fisa-media" data-fisa="media"></div>
+    <div class="fisa-body">
+      <h2 class="fisa-name" id="fisa-name" data-fisa="name">Fișa locului</h2>
+      <div class="tags" data-fisa="tags"></div>
+      <div class="fisa-season lean-r">
+        <svg class="ic fisa-season-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sun"/></svg>
+        <p class="m-0 grid gap-1"><span class="fisa-label">Când e cel mai bine</span><span data-fisa="season"></span></p>
+      </div>
+      <h3 class="fisa-h">Pe scurt</h3>
+      <ol class="fisa-facts" data-fisa="facts"></ol>
+      <h3 class="fisa-h">Povestea locului</h3>
+      <p class="fisa-story" data-fisa="story"></p>
+      <h3 class="fisa-h">Tururile care trec pe aici</h3>
+      <div class="fisa-tours" data-fisa="tours"></div>
+      <a class="hedge hedge-r btn btn-sun fisa-ask" href="../contact/" data-fisa="ask"><span class="face lean-r"><span class="btn-label">Întreabă de un tur aici</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+    </div>
+  </aside>
+
+</main>
+<!-- @footer -->
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 pt-20 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div class="grid content-start gap-5">
+      <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text text-chalk">LINA’S TOUR</span></a>
+      <p class="m-0 max-w-[36ch] text-[15px] leading-relaxed text-stubble">Tururi ghidate prin Republica Moldova, în grupuri mici, din Chișinău. Crame, mănăstiri în stâncă, cetăți și sate, cu oameni care le știu pe dinăuntru.</p>
+      <p class="live m-0"><span class="live-sun" aria-hidden="true"></span>Acum la Chișinău · <b data-live="time">14:32</b> · <span data-live="sun">apune la 16:15</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Destinații</h2>
+      <ul class="footer-list">
+        <li><a href="../destinatii/#orheiul-vechi">Orheiul Vechi</a></li>
+        <li><a href="../destinatii/#cricova">Cricova</a></li>
+        <li><a href="../destinatii/#cetatea-soroca">Cetatea Soroca</a></li>
+        <li><a href="../destinatii/#milestii-mici">Mileștii Mici</a></li>
+        <li><a href="../destinatii/#capriana">Mănăstirea Căpriana</a></li>
+        <li><a href="../destinatii/">Toate cele 24</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Tururi</h2>
+      <ul class="footer-list">
+        <li><a href="../tururi/drumul-vinului/">Drumul vinului</a></li>
+        <li><a href="../tururi/orheiul-vechi-si-butuceni/">Orheiul Vechi și Butuceni</a></li>
+        <li><a href="../tururi/nordul-cetatilor/">Nordul cetăților: Soroca</a></li>
+        <li><a href="../tururi/moldova-in-4-zile/">Moldova în 4 zile</a></li>
+        <li><a href="../tururi/">Toate tururile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Lina’s Tour</h2>
+      <ul class="footer-list">
+        <li><a href="../despre/">Despre noi</a></li>
+        <li><a href="../ghid/">Ghid practic</a></li>
+        <li><a href="../traditii/">Tradiții și gusturi</a></li>
+        <li><a href="../galerie/">Galerie</a></li>
+        <li><a href="../contact/">Contact și rezervare</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-chalk/15 py-6 text-[14px] text-stubble">
+    <span>© <span data-year>2026</span> Lina’s Tour · Chișinău, Republica Moldova</span>
+    <a href="../termeni/">Termeni și condiții</a>
+    <a href="../confidentialitate/">Confidențialitate</a>
+    <a href="../cookie-uri/">Cookie-uri</a>
+  </div>
+</footer>
+<div class="cookie on-dark" role="dialog" aria-modal="false" aria-labelledby="cookie-h" hidden>
+  <h2 class="m-0 font-display text-[20px] font-extrabold" id="cookie-h" style="font-variation-settings:'wdth' 115">Folosim cookie-uri puține</h2>
+  <p>Doar cele necesare ca site-ul să funcționeze și, dacă ești de acord, cele care țin minte preferințele tale și ne arată ce pagini se citesc. Detalii în <a href="../cookie-uri/">politica de cookie-uri</a>.</p>
+  <div id="cookie-prefs" class="grid gap-3" hidden>
+    <div class="check-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ck-nec-l" disabled><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true" style="transform:translateX(32px) rotate(183deg)"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-nec-l">Necesare, mereu active</span></div>
+    <div class="check-row"><button class="switch" id="ck-pref" type="button" role="switch" aria-checked="false" aria-labelledby="ck-pref-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-pref-l">Preferințe</span></div>
+    <div class="check-row"><button class="switch" id="ck-stat" type="button" role="switch" aria-checked="false" aria-labelledby="ck-stat-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-stat-l">Statistici de vizitare</span></div>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button class="hedge hedge-chalk hedge-r btn btn-sun btn-sm" type="button" data-consent="all"><span class="face lean-r"><span class="btn-label">Accept toate</span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+    <button class="hedge hedge-chalk hedge-r btn btn-chalk btn-sm" type="button" data-consent="none"><span class="face lean-r"><span class="btn-label">Doar necesare</span><span class="band rows-stubble" aria-hidden="true"></span></span></button>
+    <button class="track" type="button" data-consent="manage" aria-expanded="false" aria-controls="cookie-prefs"><span class="track-label">Aleg eu</span><span class="track-run" aria-hidden="true"></span></button>
+    <button class="track" type="button" data-consent="save"><span class="track-label">Salvează alegerea</span><span class="track-run" aria-hidden="true"></span></button>
+  </div>
+</div>
+<!-- /@footer -->
+</body>
+</html>

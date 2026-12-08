@@ -1,0 +1,77 @@
+/* Galerie: a quilt of drawings cut to parcels, 3 px field margins, and a lightbox
+   sheet ploughed in from the right. Everything in @layer components. */
+@layer components {
+  /* ── head: the legend of the two kinds of drawing ─────────────────────── */
+  .gal-legend { display: flex; flex-wrap: wrap; gap: 14px 34px; }
+  .gal-key { display: grid; gap: 2px; }
+  .gal-key dt { display: flex; align-items: center; gap: 12px; font: 800 17px/1.2 var(--f-display); font-variation-settings: "wdth" 115; }
+  .gal-key dd { margin: 0 0 0 58px; font: 500 15px/1.4 var(--f-text); color: var(--c-furrow); }
+  .gal-swatch { position: relative; flex: none; width: 46px; height: 34px; --rk: 6px; }
+  .gal-swatch-print { background:
+      linear-gradient(var(--c-chalk), var(--c-chalk)) 9px 9px / 2px 17px no-repeat,
+      linear-gradient(var(--c-chalk), var(--c-chalk)) 9px 9px / 22px 2px no-repeat,
+      linear-gradient(var(--c-chalk), var(--c-chalk)) 29px 9px / 2px 17px no-repeat,
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-chalk) 40%, transparent) 0 1px, transparent 1px 4px) left bottom / 100% 7px no-repeat,
+      var(--c-vine); }
+
+  /* ── filters ───────────────────────────────────────────────────────────── */
+  .gal-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; padding-bottom: 26px; }
+  .gal-filters { display: grid; gap: 18px; min-width: 0; max-width: 100%; }
+  .gal-filter { display: grid; gap: 8px; min-width: 0; }
+  .gal-count { display: flex; align-items: baseline; gap: 10px; margin: 0; font: 600 15px/1 var(--f-text); color: var(--c-furrow); }
+  .gal-count b { font-size: clamp(40px, 5vw, 64px); line-height: .9; color: var(--c-forest); min-width: 2ch; text-align: right; }
+  .gal-hint { margin: 18px 0 0; font: 500 14px/1.5 var(--f-text); color: var(--c-furrow); }
+  @media (max-width: 520px) {
+    .gal-filter .plot { padding-inline: 15px; font-size: 14px; }
+  }
+
+  /* ── the quilt: rows are three quarters of a column, so 2 × 2 keeps 4 : 3 ── */
+  .gal-field { container-type: inline-size; }
+  .gal-quilt { --cols: 2; list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: calc((100cqw - (var(--cols) - 1) * 3px) / var(--cols) * .75); grid-auto-flow: row dense; }
+  @media (min-width: 768px) { .gal-quilt { --cols: 4; } }
+  @media (min-width: 1280px) { .gal-quilt { --cols: 6; } }
+  .gal-cell { min-width: 0; }
+  .gal-cell[data-span="mare"] { grid-column: span 2; grid-row: span 2; }
+  .gal-cell[data-span="lat"] { grid-column: span 2; }
+
+  .gal-item { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background: none; color: var(--c-forest); cursor: zoom-in; text-align: left; }
+  .gal-item:focus-visible { outline: 0; }
+  .gal-item:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 3; box-shadow: inset 0 0 0 3px var(--c-forest), inset 0 0 0 6px var(--c-sun); pointer-events: none; }
+  .gal-art { position: absolute; inset: 0; transition: transform var(--rel-ms) var(--rel); }
+  .gal-item:active .gal-art { transform: translate(2px, 2px); transition: transform 70ms linear; }
+  .gal-art[data-has-photo="true"] > :not(img) { display: none; }
+  .gal-art > .print { position: absolute; inset: 0; display: block; gap: 0; }
+  .gal-art .print-sheet { position: absolute; inset: 0; aspect-ratio: auto; }
+  .gal-item .survey { max-width: calc(100% - 22px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; transition: background-color 90ms linear; }
+  .gal-item:hover .survey, .gal-item:focus-visible .survey { background: var(--c-sun); }
+  .gal-mark { position: absolute; z-index: 2; top: 0; right: 0; padding: 3px 10px 3px 12px; background: var(--c-forest); color: var(--c-chalk); font: 700 13px/1.3 var(--f-text); letter-spacing: .04em; }
+  @media (max-width: 420px) {
+    .gal-cell:not([data-span]) .survey { display: none; }
+  }
+
+  /* ── closing band ──────────────────────────────────────────────────────── */
+  .gal-go { display: grid; gap: 34px; align-items: end; padding: clamp(40px, 6vw, 80px) clamp(22px, 5vw, 64px); --rk: 14px; }
+  @media (min-width: 1024px) { .gal-go { grid-template-columns: minmax(0, 1.4fr) auto; } }
+
+  /* ── lightbox ──────────────────────────────────────────────────────────── */
+  .gal-sheet { width: min(100%, 1000px); }
+  .gal-lb { display: grid; gap: 22px; min-height: 100%; align-content: start; padding: 16px var(--gutter) 30px; }
+  .gal-lb-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .gal-lb-count { margin: 0; font: 600 15px/1 var(--f-text); color: var(--c-furrow); }
+  .gal-lb-count b { font-size: 30px; color: var(--c-forest); }
+  .gal-lb-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: min(64vh, 640px); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .gal-lb-stage:active { cursor: grabbing; }
+  .gal-lb-art { position: absolute; inset: 0; --rk: 14px; }
+  .gal-lb-art > .print { position: absolute; inset: 0; display: block; }
+  .gal-lb-art .print-sheet { position: absolute; inset: 0; aspect-ratio: auto; }
+  .gal-lb-art[data-has-photo="true"] > :not(img) { display: none; }
+  .gal-lb-title { margin: 0; font: 800 clamp(26px, 3.4vw, 38px)/1.05 var(--f-display); font-variation-settings: "wdth" 115; }
+  .gal-lb-body { display: grid; gap: 22px; }
+  @media (min-width: 768px) { .gal-lb-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; } }
+  .gal-lb-body a:not(.track) { text-decoration: underline; text-underline-offset: 3px; font-weight: 650; color: var(--c-forest); }
+  .gal-lb-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gal-item .survey { transition: none; }
+  }
+}

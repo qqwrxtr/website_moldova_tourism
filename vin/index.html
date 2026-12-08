@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ro" data-root="../">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8EE">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&family=Playwrite+RO:wght@100..400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+@theme inline {
+  --color-*: initial;
+  --color-chalk: var(--c-chalk);
+  --color-stubble: var(--c-stubble);
+  --color-wheat: var(--c-wheat);
+  --color-sun: var(--c-sun);
+  --color-sprout: var(--c-sprout);
+  --color-vine: var(--c-vine);
+  --color-forest: var(--c-forest);
+  --color-furrow: var(--c-furrow);
+  --color-poppy: var(--c-poppy);
+  --color-field: var(--c-field);
+  --font-sans: var(--f-text);
+  --font-display: var(--f-display);
+  --font-hand: var(--f-hand);
+}
+</style>
+<script type="module" src="../assets/js/site.js"></script>
+<!-- /@head -->
+<title>Drumul vinului · Lina’s Tour</title>
+<meta name="description" content="Drumul vinului în Moldova: galeriile de calcar de la Cricova și Mileștii Mici, cramele, soiurile locale, regiunile viticole și cum decurge o degustare.">
+<link rel="stylesheet" href="../assets/css/pages/vin.css">
+<script type="module" src="../assets/js/pages/wine.js"></script>
+</head>
+<body data-page="vin">
+<!-- @header -->
+<a class="skip sr-only-focusable" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="wrap site-header-in">
+    <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text">LINA’S TOUR</span></a>
+    <nav class="nav-plots" aria-label="Meniu principal">
+      <a class="plot" href="../destinatii/" data-nav="destinatii"><span class="crop"></span>Destinații</a>
+      <a class="plot" href="../tururi/" data-nav="tururi"><span class="crop"></span>Tururi</a>
+      <a class="plot" href="../vin/" data-nav="vin"><span class="crop"></span>Drumul vinului</a>
+      <a class="plot" href="../traditii/" data-nav="traditii"><span class="crop"></span>Tradiții</a>
+      <a class="plot" href="../galerie/" data-nav="galerie"><span class="crop"></span>Galerie</a>
+      <a class="plot" href="../despre/" data-nav="despre"><span class="crop"></span>Despre noi</a>
+    </nav>
+    <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/"><span class="face lean-r"><span class="btn-label">Rezervă un tur</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+    <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="menu-bands"><span class="menu-btn-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu-bands" id="menu-bands" data-open="false" aria-label="Meniu">
+  <a class="menu-band" href="../destinatii/" data-nav="destinatii">Destinații</a>
+  <a class="menu-band" href="../tururi/" data-nav="tururi">Tururi</a>
+  <a class="menu-band" href="../vin/" data-nav="vin">Drumul vinului</a>
+  <a class="menu-band" href="../traditii/" data-nav="traditii">Tradiții</a>
+  <a class="menu-band" href="../galerie/" data-nav="galerie">Galerie</a>
+  <a class="menu-band" href="../despre/" data-nav="despre">Despre noi</a>
+  <a class="menu-band" href="../contact/" data-nav="contact">Rezervă un tur</a>
+</nav>
+<!-- /@header -->
+<main id="main">
+
+  <!-- 1 · the descent: a tall section, a sticky gallery, captions at fixed points -->
+  <section class="descent" id="coborarea" aria-labelledby="vin-title" data-descent>
+    <div class="descent-intro">
+      <div class="wrap descent-intro-in">
+        <div class="hedge hedge-t hedge-4 descent-title">
+          <div class="face lean-t descent-title-face">
+            <p class="eyebrow">Drumul vinului</p>
+            <div class="descent-h" data-pass>
+              <h1 class="display descent-h1" id="vin-title">Sub dealurile Moldovei se păstrează vin.</h1>
+            </div>
+            <p class="lede descent-lede">Din galeriile de unde s-a scos piatra pentru case s-au făcut crame. Coborâm cu tine la Cricova și la Mileștii Mici, sub pământ, apoi spre sud, la Castel Mimi și la Purcari.</p>
+            <p class="descent-cue"><span class="descent-cue-rut" aria-hidden="true"></span><span>Derulează: coborâm în galerie</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="descent-stick">
+      <div class="s3 descent-stage" data-cellar>
+        <div class="s3-fallback">
+          <svg class="cellar-still" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Desen în secțiune al unei galerii de cramă: bolți în arc, butoaie și nișe cu sticle, șina trenulețului pe jos">
+            <defs>
+              <pattern id="cs-bottles" width="16" height="15" patternUnits="userSpaceOnUse"><rect class="cs-rack" width="16" height="15"/><circle class="cs-bottle" cx="8" cy="7.5" r="5"/></pattern>
+              <path id="cs-arch" vector-effect="non-scaling-stroke" d="M-720 620V-60A720 720 0 0 1 720 -60V620"/>
+              <g id="cs-barrels-l"><circle vector-effect="non-scaling-stroke" cx="-560" cy="525" r="95"/><circle vector-effect="non-scaling-stroke" cx="-560" cy="525" r="70"/><circle vector-effect="non-scaling-stroke" cx="-560" cy="335" r="95"/><circle vector-effect="non-scaling-stroke" cx="-560" cy="335" r="70"/></g>
+              <g id="cs-barrels-r"><circle vector-effect="non-scaling-stroke" cx="560" cy="525" r="95"/><circle vector-effect="non-scaling-stroke" cx="560" cy="525" r="70"/><circle vector-effect="non-scaling-stroke" cx="560" cy="335" r="95"/><circle vector-effect="non-scaling-stroke" cx="560" cy="335" r="70"/></g>
+              <g id="cs-lamp"><path vector-effect="non-scaling-stroke" d="M0 -780V-700"/><rect vector-effect="non-scaling-stroke" x="-24" y="-700" width="48" height="20"/></g>
+            </defs>
+            <rect class="cs-ground" width="1600" height="1000"/>
+            <path class="cs-end" vector-effect="non-scaling-stroke" transform="translate(800 470) scale(.124)" d="M-720 620V-60A720 720 0 0 1 720 -60V620Z"/>
+            <g transform="translate(800 470) scale(.124)">
+              <rect class="cs-niche" fill="url(#cs-bottles)" vector-effect="non-scaling-stroke" x="-300" y="60" width="600" height="460"/>
+              <path class="cs-line" vector-effect="non-scaling-stroke" d="M-240 60V520M-160 60V520M-80 60V520M0 60V520M80 60V520M160 60V520M240 60V520M-300 180H300M-300 420H300"/>
+            </g>
+            <path class="cs-line" vector-effect="non-scaling-stroke" d="M80 1090L711 547M1520 1090L889 547M80 410L711 462.6M1520 410L889 462.6"/>
+            <path class="cs-niche" fill="url(#cs-bottles)" vector-effect="non-scaling-stroke" d="M649.5 476.3L673.3 475.3L673.3 563.3L649.5 580.8Z"/>
+            <path class="cs-niche" fill="url(#cs-bottles)" vector-effect="non-scaling-stroke" d="M1004.5 478.5L969.9 477.1L969.9 595.1L1004.5 620.5Z"/>
+            <path class="cs-niche" fill="url(#cs-bottles)" vector-effect="non-scaling-stroke" d="M520.6 481.6L568.2 479.7L568.2 640.7L520.6 675.6Z"/>
+            <path class="cs-niche" fill="url(#cs-bottles)" vector-effect="non-scaling-stroke" d="M1175.8 485.7L1115.4 483.1L1115.4 702.1L1175.8 746.7Z"/>
+            <path class="cs-niche" fill="url(#cs-bottles)" vector-effect="non-scaling-stroke" d="M294.6 491.1L376.6 487.6L376.6 781.6L294.6 842.1Z"/>
+            <path class="cs-niche" fill="url(#cs-bottles)" vector-effect="non-scaling-stroke" d="M1482.6 498.4L1370.2 493.8L1370.2 889.8L1482.6 972.4Z"/>
+            <use class="cs-barrel" href="#cs-barrels-r" transform="translate(800 470) scale(.1925)"/>
+            <use class="cs-barrel" href="#cs-barrels-l" transform="translate(800 470) scale(.26)"/>
+            <use class="cs-barrel" href="#cs-barrels-r" transform="translate(800 470) scale(.355)"/>
+            <use class="cs-barrel" href="#cs-barrels-l" transform="translate(800 470) scale(.48)"/>
+            <use class="cs-barrel" href="#cs-barrels-r" transform="translate(800 470) scale(.645)"/>
+            <use class="cs-barrel" href="#cs-barrels-l" transform="translate(800 470) scale(.87)"/>
+            <path class="cs-rail" vector-effect="non-scaling-stroke" d="M664 966H936M684 892H916M701 830H899M717 774H883M729 730H871M739 693H861M747 662H853M754 637H846"/>
+            <path class="cs-line" vector-effect="non-scaling-stroke" d="M670 1090L783.9 546.9M930 1090L816.1 546.9"/>
+            <use class="cs-line" href="#cs-arch" transform="translate(800 470) scale(.124)"/>
+            <use class="cs-line" href="#cs-arch" transform="translate(800 470) scale(.165)"/>
+            <use class="cs-line" href="#cs-arch" transform="translate(800 470) scale(.22)"/>
+            <use class="cs-line" href="#cs-arch" transform="translate(800 470) scale(.3)"/>
+            <use class="cs-line" href="#cs-arch" transform="translate(800 470) scale(.41)"/>
+            <use class="cs-line" href="#cs-arch" transform="translate(800 470) scale(.55)"/>
+            <use class="cs-line" href="#cs-arch" transform="translate(800 470) scale(.74)"/>
+            <use class="cs-line cs-near" href="#cs-arch" transform="translate(800 470) scale(1)"/>
+            <use class="cs-lamp" href="#cs-lamp" transform="translate(800 470) scale(.1925)"/>
+            <use class="cs-lamp" href="#cs-lamp" transform="translate(800 470) scale(.26)"/>
+            <use class="cs-lamp" href="#cs-lamp" transform="translate(800 470) scale(.355)"/>
+            <use class="cs-lamp" href="#cs-lamp" transform="translate(800 470) scale(.48)"/>
+            <use class="cs-lamp" href="#cs-lamp" transform="translate(800 470) scale(.645)"/>
+          </svg>
+        </div>
+      </div>
+      <ol class="descent-caps" aria-label="Pe drum, sub pământ">
+        <li class="descent-cap descent-cap-a" data-at="0.2">
+          <p class="hedge hedge-t"><span class="face lean-t descent-cap-face"><span class="descent-cap-n">01</span><span class="descent-cap-t">Până la 80&nbsp;m sub pământ, între 10 și 14&nbsp;°C tot anul.</span></span></p>
+        </li>
+        <li class="descent-cap descent-cap-b" data-at="0.5">
+          <p class="hedge hedge-t"><span class="face lean-t descent-cap-face"><span class="descent-cap-n">02</span><span class="descent-cap-t">Peste 120&nbsp;km de galerii la Cricova. Străzile poartă nume de vinuri.</span></span></p>
+        </li>
+        <li class="descent-cap descent-cap-a" data-at="0.8">
+          <p class="hedge hedge-t"><span class="face lean-t descent-cap-face"><span class="descent-cap-n">03</span><span class="descent-cap-t">La Mileștii Mici: circa 1,5&nbsp;milioane de sticle, în Cartea Recordurilor din 2005.</span></span></p>
+        </li>
+      </ol>
+      <div class="descent-gauge" aria-hidden="true">
+        <span class="descent-gauge-run" data-gauge></span>
+        <i style="top:20%"></i><i style="top:50%"></i><i style="top:80%"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · the wineries -->
+  <section class="section" id="cramele" aria-labelledby="cramele-title">
+    <div class="wrap">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="min-w-0 lg:col-span-7">
+          <p class="eyebrow">Cramele</p>
+          <div class="vin-title" data-pass><h2 class="section-title" id="cramele-title">Șase crame, de la galeriile de calcar la un castel între vii.</h2></div>
+          <p class="lede mt-6">Două sunt orașe sub pământ, lângă Chișinău. Celelalte stau între vii, spre Orhei, spre Nistru și spre sud. La fiecare îți spunem cu ce tur ajungi.</p>
+        </div>
+        <figure class="print min-w-0 lg:col-span-4 lg:col-start-9" data-print="cricova">
+          <div class="print-sheet tone-forest lean-t"><svg class="print-art" aria-hidden="true"></svg></div>
+          <figcaption class="print-cap"><span>Cricova, galerie</span><span>3/24</span><span>Lina</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="cellar-grid mt-14 lg:mt-20">
+        <article class="hedge hedge-t cellar" id="crama-cricova" aria-labelledby="crama-cricova-n">
+          <div class="face lean-t cellar-face">
+            <span class="aerial aerial-hover cellar-pic" data-photo="cricova"><canvas data-tile="cricova"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">15&nbsp;km din Chișinău</span></span>
+            <div class="cellar-body">
+              <p class="cellar-year lean-p"><span>Fondată în</span><b class="display-wide">1952</b></p>
+              <h3 class="cellar-name" id="crama-cricova-n">Cricova</h3>
+              <p class="cellar-line">Un oraș sub pământ: peste 120&nbsp;km de galerii, cu străzi numite după vinuri, „Cabernet”, „Fetească”, „Aligote”.</p>
+              <span class="tags"><span class="tag tag-vine lean-p">Până la 80&nbsp;m adâncime</span><span class="tag tag-wheat lean-p">1,3&nbsp;mil. sticle în colecție</span></span>
+              <a class="track cellar-track" href="../tururi/drumul-vinului/"><span class="track-label">Cu noi: Drumul vinului</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="hedge hedge-t cellar" id="crama-milestii-mici" aria-labelledby="crama-milestii-mici-n">
+          <div class="face lean-t cellar-face">
+            <span class="aerial aerial-hover cellar-pic" data-photo="milestii-mici"><canvas data-tile="cricova" data-seed="22"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">15&nbsp;km din Chișinău</span></span>
+            <div class="cellar-body">
+              <p class="cellar-year lean-p"><span>Vin în galerii din</span><b class="display-wide">1969</b></p>
+              <h3 class="cellar-name" id="crama-milestii-mici-n">Mileștii Mici</h3>
+              <p class="cellar-line">Colecția de Aur, circa 1,5&nbsp;milioane de sticle, culcate în nișe de câte 150 până la 1.500 de sticle.</p>
+              <span class="tags"><span class="tag tag-vine lean-p">Record Guinness, 2005</span><span class="tag tag-wheat lean-p">55&nbsp;km de galerii cu vin</span></span>
+              <a class="track cellar-track" href="../tururi/drumul-vinului/"><span class="track-label">Cu noi: Drumul vinului</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="hedge hedge-t cellar" id="crama-purcari" aria-labelledby="crama-purcari-n">
+          <div class="face lean-t cellar-face">
+            <span class="aerial aerial-hover cellar-pic" data-photo="purcari"><canvas data-tile="vines" data-seed="44"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">115&nbsp;km din Chișinău</span></span>
+            <div class="cellar-body">
+              <p class="cellar-year lean-p"><span>Înființată în</span><b class="display-wide">1827</b></p>
+              <h3 class="cellar-name" id="crama-purcari-n">Château Purcari</h3>
+              <p class="cellar-line">Prima podgorie specializată din Basarabia, înființată printr-un decret al țarului Nicolae I.</p>
+              <span class="tags"><span class="tag tag-vine lean-p">Aur la Paris, 1878</span><span class="tag tag-wheat lean-p">IGP Ștefan Vodă</span></span>
+              <a class="track cellar-track" href="../tururi/sudul-vinului/"><span class="track-label">Cu noi: Sudul vinului</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="hedge hedge-t cellar" id="crama-castel-mimi" aria-labelledby="crama-castel-mimi-n">
+          <div class="face lean-t cellar-face">
+            <span class="aerial aerial-hover cellar-pic" data-photo="castel-mimi"><canvas data-tile="castle"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">50&nbsp;km din Chișinău</span></span>
+            <div class="cellar-body">
+              <p class="cellar-year lean-p"><span>Castel început în</span><b class="display-wide">1893</b></p>
+              <h3 class="cellar-name" id="crama-castel-mimi-n">Castel Mimi</h3>
+              <p class="cellar-line">Castelul lui Constantin Mimi din viile de la Bulboaca, redeschis în 2016, după cinci ani de restaurare.</p>
+              <span class="tags"><span class="tag tag-vine lean-p">Argint la Torino, 1911</span><span class="tag tag-wheat lean-p">Restaurat 2011–2016</span></span>
+              <a class="track cellar-track" href="../tururi/sudul-vinului/"><span class="track-label">Cu noi: Sudul vinului</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="hedge hedge-t cellar" id="crama-vartely" aria-labelledby="crama-vartely-n">
+          <div class="face lean-t cellar-face">
+            <span class="aerial aerial-hover cellar-pic" data-photo="chateau-vartely"><canvas data-tile="vines" data-seed="51"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">50&nbsp;km din Chișinău</span></span>
+            <div class="cellar-body">
+              <p class="cellar-year lean-p"><span>Marcă lansată în</span><b class="display-wide">2004</b></p>
+              <h3 class="cellar-name" id="crama-vartely-n">Château Vartely</h3>
+              <p class="cellar-line">Cramă la marginea Orheiului, cu struguri din viile proprii din regiunile Codru și Valul lui Traian.</p>
+              <span class="tags"><span class="tag tag-vine lean-p">4,5&nbsp;mil. sticle pe an</span><span class="tag tag-wheat lean-p">Tur cu degustare: 2 ore</span></span>
+              <a class="track cellar-track" href="../tururi/moldova-in-4-zile/"><span class="track-label">Cu noi: Moldova în 4 zile</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="hedge hedge-t cellar" id="crama-asconi" aria-labelledby="crama-asconi-n">
+          <div class="face lean-t cellar-face">
+            <span class="aerial aerial-hover cellar-pic" data-photo="asconi"><canvas data-tile="village" data-seed="66"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">30&nbsp;km din Chișinău</span></span>
+            <div class="cellar-body">
+              <p class="cellar-year lean-p"><span>Fondată în</span><b class="display-wide">1994</b></p>
+              <h3 class="cellar-name" id="crama-asconi-n">Asconi</h3>
+              <p class="cellar-line">Cramă de familie la Puhoi, cu căsuțe acoperite cu stuf și vinuri roșii învechite în stejar american, maghiar și francez.</p>
+              <span class="tags"><span class="tag tag-vine lean-p">Peste 500&nbsp;ha de vie</span><span class="tag tag-wheat lean-p">Peste 3&nbsp;mil. sticle pe an</span></span>
+              <a class="track cellar-track" href="../contact/?loc=asconi"><span class="track-label">Nu e într-un tur fix: întreabă-ne</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · the grapes: strip parcels, one opens at a time and goes in crop -->
+  <section class="section bg-field" id="soiuri" aria-labelledby="soiuri-title">
+    <div class="wrap grid gap-12 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <p class="eyebrow">Strugurii noștri</p>
+          <div class="vin-title" data-pass><h2 class="section-title" id="soiuri-title">Opt soiuri, patru dintre ele de aici.</h2></div>
+          <p class="lede mt-6">Soiurile locale țin cam 5% din vii, dar pe ele le cauți la degustare. Atinge un rând ca să citești despre el.</p>
+          <p class="mt-6 max-w-[44ch] text-[15px] leading-relaxed text-furrow">Alte soiuri locale sau create în Moldova: Alb de Onițcani (1960), Codrinschi, Legenda și Floricica.</p>
+        </div>
+      </div>
+      <ul class="grapes min-w-0 lg:col-span-8" data-grapes>
+        <li class="grape">
+          <h3 class="grape-h"><button class="grape-btn lean-r" type="button" id="g-fa" aria-expanded="true" aria-controls="g-fa-p"><span class="crop"></span><span class="grape-n">01</span><span class="grape-name">Fetească Albă</span><span class="tag tag-sun lean-p">local</span><svg class="ic grape-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></button></h3>
+          <div class="grape-panel" id="g-fa-p" role="region" aria-labelledby="g-fa">
+            <p>Se cultiva aici dinainte să ajungă filoxera.</p>
+            <p>E cel mai plantat soi local.</p>
+            <p class="grape-fig"><b class="display-wide">651&nbsp;ha</b><span>în registrul viilor din 2019</span></p>
+          </div>
+        </li>
+        <li class="grape">
+          <h3 class="grape-h"><button class="grape-btn lean-r" type="button" id="g-fr" aria-expanded="false" aria-controls="g-fr-p"><span class="crop"></span><span class="grape-n">02</span><span class="grape-name">Fetească Regală</span><span class="tag tag-sun lean-p">local</span><svg class="ic grape-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></button></h3>
+          <div class="grape-panel" id="g-fr-p" role="region" aria-labelledby="g-fr" hidden>
+            <p>O încrucișare naturală între Fetească Albă și Grasă de Cotnari, găsită în anii 1920 lângă Sighișoara.</p>
+            <p>Local după clasificarea ONVV; al doilea soi local ca suprafață.</p>
+            <p class="grape-fig"><b class="display-wide">299&nbsp;ha</b><span>în 2019</span></p>
+          </div>
+        </li>
+        <li class="grape">
+          <h3 class="grape-h"><button class="grape-btn lean-r" type="button" id="g-fn" aria-expanded="false" aria-controls="g-fn-p"><span class="crop"></span><span class="grape-n">03</span><span class="grape-name">Fetească Neagră</span><span class="tag tag-sun lean-p">local</span><svg class="ic grape-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></button></h3>
+          <div class="grape-panel" id="g-fn-p" role="region" aria-labelledby="g-fn" hidden>
+            <p>Un soi vechi, despre care se crede că vine din valea Prutului.</p>
+            <p class="grape-fig"><b class="display-wide">424,2&nbsp;ha</b><span>în registrul din 2023</span></p>
+          </div>
+        </li>
+        <li class="grape">
+          <h3 class="grape-h"><button class="grape-btn lean-r" type="button" id="g-rn" aria-expanded="false" aria-controls="g-rn-p"><span class="crop"></span><span class="grape-n">04</span><span class="grape-name">Rară Neagră</span><span class="tag tag-sun lean-p">local</span><svg class="ic grape-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></button></h3>
+          <div class="grape-panel" id="g-rn-p" role="region" aria-labelledby="g-rn" hidden>
+            <p>Același soi cu Băbeasca Neagră din România. Cele mai bune vinuri veneau de la Purcari, Răscăieți, Leuntea, Talmaza și Căușeni.</p>
+            <p>E în catalogul soiurilor din 1946 și e un strugure de bază în Negru de Purcari.</p>
+          </div>
+        </li>
+        <li class="grape">
+          <h3 class="grape-h"><button class="grape-btn lean-r" type="button" id="g-vi" aria-expanded="false" aria-controls="g-vi-p"><span class="crop"></span><span class="grape-n">05</span><span class="grape-name">Viorica</span><span class="tag tag-stubble lean-p">selecție moldovenească</span><svg class="ic grape-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></button></h3>
+          <div class="grape-panel" id="g-vi-p" role="region" aria-labelledby="g-vi" hidden>
+            <p>Obținut în 1969, din Seibel 13-666 și Aleatico.</p>
+            <p>Un alb aromat.</p>
+          </div>
+        </li>
+        <li class="grape">
+          <h3 class="grape-h"><button class="grape-btn lean-r" type="button" id="g-ri" aria-expanded="false" aria-controls="g-ri-p"><span class="crop"></span><span class="grape-n">06</span><span class="grape-name">Riton</span><span class="tag tag-stubble lean-p">selecție moldovenească</span><svg class="ic grape-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></button></h3>
+          <div class="grape-panel" id="g-ri-p" role="region" aria-labelledby="g-ri" hidden>
+            <p>Omologat în anii 2000.</p>
+            <p>Părinții lui sunt Villard Blanc și Riesling de Rin.</p>
+          </div>
+        </li>
+        <li class="grape">
+          <h3 class="grape-h"><button class="grape-btn lean-r" type="button" id="g-cs" aria-expanded="false" aria-controls="g-cs-p"><span class="crop"></span><span class="grape-n">07</span><span class="grape-name">Cabernet Sauvignon</span><span class="tag tag-stubble lean-p">internațional</span><svg class="ic grape-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></button></h3>
+          <div class="grape-panel" id="g-cs-p" role="region" aria-labelledby="g-cs" hidden>
+            <p>Soiul cu cea mai mare suprafață din registrul din 2019.</p>
+            <p>Intră, cu Saperavi și Rară Neagră, în cupajul pe care Wine of Moldova îl numește cel mai cunoscut roșu al regiunii Ștefan Vodă.</p>
+            <p class="grape-fig"><b class="display-wide">4.644&nbsp;ha</b><span>în 2019</span></p>
+          </div>
+        </li>
+        <li class="grape">
+          <h3 class="grape-h"><button class="grape-btn lean-r" type="button" id="g-sa" aria-expanded="false" aria-controls="g-sa-p"><span class="crop"></span><span class="grape-n">08</span><span class="grape-name">Saperavi</span><span class="tag tag-stubble lean-p">Marea Neagră</span><svg class="ic grape-ic" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></button></h3>
+          <div class="grape-panel" id="g-sa-p" role="region" aria-labelledby="g-sa" hidden>
+            <p>Un soi din bazinul Mării Negre.</p>
+            <p>Al treilea strugure din cupajul Cabernet Sauvignon – Saperavi – Rară Neagră, după Wine of Moldova roșul cel mai cunoscut din Ștefan Vodă.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 · the regions with a protected geographical indication -->
+  <section class="section" id="regiuni" aria-labelledby="regiuni-title">
+    <div class="wrap">
+      <div class="max-w-[60rem]">
+        <p class="eyebrow">Regiunile</p>
+        <div class="vin-title" data-pass><h2 class="section-title" id="regiuni-title">Patru indicații geografice protejate.</h2></div>
+        <p class="lede mt-6">Din 2013, Moldova folosește un sistem de indicații geografice după modelul european; primele certificate s-au dat pe 14 august 2013. Trei regiuni se văd pe hartă. A patra, Divin, e pentru distilatul de vin și acoperă toată țara.</p>
+      </div>
+      <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:items-start">
+        <figure class="region-map m-0 min-w-0 lg:col-span-5">
+          <div class="hedge hedge-t w-full">
+            <div class="face lean-t region-map-face">
+              <canvas class="region-canvas" data-region-map role="img" aria-label="Harta Republicii Moldova cu regiunile viticole Codru, Ștefan Vodă și Valul lui Traian"></canvas>
+            </div>
+          </div>
+          <figcaption class="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-furrow">Granițele regiunilor sunt trase aproximativ, după raioanele din descrierea fiecărei regiuni. Cercurile mici sunt cramele de pe pagina asta.</figcaption>
+        </figure>
+        <div class="min-w-0 lg:col-span-7">
+          <div class="plots" role="tablist" aria-label="Regiunile viticole" data-plots data-regions>
+            <button class="plot" type="button" role="tab" id="rt-codru" aria-selected="true" aria-controls="rp-codru" data-value="codru"><span class="crop"></span>Codru</button>
+            <button class="plot" type="button" role="tab" id="rt-stefan-voda" aria-selected="false" aria-controls="rp-stefan-voda" data-value="stefan-voda" tabindex="-1"><span class="crop"></span>Ștefan Vodă</button>
+            <button class="plot" type="button" role="tab" id="rt-valul-lui-traian" aria-selected="false" aria-controls="rp-valul-lui-traian" data-value="valul-lui-traian" tabindex="-1"><span class="crop"></span>Valul lui Traian</button>
+            <button class="plot" type="button" role="tab" id="rt-divin" aria-selected="false" aria-controls="rp-divin" data-value="divin" tabindex="-1"><span class="crop"></span>Divin</button>
+          </div>
+          <div class="region-panel" role="tabpanel" id="rp-codru" aria-labelledby="rt-codru" tabindex="0">
+            <p class="eyebrow">Centrul țării</p>
+            <h3 class="region-name">IGP „Codru”</h3>
+            <div class="facts region-facts"><span class="fact lean-p bg-sun"><b>58.000</b>ha de vie în 2011</span><span class="fact lean-p bg-wheat"><b>63%</b>struguri albi</span></div>
+            <p>Raioanele Hâncești, Ialoveni, Anenii Noi, Criuleni, Strășeni, Orhei, Călărași, Nisporeni, Telenești, Ungheni și Dubăsari, după descrierea din 2011. Din 2016 intră și centre vinicole ca Bălți, Fălești, Rașcov și Tiraspol.</p>
+            <p>E zona cea mai răcoroasă și mai împădurită, cunoscută pentru vinuri albe și spumante. Aici sunt Cricova și Mileștii Mici.</p>
+          </div>
+          <div class="region-panel" role="tabpanel" id="rp-stefan-voda" aria-labelledby="rt-stefan-voda" tabindex="0" hidden>
+            <p class="eyebrow">Sud-estul țării</p>
+            <h3 class="region-name">IGP „Ștefan Vodă”</h3>
+            <div class="facts region-facts"><span class="fact lean-p bg-sun"><b>10.000</b>ha de vie, aproximativ</span><span class="fact lean-p bg-wheat"><b>57%</b>struguri negri</span></div>
+            <p>Raioanele Ștefan Vodă, Căușeni, Cimișlia și Basarabeasca.</p>
+            <p>E cunoscută pentru vinurile roșii și pentru Rară Neagră, un strugure de bază în Negru de Purcari. Aici e Château Purcari.</p>
+          </div>
+          <div class="region-panel" role="tabpanel" id="rp-valul-lui-traian" aria-labelledby="rt-valul-lui-traian" tabindex="0" hidden>
+            <p class="eyebrow">Sud-vestul țării</p>
+            <h3 class="region-name">IGP „Valul lui Traian”</h3>
+            <div class="facts region-facts"><span class="fact lean-p bg-sun"><b>43.203</b>ha de vie</span><span class="fact lean-p bg-wheat"><b>60%</b>soiuri roșii</span><span class="fact lean-p bg-stubble"><b>5–311</b>m altitudine</span></div>
+            <p>Raioanele Leova, Cantemir, Cahul, Comrat, Ceadâr-Lunga, Taraclia și Vulcănești.</p>
+            <p>E cunoscută și pentru vinurile licoroase de la Trifești, Ciumai și Plopi. Château Vartely are vii aici și în Codru.</p>
+          </div>
+          <div class="region-panel" role="tabpanel" id="rp-divin" aria-labelledby="rt-divin" tabindex="0" hidden>
+            <p class="eyebrow">Toată țara</p>
+            <h3 class="region-name">IGP „Divin”</h3>
+            <div class="facts region-facts"><span class="fact lean-p bg-sun"><b>2</b>distilări</span><span class="fact lean-p bg-wheat"><b>3</b>ani în stejar, cel puțin</span></div>
+            <p>Divinul e distilat de vin: se distilează de două ori și se învechește cel puțin trei ani în butoaie de stejar. Indicația lui acoperă toată țara, așa că pe hartă e toată Moldova.</p>
+          </div>
+          <dl class="region-totals">
+            <div><dt>Vii înregistrate pentru vin IGP, 2024</dt><dd class="display-wide">7.843,3&nbsp;ha</dd></div>
+            <div><dt>Producători certificați, 2024</dt><dd class="display-wide">73</dd></div>
+            <div><dt>Toate viile țării, ghidul ONVV 2025</dt><dd class="display-wide">109.700&nbsp;ha</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Ziua Națională a Vinului: a sun band -->
+  <section class="vin-day bg-sun text-forest" id="ziua-vinului" aria-labelledby="ziua-title">
+    <div class="wrap section grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="min-w-0 lg:col-span-5">
+        <p class="eyebrow vin-day-eyebrow">Prima sâmbătă și duminică din octombrie</p>
+        <div class="vin-title" data-pass><h2 class="section-title" id="ziua-title">Ziua Națională a Vinului</h2></div>
+        <p class="vin-day-text mt-6">Se ține din 2002, după cules. Din 2012 cade în primul weekend din octombrie; înainte era în al doilea. Producătorii vin cu vinurile lor în Piața Marii Adunări Naționale din Chișinău, iar crame din toată țara își fac sărbătoarea acasă. O organizează ONVV.</p>
+        <p class="vin-day-text mt-4">După aceeași regulă, în 2027 ar cădea pe 2–3 octombrie; datele exacte le anunță ONVV.</p>
+      </div>
+      <div class="min-w-0 lg:col-span-7">
+        <p class="vin-day-ed">Ediția a 25-a · 3–4 octombrie 2026</p>
+        <div class="vin-day-stats">
+          <div class="stat-card"><p class="stat-top lean-t"><span class="stat-num" data-drill="114">114</span></p><p class="stat-label">crame au participat la sărbătoare</p></div>
+          <div class="stat-card"><p class="stat-top lean-t"><span class="stat-num" data-drill="493">493</span></p><p class="stat-label">oameni au format cea mai mare imagine umană a unei vițe-de-vie, record Guinness</p></div>
+          <div class="stat-card vin-day-wide"><p class="stat-top lean-t"><span class="stat-num" data-drill="116880">116.880</span><span class="stat-unit">degustări</span></p><p class="stat-label">înregistrate în cele două zile, din 14.000 de carnete de degustare vândute</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · how a cellar tasting goes -->
+  <section class="section" id="degustare" aria-labelledby="degustare-title">
+    <div class="wrap grid gap-14 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-5">
+        <p class="eyebrow">Cum decurge o degustare</p>
+        <div class="vin-title" data-pass><h2 class="section-title" id="degustare-title">Întâi prin galerii, apoi la masă.</h2></div>
+        <div class="facts tasting-facts mt-8"><span class="fact lean-p bg-sun"><b>1½–2½</b>ore</span><span class="fact lean-p bg-wheat"><b>3–7</b>vinuri</span><span class="fact lean-p bg-stubble"><b>10–14</b>°C</span></div>
+        <ol class="itinerary tasting-steps mt-10" data-tasting>
+          <li><svg class="van" aria-hidden="true"><use href="../assets/icons/sprite.svg#van-top"/></svg><svg class="post" aria-hidden="true"><use href="../assets/icons/sprite.svg#post-now"/></svg><span class="itin-time">01</span><span class="itin-text">Degustarea se rezervă dinainte și se plătește de persoană.</span></li>
+          <li><svg class="post" aria-hidden="true"><use href="../assets/icons/sprite.svg#post"/></svg><span class="itin-time">02</span><span class="itin-text">Un ghid al cramei duce grupul prin galerii: halele de producție, apoi colecția.</span></li>
+          <li><svg class="post" aria-hidden="true"><use href="../assets/icons/sprite.svg#post"/></svg><span class="itin-time">03</span><span class="itin-text">Vă așezați la masă, cu gustări sau cu o masă moldovenească întreagă.</span></li>
+          <li><svg class="post" aria-hidden="true"><use href="../assets/icons/sprite.svg#post"/></svg><span class="itin-time">04</span><span class="itin-text">Între 3 și 7 vinuri, de multe ori un spumant, un alb, un roze, un roșu și un vin de desert.</span></li>
+          <li><svg class="post" aria-hidden="true"><use href="../assets/icons/sprite.svg#post"/></svg><span class="itin-time">05</span><span class="itin-text">Ieșiți la lumină după o oră și jumătate până la două ore și jumătate.</span></li>
+        </ol>
+        <p class="hand tasting-note">Sub pământ sunt 10–14&nbsp;°C: ia o haină, chiar și vara. – Lina</p>
+      </div>
+
+      <div class="min-w-0 lg:col-span-6 lg:col-start-7">
+        <div class="hedge hedge-t w-full">
+          <div class="face lean-t formats-face">
+            <h3 class="formats-h">Ce oferă cramele</h3>
+            <p class="formats-lede">Pachetele pe care le publică fiecare cramă, ca să știi la ce să te aștepți. Bara arată cât durează, paharele câte vinuri primești.</p>
+            <div class="plots mt-6" role="tablist" aria-label="Cramele și pachetele lor" data-plots data-formats>
+              <button class="plot" type="button" role="tab" id="ft-cricova" aria-selected="true" aria-controls="fp-cricova" data-value="cricova"><span class="crop"></span>Cricova</button>
+              <button class="plot" type="button" role="tab" id="ft-milestii" aria-selected="false" aria-controls="fp-milestii" data-value="milestii" tabindex="-1"><span class="crop"></span>Mileștii Mici</button>
+              <button class="plot" type="button" role="tab" id="ft-mimi" aria-selected="false" aria-controls="fp-mimi" data-value="mimi" tabindex="-1"><span class="crop"></span>Castel Mimi</button>
+              <button class="plot" type="button" role="tab" id="ft-vartely" aria-selected="false" aria-controls="fp-vartely" data-value="vartely" tabindex="-1"><span class="crop"></span>Château Vartely</button>
+            </div>
+            <div class="formats-scale" aria-hidden="true"><span>0</span><span>1 h</span><span>2 h</span><span>3 h</span><span>4 h</span></div>
+            <div class="formats-panel" role="tabpanel" id="fp-cricova" aria-labelledby="ft-cricova" tabindex="0">
+              <ul class="formats">
+                <li class="format"><span class="format-time">1 h 10 min</span><span class="format-bar"><i style="width:29.2%"></i></span><span class="format-wines">vizită fără degustare</span></li>
+                <li class="format"><span class="format-time">1 h 30 min</span><span class="format-bar"><i style="width:37.5%"></i></span><span class="format-wines"><span class="glasses" aria-hidden="true"><i></i><i></i><i></i><i></i></span>4 vinuri</span></li>
+                <li class="format"><span class="format-time">2 h</span><span class="format-bar"><i style="width:50%"></i></span><span class="format-wines"><span class="glasses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>7 vinuri</span></li>
+                <li class="format"><span class="format-time">3 h</span><span class="format-bar"><i style="width:75%"></i></span><span class="format-wines"><span class="glasses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>7 vinuri și o masă tradițională</span></li>
+                <li class="format"><span class="format-time">3 h 20 min</span><span class="format-bar"><i style="width:83.3%"></i></span><span class="format-wines"><span class="glasses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>8 vinuri</span></li>
+                <li class="format"><span class="format-time">4 h</span><span class="format-bar"><i style="width:100%"></i></span><span class="format-wines"><span class="glasses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>9 vinuri</span></li>
+              </ul>
+              <p class="formats-note">Turele sunt în română, rusă, engleză, franceză, turcă și italiană.</p>
+            </div>
+            <div class="formats-panel" role="tabpanel" id="fp-milestii" aria-labelledby="ft-milestii" tabindex="0" hidden>
+              <ul class="formats">
+                <li class="format"><span class="format-time">50 min</span><span class="format-bar"><i style="width:20.8%"></i></span><span class="format-wines">vizită</span></li>
+                <li class="format"><span class="format-time">1 h 30 min</span><span class="format-bar"><i style="width:37.5%"></i></span><span class="format-wines"><span class="glasses" aria-hidden="true"><i></i><i></i><i></i></span>3 vinuri</span></li>
+                <li class="format"><span class="format-time">până la 2 h 30 min</span><span class="format-bar"><i style="width:62.5%"></i></span><span class="format-wines"><span class="glasses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="maybe"></i><i class="maybe"></i></span>meniuri cu 5 sau 7 vinuri</span></li>
+              </ul>
+              <p class="formats-note">Sub pământ sunt 12–14&nbsp;°C tot anul.</p>
+            </div>
+            <div class="formats-panel" role="tabpanel" id="fp-mimi" aria-labelledby="ft-mimi" tabindex="0" hidden>
+              <ul class="formats">
+                <li class="format"><span class="format-time">1 h 30 min – 3 h</span><span class="format-bar"><i style="left:37.5%;width:37.5%"></i></span><span class="format-wines">mai multe formate</span></li>
+                <li class="format"><span class="format-time">2 h</span><span class="format-bar"><i style="width:50%"></i></span><span class="format-wines"><span class="glasses" aria-hidden="true"><i></i><i></i><i></i><i></i></span>prânz sau cină, cu 4 vinuri</span></li>
+              </ul>
+              <p class="formats-note">Curtea și terasele, din aprilie până în octombrie; cramele se vizitează tot anul.</p>
+            </div>
+            <div class="formats-panel" role="tabpanel" id="fp-vartely" aria-labelledby="ft-vartely" tabindex="0" hidden>
+              <ul class="formats">
+                <li class="format"><span class="format-time">2 h</span><span class="format-bar"><i style="width:50%"></i></span><span class="format-wines">tur cu degustare</span></li>
+              </ul>
+              <p class="formats-note">Turele încep între 11:00 și 19:00.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · closing band: the two wine tours -->
+  <section class="section vin-close" id="tururi-de-vin" aria-labelledby="close-title">
+    <div class="wrap">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="min-w-0 lg:col-span-7">
+          <p class="eyebrow">Două tururi de vin</p>
+          <div class="vin-title" data-pass><h2 class="display vin-close-title" id="close-title">Coborâm împreună?</h2></div>
+        </div>
+        <div class="min-w-0 lg:col-span-5">
+          <p class="lede">Te luăm de la hotel din Chișinău, într-un grup de cel mult 12. Intrările, degustările și prânzul sunt incluse; vinul pe care îl cumperi la cramă se plătește separat.</p>
+        </div>
+      </div>
+      <div class="mt-12 grid gap-8 xl:grid-cols-2">
+        <article class="tour-card" aria-labelledby="tc-drumul-vinului">
+          <div class="face lean-r">
+            <span class="tour-pic aerial aerial-hover"><canvas data-tile="route" data-seed="84"></canvas><span class="cloud" aria-hidden="true"></span></span>
+            <div class="tour-body">
+              <span class="fallow-r" aria-hidden="true"></span>
+              <span class="tags"><span class="tag tag-vine lean-p">Vin</span><span class="tag tag-stubble lean-p">1 zi · 8 ore</span><span class="tag tag-wheat lean-p">Pleacă sâmbăta</span></span>
+              <h3 class="tour-name" id="tc-drumul-vinului">Drumul vinului: Cricova și Mileștii Mici</h3>
+              <p class="tour-inc">Două orașe de vin sub pământ într-o singură zi: galeriile Cricovei, străbătute cu trenulețul electric, și Colecția de Aur de la Mileștii Mici.</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b>115&nbsp;€</b><span>de persoană</span></p>
+                <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=drumul-vinului"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+              </div>
+              <a class="track" href="../tururi/drumul-vinului/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+        <article class="tour-card" aria-labelledby="tc-sudul-vinului">
+          <div class="face lean-r">
+            <span class="tour-pic aerial aerial-hover"><canvas data-tile="route" data-seed="73"></canvas><span class="cloud" aria-hidden="true"></span></span>
+            <div class="tour-body">
+              <span class="fallow-r" aria-hidden="true"></span>
+              <span class="tags"><span class="tag tag-vine lean-p">Vin</span><span class="tag tag-stubble lean-p">1 zi · 10 ore</span><span class="tag tag-wheat lean-p">Pleacă vinerea</span></span>
+              <h3 class="tour-name" id="tc-sudul-vinului">Sudul vinului: Castel Mimi și Purcari</h3>
+              <p class="tour-inc">Castelul din viile de la Bulboaca și crama de la Purcari, fondată în 1827, cu două degustări și prânz între vii.</p>
+              <div class="tour-foot">
+                <p class="tour-price"><span>de la</span><b>125&nbsp;€</b><span>de persoană</span></p>
+                <a class="hedge hedge-r btn btn-sun btn-sm" href="../contact/?tur=sudul-vinului"><span class="face lean-r"><span class="btn-label">Rezervă</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+              </div>
+              <a class="track" href="../tururi/sudul-vinului/"><span class="track-label">Vezi ziua pas cu pas</span><span class="track-run" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="mt-14 flex flex-wrap items-center gap-x-10 gap-y-6">
+        <a class="hedge hedge-r btn btn-sun" href="../contact/?tur=drumul-vinului"><span class="face lean-r"><span class="btn-label">Rezervă Drumul vinului</span><span class="band rows-sown" aria-hidden="true"></span></span></a>
+        <a class="track" href="../tururi/"><span class="track-label">Toate tururile</span><span class="track-run" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @footer -->
+<footer class="site-footer on-dark">
+  <div class="wrap grid gap-12 pt-20 pb-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div class="grid content-start gap-5">
+      <a class="lockup" href="../" aria-label="Lina’s Tour, pagina principală"><span class="lockup-sun" aria-hidden="true"></span><span class="lockup-text text-chalk">LINA’S TOUR</span></a>
+      <p class="m-0 max-w-[36ch] text-[15px] leading-relaxed text-stubble">Tururi ghidate prin Republica Moldova, în grupuri mici, din Chișinău. Crame, mănăstiri în stâncă, cetăți și sate, cu oameni care le știu pe dinăuntru.</p>
+      <p class="live m-0"><span class="live-sun" aria-hidden="true"></span>Acum la Chișinău · <b data-live="time">14:32</b> · <span data-live="sun">apune la 16:15</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Destinații</h2>
+      <ul class="footer-list">
+        <li><a href="../destinatii/#orheiul-vechi">Orheiul Vechi</a></li>
+        <li><a href="../destinatii/#cricova">Cricova</a></li>
+        <li><a href="../destinatii/#cetatea-soroca">Cetatea Soroca</a></li>
+        <li><a href="../destinatii/#milestii-mici">Mileștii Mici</a></li>
+        <li><a href="../destinatii/#capriana">Mănăstirea Căpriana</a></li>
+        <li><a href="../destinatii/">Toate cele 24</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Tururi</h2>
+      <ul class="footer-list">
+        <li><a href="../tururi/drumul-vinului/">Drumul vinului</a></li>
+        <li><a href="../tururi/orheiul-vechi-si-butuceni/">Orheiul Vechi și Butuceni</a></li>
+        <li><a href="../tururi/nordul-cetatilor/">Nordul cetăților: Soroca</a></li>
+        <li><a href="../tururi/moldova-in-4-zile/">Moldova în 4 zile</a></li>
+        <li><a href="../tururi/">Toate tururile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Lina’s Tour</h2>
+      <ul class="footer-list">
+        <li><a href="../despre/">Despre noi</a></li>
+        <li><a href="../ghid/">Ghid practic</a></li>
+        <li><a href="../traditii/">Tradiții și gusturi</a></li>
+        <li><a href="../galerie/">Galerie</a></li>
+        <li><a href="../contact/">Contact și rezervare</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-chalk/15 py-6 text-[14px] text-stubble">
+    <span>© <span data-year>2026</span> Lina’s Tour · Chișinău, Republica Moldova</span>
+    <a href="../termeni/">Termeni și condiții</a>
+    <a href="../confidentialitate/">Confidențialitate</a>
+    <a href="../cookie-uri/">Cookie-uri</a>
+  </div>
+</footer>
+<div class="cookie on-dark" role="dialog" aria-modal="false" aria-labelledby="cookie-h" hidden>
+  <h2 class="m-0 font-display text-[20px] font-extrabold" id="cookie-h" style="font-variation-settings:'wdth' 115">Folosim cookie-uri puține</h2>
+  <p>Doar cele necesare ca site-ul să funcționeze și, dacă ești de acord, cele care țin minte preferințele tale și ne arată ce pagini se citesc. Detalii în <a href="../cookie-uri/">politica de cookie-uri</a>.</p>
+  <div id="cookie-prefs" class="grid gap-3" hidden>
+    <div class="check-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ck-nec-l" disabled><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true" style="transform:translateX(32px) rotate(183deg)"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-nec-l">Necesare, mereu active</span></div>
+    <div class="check-row"><button class="switch" id="ck-pref" type="button" role="switch" aria-checked="false" aria-labelledby="ck-pref-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-pref-l">Preferințe</span></div>
+    <div class="check-row"><button class="switch" id="ck-stat" type="button" role="switch" aria-checked="false" aria-labelledby="ck-stat-l"><span class="switch-frame lean-r"></span><span class="switch-off"></span><span class="switch-on"></span><svg class="bale" aria-hidden="true"><use href="../assets/icons/sprite.svg#bale"/></svg></button><span id="ck-stat-l">Statistici de vizitare</span></div>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <button class="hedge hedge-chalk hedge-r btn btn-sun btn-sm" type="button" data-consent="all"><span class="face lean-r"><span class="btn-label">Accept toate</span><span class="band rows-sown" aria-hidden="true"></span></span></button>
+    <button class="hedge hedge-chalk hedge-r btn btn-chalk btn-sm" type="button" data-consent="none"><span class="face lean-r"><span class="btn-label">Doar necesare</span><span class="band rows-stubble" aria-hidden="true"></span></span></button>
+    <button class="track" type="button" data-consent="manage" aria-expanded="false" aria-controls="cookie-prefs"><span class="track-label">Aleg eu</span><span class="track-run" aria-hidden="true"></span></button>
+    <button class="track" type="button" data-consent="save"><span class="track-label">Salvează alegerea</span><span class="track-run" aria-hidden="true"></span></button>
+  </div>
+</div>
+<!-- /@footer -->
+</body>
+</html>

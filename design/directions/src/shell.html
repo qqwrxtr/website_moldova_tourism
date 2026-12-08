@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lina's Tour Directions</title>
+<meta name="claude:search" content="Website plan and three design directions for Lina's Tour, a Romanian-language guided tours site about Moldova. Each direction shows the home page in a browser frame with a live three.js hero, the same page on a phone, and the parts: buttons, cards, navigation, booking form, itinerary, with palette chips and Tailwind tokens to copy. Directions: Urzeală (a loom and carpet, red), Ogor (strip fields from above, yellow), Cianotipie (sun prints, blue). A design board, style tile, moodboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{FONT_URL}}">
+<style>
+/* Board chrome: neutral paper, one grotesque, one mono. Each direction sets its own canvas. */
+:root{
+  color-scheme: light;
+{{PALETTE_CSS}}
+  --f-shell: "Geist", system-ui, sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, monospace;
+  --s-max: 1240px;
+  --s-pad: clamp(14px, 4vw, 56px);
+  --dir-bg: var(--c-page);
+  --dir-ink: var(--c-ink);
+  --dir-ink-soft: var(--c-mute);
+  --dir-line: var(--c-line);
+  --dir-accent: var(--c-ink);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-page);color:var(--c-ink);font:400 16px/1.5 var(--f-shell);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex:none}
+:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* masthead */
+.mast{padding:clamp(40px,7vw,96px) var(--s-pad) clamp(24px,4vw,44px);max-width:var(--s-max);margin:0 auto}
+.mast-eyebrow{font:500 13px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-mute);margin:0 0 18px}
+.mast h1{font:700 clamp(48px,9vw,128px)/.88 var(--f-shell);letter-spacing:-.045em;margin:0;text-wrap:balance}
+.mast-sub{font:500 clamp(18px,2.2vw,24px)/1.3 var(--f-shell);margin:18px 0 0;max-width:40ch;text-wrap:balance}
+.mast-flag{display:flex;gap:0;margin:clamp(24px,4vw,40px) 0 0;height:10px;max-width:320px}
+.mast-flag i{flex:1}
+.mast-flag i:nth-child(1){background:var(--c-rose)}
+.mast-flag i:nth-child(2){background:var(--c-sun)}
+.mast-flag i:nth-child(3){background:var(--c-prussian)}
+.mast-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,4vw,40px)}
+.mast-cols p{margin:0 0 14px;max-width:64ch}
+.mast-cols strong{font-weight:650}
+.mast-how{border-left:2px solid var(--c-ink);padding-left:18px;align-self:start}
+.mast-how h2{font:600 13px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.mast-how p{color:var(--c-mute)}
+@media (max-width:860px){.mast-cols{grid-template-columns:minmax(0,1fr)}}
+
+.jump{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--c-page) 94%,transparent);border-block:1px solid var(--c-line)}
+.jump ol{list-style:none;margin:0 auto;padding:0 var(--s-pad);max-width:var(--s-max);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.jump a{display:flex;gap:10px;align-items:center;padding:14px 16px 14px 0;text-decoration:none;white-space:nowrap;color:var(--c-mute);font:500 15px/1 var(--f-shell)}
+.jump a b{font:600 13px/1 var(--f-mono);color:var(--c-ink)}
+.jump a i{width:10px;height:10px;flex:none}
+.jump a:hover{color:var(--c-ink)}
+
+/* plan */
+.plan{max-width:var(--s-max);margin:0 auto;padding:clamp(36px,6vw,72px) var(--s-pad);scroll-margin-top:48px}
+.plan-h{font:700 clamp(30px,4.4vw,52px)/1 var(--f-shell);letter-spacing:-.03em;margin:0 0 10px}
+.plan-lede{margin:0 0 clamp(22px,3vw,34px);max-width:70ch;color:var(--c-mute)}
+.plan-pages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.pg{background:var(--c-card);border:1px solid var(--c-line);border-radius:8px;padding:16px 16px 14px;display:grid;gap:8px;align-content:start;min-width:0}
+.pg-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pg-n{font:600 13px/1 var(--f-mono);color:var(--c-mute)}
+.pg-name{font:650 19px/1.15 var(--f-shell);letter-spacing:-.01em;margin:0}
+.pg-slug{font:500 13px/1 var(--f-mono);color:var(--c-mute);margin-left:auto}
+.pg p{margin:0;font-size:15px;line-height:1.45}
+.pg-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pg-meta span{font:500 13px/1 var(--f-mono);padding:5px 7px;border:1px solid var(--c-line);border-radius:4px;color:var(--c-mute)}
+.pg-meta span b{color:var(--c-ink);font-weight:600}
+.plan-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(20px,3vw,36px);margin-top:clamp(28px,4vw,44px)}
+.plan-col h3{font:600 13px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;padding-top:12px;border-top:2px solid var(--c-ink)}
+.plan-col ul,.plan-col ol{margin:0;padding-left:18px;display:grid;gap:7px;font-size:15px;line-height:1.45}
+.plan-col li::marker{color:var(--c-mute)}
+
+/* direction scaffolding */
+.dir{background:var(--dir-bg);color:var(--dir-ink);padding:clamp(48px,7vw,96px) var(--s-pad);scroll-margin-top:48px;overflow:hidden}
+.dir-head{max-width:var(--s-max);margin:0 auto clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px clamp(14px,2.4vw,28px);align-items:baseline}
+.dir-num{font:600 15px/1 var(--f-mono);color:var(--dir-accent);letter-spacing:.06em}
+.dir-name{font:700 clamp(40px,7vw,88px)/.95 var(--f-shell);letter-spacing:-.02em;margin:0}
+.dir-thesis{grid-column:2;margin:12px 0 0;max-width:68ch;font-size:17px;line-height:1.55}
+.dir-facts{grid-column:2;margin:8px 0 0;font:500 13px/1.6 var(--f-mono);color:var(--dir-ink-soft);letter-spacing:.02em}
+@media (max-width:560px){.dir-head{grid-template-columns:minmax(0,1fr)}.dir-thesis,.dir-facts{grid-column:1}}
+.dir-pal,.dir-tokens{max-width:var(--s-max);margin:0 auto}
+.dir-pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.chip{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;padding:8px;border:1px solid var(--dir-line);border-radius:6px;background:transparent;color:var(--dir-ink);cursor:pointer;font-family:var(--f-shell)}
+.chip:hover{border-color:var(--dir-ink-soft)}
+.chip-sw{grid-row:span 2;width:36px;height:36px;border-radius:4px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dir-ink) 16%,transparent)}
+.chip-n{font:600 14px/1.2 var(--f-shell)}
+.chip-x{font:500 13px/1.2 var(--f-mono);color:var(--dir-ink-soft)}
+.chip-r{grid-column:1/-1;font:400 13px/1.35 var(--f-shell);color:var(--dir-ink-soft);margin-top:4px}
+.dir-tokens{margin-top:10px;margin-bottom:clamp(24px,4vw,40px)}
+.tok{border:1px solid var(--dir-line);border-radius:6px}
+.tok summary{cursor:pointer;padding:10px 12px;font:500 13px/1.3 var(--f-mono);color:var(--dir-ink-soft);list-style-position:inside}
+.tok-body{position:relative;border-top:1px solid var(--dir-line)}
+.tok pre{margin:0;padding:14px 12px;overflow-x:auto;font:400 13px/1.55 var(--f-mono);color:var(--dir-ink);tab-size:2}
+.tok-copy{position:absolute;top:8px;right:8px;display:inline-flex;gap:6px;align-items:center;padding:7px 10px;border:1px solid var(--dir-line);border-radius:4px;background:var(--dir-bg);color:var(--dir-ink);font:500 13px/1 var(--f-mono);cursor:pointer}
+.dir-stage{max-width:var(--s-max);margin:0 auto;display:grid;gap:clamp(24px,4vw,44px);grid-template-columns:minmax(0,1fr)}
+.site{width:100%;margin-inline:auto;border:1px solid var(--dir-line);border-radius:12px;overflow:hidden;box-shadow:0 40px 70px -50px color-mix(in srgb,var(--c-ink) 70%,transparent);transition:max-width .35s cubic-bezier(.2,.7,.2,1)}
+.site-bar{display:flex;align-items:center;gap:12px;padding:9px 12px;background:var(--c-card);border-bottom:1px solid var(--c-line);color:var(--c-mute);font:500 13px/1 var(--f-shell)}
+.site-dots{display:flex;gap:6px;flex:none}
+.site-dots i{width:10px;height:10px;border-radius:50%;background:var(--c-line)}
+.site-tab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.site-w{margin-left:auto;display:flex;gap:4px;flex:none}
+.site-w button{padding:6px 9px;border:1px solid var(--c-line);border-radius:4px;background:transparent;color:var(--c-mute);font:500 13px/1 var(--f-mono);cursor:pointer}
+.site-w button[aria-pressed="true"]{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-page)}
+.site-px{font:500 13px/1 var(--f-mono);color:var(--c-mute);flex:none;min-width:7ch;text-align:right}
+@media (max-width:760px){.site-w,.site-px{display:none}}
+.site-screen{position:relative;container-type:inline-size;isolation:isolate;overflow:hidden}
+.s3{position:relative;touch-action:pan-y}
+.s3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s linear;pointer-events:none}
+.s3[data-3d="on"]>.s3-canvas{opacity:1}
+.s3-fallback{transition:opacity .6s linear}
+.s3[data-3d="on"]>.s3-fallback{opacity:0}
+.dir-row{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.dir-specimen{min-width:0}
+.dir-phone-col{min-width:0;display:grid;justify-items:center;gap:14px}
+@media (max-width:920px){.dir-row{grid-template-columns:minmax(0,1fr)}}
+.phone{width:100%;max-width:380px;padding:10px;border-radius:50px;background:var(--c-ink);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--c-ink) 80%,transparent)}
+.phone-screen{position:relative;height:780px;border-radius:40px;overflow:hidden;isolation:isolate;container-type:inline-size}
+.phone-status{position:absolute;inset:0 0 auto 0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:12px 28px 0 32px;font:600 15px/1 var(--f-shell);z-index:30;pointer-events:none}
+.phone-status .ps-icons{display:flex;gap:6px;align-items:center}
+.phone-status svg{display:block}
+.phone-island{position:absolute;top:11px;left:50%;width:31%;max-width:118px;height:32px;border-radius:20px;background:var(--c-ink);transform:translateX(-50%);z-index:31;pointer-events:none}
+.replay{display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;border:1px solid var(--dir-line);background:transparent;color:var(--dir-ink);font:500 14px/1 var(--f-shell);cursor:pointer}
+.replay:hover{border-color:var(--dir-ink-soft)}
+.dir-groups{max-width:var(--s-max);margin:clamp(40px,6vw,72px) auto 0;display:grid;gap:clamp(36px,5vw,56px)}
+.grp{border-top:1px solid var(--dir-line);padding-top:20px;min-width:0}
+.grp-h{font:600 13px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--dir-ink-soft)}
+.grp-note{margin:0 0 20px;max-width:70ch;color:var(--dir-ink-soft);font-size:15px}
+.grp-body{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,32px);align-items:flex-start}
+.cell{display:grid;gap:10px;min-width:0;max-width:100%}
+.cell-cap{font:500 13px/1.45 var(--f-mono);color:var(--dir-ink-soft);max-width:44ch;margin:0}
+.mt{width:100%;border-collapse:collapse;font-size:15px}
+.mt th,.mt td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--dir-line);vertical-align:top}
+.mt th{font:600 13px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dir-ink-soft)}
+.mt td:nth-child(2),.mt td:nth-child(3){font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.mt-wrap{overflow-x:auto;max-width:100%}
+.dir-wait{max-width:var(--s-max);margin:0 auto;font:500 15px/1.5 var(--f-mono);color:var(--dir-ink-soft)}
+@media (prefers-reduced-motion:reduce){.site,.s3-canvas,.s3-fallback{transition:none}}
+
+/* footer */
+.foot{max-width:var(--s-max);margin:0 auto;padding:clamp(40px,6vw,72px) var(--s-pad);color:var(--c-mute);font-size:15px}
+.foot h2{font:600 13px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px;color:var(--c-ink)}
+.foot ul{margin:0;padding-left:18px;display:grid;gap:6px;max-width:92ch}
+.foot a{color:var(--c-ink)}
+.foot p{margin:18px 0 0;max-width:92ch}
+</style>
+<style>
+{{DIRECTION_CSS}}
+</style>
+</head>
+<body>
+{{ICONS}}
+<header class="mast">
+  <p class="mast-eyebrow">Website plan and design directions · 8 December 2026</p>
+  <h1>Lina's Tour</h1>
+  <p class="mast-sub">Guided tours of Moldova. A site in Romanian, nine pages, built with Tailwind CSS and three.js.</p>
+  <div class="mast-flag" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="mast-cols">
+    <div>
+      <p>Three ways to build the same site. Each takes one colour of the flag as its lead and one real Moldovan thing as its medium, and every part of the site behaves like that thing: the buttons, the cards, the menu, the booking form, the way a page arrives.</p>
+      <p><strong>01 Urzeală, red.</strong> The loom and the Bessarabian carpet. Warp threads under tension, a shuttle thrown across, rows beaten tight, stepped kilim corners, fringe. The hero is a loom weaving a rose carpet in 3D.</p>
+      <p><strong>02 Ogor, yellow.</strong> The strip fields seen from above, through the farm year. Every block is a parcel that is ploughed, sown, grown and harvested in straight machine passes, and cloud shadows drift over all of it. The hero is the land itself, tilted in 3D, in the season you choose.</p>
+      <p><strong>03 Cianotipie, blue.</strong> Sun prints. Paper brushed with a yellow-green coat turns Prussian blue under the sun and clears to white in the wash, with Lina's pencil notes underneath. The hero is a white-line model of Soroca fortress developing on a blue sheet.</p>
+    </div>
+    <aside class="mast-how">
+      <h2>How to read it</h2>
+      <p>The plan comes first. Then each direction shows the home page in a browser frame with its live 3D hero (the three buttons in the frame bar resize it to tablet and phone width), the same page on a phone, and the parts.</p>
+      <p>The drawn pictures stand where photographs will go. The logo and the photographs are generated after you pick, in that direction's style, once you approve the list and the prompts.</p>
+    </aside>
+  </div>
+</header>
+<nav class="jump" aria-label="Sections">
+  <ol>
+    <li><a href="#plan"><b>00</b> Plan</a></li>
+    <li><a href="#d1"><b>01</b> Urzeală <i style="background:var(--c-rose)"></i></a></li>
+    <li><a href="#d2"><b>02</b> Ogor <i style="background:var(--c-sun)"></i></a></li>
+    <li><a href="#d3"><b>03</b> Cianotipie <i style="background:var(--c-prussian)"></i></a></li>
+  </ol>
+</nav>
+<section class="plan" id="plan" aria-labelledby="plan-h">
+  <h2 class="plan-h" id="plan-h">Website plan</h2>
+  <p class="plan-lede">Nine pages and three legal pages, all in Romanian. About 120 photographs, four 3D pieces, one booking flow. The same plan holds whichever direction you pick.</p>
+  <ol class="plan-pages">
+    <li class="pg"><div class="pg-top"><span class="pg-n">01</span><h3 class="pg-name">Acasă</h3><span class="pg-slug">/</span></div><p>The 3D hero, a live strip with the time, sunset and season in Chișinău, six destinations, three signature tours, the year in four seasons, guest reviews, a gallery strip.</p><div class="pg-meta"><span><b>3D</b> hero piece</span><span><b>14</b> photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">02</span><h3 class="pg-name">Destinații</h3><span class="pg-slug">/destinatii/</span></div><p>24 places on a relief map of Moldova, with filters for wine, monasteries, fortresses, nature, villages and the city. Each place: its story, the facts, the distance from Chișinău, the best season, the tours that go there.</p><div class="pg-meta"><span><b>3D</b> relief map</span><span><b>32</b> photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">03</span><h3 class="pg-name">Tururi</h3><span class="pg-slug">/tururi/</span></div><p>12 tours, filtered by length, theme and season. Each tour has its own page: the day hour by hour, what is included, prices, departure dates, the route drawn on the map, booking.</p><div class="pg-meta"><span><b>3D</b> route on the map</span><span><b>16</b> photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">04</span><h3 class="pg-name">Drumul vinului</h3><span class="pg-slug">/vin/</span></div><p>The page scrolls down into a cellar. Cricova, Mileștii Mici, Purcari, Castel Mimi and four more wineries, the local grapes, National Wine Day, how a tasting goes.</p><div class="pg-meta"><span><b>3D</b> cellar descent</span><span><b>14</b> photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">05</span><h3 class="pg-name">Tradiții și gusturi</h3><span class="pg-slug">/traditii/</span></div><p>Carpets, the embroidered blouse, pottery. Twelve dishes. The calendar of holidays from Mărțișor to the winter carols. What UNESCO has listed.</p><div class="pg-meta"><span><b>18</b> photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">06</span><h3 class="pg-name">Galerie</h3><span class="pg-slug">/galerie/</span></div><p>Every photograph on the site and twelve more, filtered by theme and season, in a lightbox that works with keys and swipes.</p><div class="pg-meta"><span><b>12</b> more photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">07</span><h3 class="pg-name">Despre noi</h3><span class="pg-slug">/despre/</span></div><p>Lina's story, the guides, how a day with us runs, the vans, the numbers, what people ask before they book.</p><div class="pg-meta"><span><b>8</b> photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">08</span><h3 class="pg-name">Ghid practic</h3><span class="pg-slug">/ghid/</span></div><p>When to come, how to get here, money, language, what to pack, and twenty questions answered.</p><div class="pg-meta"><span><b>4</b> photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">09</span><h3 class="pg-name">Contact și rezervare</h3><span class="pg-slug">/contact/</span></div><p>The booking form (tour, date, guests, guide language, airport transfer), phone and messengers, and a confirmation screen.</p><div class="pg-meta"><span><b>2</b> photos</span></div></li>
+    <li class="pg"><div class="pg-top"><span class="pg-n">+3</span><h3 class="pg-name">Termeni, Confidențialitate, Cookie-uri</h3></div><p>Three legal pages and a cookie consent banner that remembers the choice.</p></li>
+  </ol>
+  <div class="plan-cols">
+    <div class="plan-col"><h3>3D, built in code</h3><ul>
+      <li>The hero piece of the direction you pick.</li>
+      <li>A relief map of Moldova from the real outline and heights, with 24 pins and routes drawn between stops.</li>
+      <li>A cellar descent: a limestone gallery with barrels and bottle niches, driven by the scroll.</li>
+      <li>Landmark models: Soroca fortress, the Orheiul Vechi bell tower on its cliff, a Cricova gallery, a bottle and glass.</li>
+      <li>three.js 0.187, loaded only when a canvas is on screen, pixel ratio capped at 2, a still picture under every canvas.</li>
+    </ul></div>
+    <div class="plan-col"><h3>Photographs and logo</h3><ul>
+      <li>About 120 photographs and one logo, generated with kie-ai. Nothing is generated before you approve the list and the exact prompts.</li>
+      <li>One photographic style for the whole set, set by the direction.</li>
+      <li>2K masters, exported at 480, 960 and 1600 px, lazy-loaded, sizes declared.</li>
+      <li>One custom-drawn icon set. No stock, no icon library.</li>
+    </ul></div>
+    <div class="plan-col"><h3>Stack</h3><ul>
+      <li>Static HTML, one folder per page, shared header and footer.</li>
+      <li>Tailwind CSS v4: the direction's tokens in one <code>@theme</code> block.</li>
+      <li>three.js as ES modules, hosted with the site.</li>
+      <li>Small plain JavaScript modules, no framework, view transitions between pages.</li>
+      <li>Responsive from 320 to 1920 px, keyboard and reduced-motion support.</li>
+    </ul></div>
+    <div class="plan-col"><h3>Order of work</h3><ol>
+      <li>You pick a direction.</li>
+      <li>Logo and first photo batch: scope and prompts for your approval.</li>
+      <li>Header, footer, tokens, components.</li>
+      <li>Acasă, and Destinații with the map.</li>
+      <li>Tururi and Drumul vinului.</li>
+      <li>The other five pages and the legal ones.</li>
+      <li>A pass at 320, 768, 1024 and 1440 px.</li>
+    </ol></div>
+    <div class="plan-col"><h3>Needed from you</h3><ul>
+      <li>Phone, e-mail and social links for the contact page.</li>
+      <li>Real photographs of Lina and the team, if there are any.</li>
+      <li>The domain.</li>
+    </ul></div>
+  </div>
+</section>
+<main>
+{{DIRECTIONS}}
+</main>
+<footer class="foot">
+  <h2>Sources</h2>
+  <ul>
+{{SOURCES}}
+  </ul>
+  <p>Fonts from Google Fonts, each checked for ă â î ș ț: Yeseva One and Epilogue, Anybody and Wix Madefor Text, Newsreader, IBM Plex Sans and Playwrite RO. three.js 0.187.0 from jsDelivr. Icons drawn for this board.</p>
+</footer>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

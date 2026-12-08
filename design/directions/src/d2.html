@@ -1,0 +1,1237 @@
+<style>
+/* ── canvas, faces, registered properties ─────────────────────────────── */
+.d2.dir{--dir-bg:var(--c-chalk);--dir-ink:var(--c-forest);--dir-ink-soft:var(--c-furrow);--dir-line:color-mix(in srgb,var(--c-forest) 20%,transparent);--dir-accent:var(--c-vine);--d2-disp:"Anybody","Arial Black",sans-serif;--d2-text:"Wix Madefor Text",system-ui,sans-serif;--d2-rk:9px;--d2-hs:3px;--d2-rel:linear;--d2-rel-ms:380ms}
+@property --d2-cl{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --d2-cr{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --d2-rw{syntax:"<length>";inherits:false;initial-value:3px}
+.d2 .dir-name{font-family:var(--d2-disp);font-weight:900;font-variation-settings:"wdth" 130;letter-spacing:-.01em}
+.d2 .site-screen,.d2 .phone-screen,.d2 .dir-specimen,.d2 .grp-body{font-family:var(--d2-text);color:var(--c-forest)}
+.d2 .defs{position:absolute;width:0;height:0;overflow:hidden}
+.d2 button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.d2 button:focus-visible{outline:2px dashed currentColor;outline-offset:-5px}
+.d2 button.hg:focus-visible,.d2 .tr:focus-visible{outline:2px dashed var(--c-forest);outline-offset:6px}
+
+/* ── parcel shapes: four-sided, one raked edge, surveyed corners ──────── */
+.d2 .lean-r,.d2 .hg-r::before{clip-path:polygon(0 0,100% 0,calc(100% - var(--d2-rk)) 100%,0 100%)}
+.d2 .lean-l,.d2 .hg-l::before{clip-path:polygon(var(--d2-rk) 0,100% 0,100% 100%,0 100%)}
+.d2 .lean-t,.d2 .hg-t::before{clip-path:polygon(0 var(--d2-rk),100% 0,100% 100%,0 100%)}
+.d2 .lean-u,.d2 .hg-u::before{clip-path:polygon(0 0,100% var(--d2-rk),100% 100%,0 100%)}
+.d2 .lean-p{clip-path:polygon(var(--d2-rk) 0,100% 0,calc(100% - var(--d2-rk)) 100%,0 100%)}
+/* the fallow inside of a parcel: chalk, 2 px in from the forest margin */
+.d2 .in-r,.d2 .in-t,.d2 .in-p{position:absolute;inset:0;background:var(--c-chalk)}
+.d2 .in-r{clip-path:polygon(2px 2px,calc(100% - 2.4px) 2px,calc(100% - var(--d2-rk) - 2.4px) calc(100% - 2px),2px calc(100% - 2px))}
+.d2 .in-t{clip-path:polygon(2px calc(var(--d2-rk) + 2px),calc(100% - 2px) 2.2px,calc(100% - 2px) calc(100% - 2px),2px calc(100% - 2px))}
+.d2 .in-p{clip-path:polygon(calc(var(--d2-rk) + 1.6px) 2px,calc(100% - 2.4px) 2px,calc(100% - var(--d2-rk) - 1.6px) calc(100% - 2px),2.4px calc(100% - 2px))}
+
+/* ── hedge shadow and soil give ───────────────────────────────────────── */
+.d2 .hg{position:relative;display:inline-flex;border:0;padding:0;background:none;color:inherit;text-align:left}
+.d2 button.hg{cursor:pointer}
+.d2 .hg::before{content:"";position:absolute;inset:0;background:var(--c-forest);transform:translate(var(--d2-hs),var(--d2-hs));transition:transform var(--d2-rel-ms) var(--d2-rel)}
+.d2 .hg>.fc{position:relative;flex:1;min-width:0;transition:transform var(--d2-rel-ms) var(--d2-rel)}
+.d2 button.hg:active:not(:has(.hg:active))::before,.d2 button.hg:active:not(:has(.hg:active))>.fc{transform:translate(2px,2px);transition:transform 70ms linear}
+.d2 .hg-4{--d2-hs:4px}
+
+/* ── rows: one hatch per crop, only ever in a band beside the lettering ─ */
+.d2 .band{position:absolute;left:0;right:0;bottom:0;height:12px;clip-path:inset(0 100% 0 0);transition:clip-path 260ms linear;pointer-events:none}
+.d2 .rw-wheat{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c-furrow) 60%,transparent) 0 1px,transparent 1px 4px)}
+.d2 .rw-furrow{background:repeating-linear-gradient(0deg,var(--c-furrow) 0 3px,color-mix(in srgb,var(--c-furrow) 58%,var(--c-forest)) 3px 6px)}
+.d2 .rw-sown{background:radial-gradient(circle,var(--c-furrow) 1.2px,transparent 1.7px) 2px 1px/9px 6px}
+.d2 .rw-stub{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c-furrow) 34%,transparent) 0 1px,transparent 1px 4px)}
+
+/* ── in crop: the vine layer every selectable parcel shares ───────────── */
+.d2 .cr{position:absolute;inset:0;z-index:-1;background:var(--c-chalk)}
+.d2 .cr::before,.d2 .cr::after{content:"";position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.d2 .cr::before{background:var(--c-stubble)}
+.d2 .cr::after{background-color:var(--c-vine);background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c-chalk) 62%,var(--c-vine)) 0 1.5px,transparent 1.5px 4px);background-size:100% 12px;background-position:left 0 bottom 5px;background-repeat:no-repeat}
+.d2 [aria-selected="true"] .cr::after,.d2 [aria-checked="true"] .cr::after,.d2 [aria-pressed="true"] .cr::after{clip-path:inset(0 0 0 0)}
+</style>
+
+<style>
+/* ── buttons: primary (sunflower), secondary (fallow), tertiary (field track) ── */
+.d2 .bt{font:700 16px/1 var(--d2-disp);font-variation-settings:"wdth" 110;white-space:nowrap;max-width:100%}
+.d2 .bt>.fc{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 32px 12px 22px;overflow:hidden}
+.d2 .bt-t{position:relative}
+.d2 .bt-sun>.fc{background:var(--c-sun);color:var(--c-forest)}
+.d2 .bt-fal>.fc{background:var(--c-forest);color:var(--c-forest)}
+.d2 .bt-sm{font-size:14px}
+.d2 .bt-sm>.fc{height:42px;padding:0 26px 12px 16px}
+.d2 .bt:hover .band,.d2 .bt:focus-visible .band{clip-path:inset(0 0 0 0)}
+.d2 .tr{position:relative;display:inline-flex;border:0;background:none;padding:6px 44px 14px 0;font:700 15px/1.25 var(--d2-text);color:var(--c-forest);cursor:pointer;text-align:left}
+.d2 .tr-t{position:relative;display:inline-block}
+.d2 .tr-t::after,.d2 .tr-run{background:repeating-linear-gradient(90deg,var(--c-forest) 0 7px,transparent 7px 11px) 0 0/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--c-forest) 0 7px,transparent 7px 11px) 5px 4px/100% 2px no-repeat}
+.d2 .tr-t::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:6px}
+.d2 .tr-run{position:absolute;left:100%;bottom:-10px;width:24px;height:6px;clip-path:inset(-6px 100% -6px 0);transition:clip-path 90ms linear}
+.d2 .tr-run::after{content:"";position:absolute;left:100%;top:-4px;width:10px;height:14px;background:var(--c-forest);clip-path:polygon(0 0,100% 50%,0 100%)}
+.d2 .tr:hover .tr-run,.d2 .tr:focus-visible .tr-run{clip-path:inset(-6px -12px -6px 0)}
+.d2 .tr:active .tr-t{transform:translateY(2px)}
+
+/* ── selectable parcels in a row: season switch, filter, radios ───────── */
+.d2 .cps{display:flex;flex-wrap:wrap;row-gap:3px;padding-left:6px}
+.d2 .cp{position:relative;isolation:isolate;border:0;background:none;height:46px;padding:0 20px 16px;margin-left:-6px;font:650 15px/1 var(--d2-text);color:var(--c-forest);cursor:pointer;white-space:nowrap}
+.d2 .cp .cr{background:linear-gradient(var(--c-forest),var(--c-forest)) left bottom/100% 2px no-repeat,var(--c-chalk)}
+.d2 .cp[aria-selected="true"],.d2 .cp[aria-checked="true"]{color:var(--c-chalk)}
+.d2 .cp:active,.d2 .nl:active{transform:translateY(2px)}
+
+/* ── site: the first row of fields ────────────────────────────────────── */
+.d2 .site-screen{background:var(--c-chalk)}
+.d2 .sn{display:flex;align-items:stretch;height:68px;padding-left:28px;background:var(--c-chalk);color:var(--c-forest);font-family:var(--d2-text)}
+.d2 .lk{display:flex;align-items:center;gap:11px;margin-right:auto;padding-right:20px;white-space:nowrap}
+.d2 .lk-sun{width:22px;height:22px;border-radius:50%;background:var(--c-sun);box-shadow:3px 3px 0 var(--c-forest);flex:none}
+.d2 .lk-t{font:900 17px/1 var(--d2-disp);font-variation-settings:"wdth" 150;letter-spacing:.01em}
+.d2 .sn-links{display:flex;padding-left:6px}
+.d2 .nl{position:relative;isolation:isolate;border:0;background:none;padding:0 19px 16px;margin-left:-6px;font:650 15px/1 var(--d2-text);color:var(--c-forest);cursor:pointer;white-space:nowrap}
+.d2 .nl .cr{background:linear-gradient(var(--c-forest),var(--c-forest)) left bottom/100% 2px no-repeat,var(--c-chalk)}
+.d2 .nl[aria-selected="true"]{color:var(--c-chalk)}
+.d2 .sn>.bt{align-self:center;margin:0 22px 0 20px}
+.d2 .mb{display:none;align-items:center;justify-content:center;width:56px;margin-right:10px;border:0;background:none;color:var(--c-forest);cursor:pointer}
+.d2 .mb-ic{display:grid;gap:5px;transform:rotate(-12deg)}
+.d2 .mb-ic i{display:block;width:24px;height:3px;background:currentColor}
+.d2 .mb[aria-expanded="true"] .mb-ic i:nth-child(2){transform:translateX(6px)}
+
+/* ── site: hero ───────────────────────────────────────────────────────── */
+.d2 .hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:36px;padding:30px 28px 40px 44px;align-items:start}
+.d2 .hero-t,.d2 .hero-s{min-width:0}
+.d2 .eb{margin:16px 0 16px;font:700 13px/1.4 var(--d2-text);letter-spacing:.12em;text-transform:uppercase;color:var(--c-furrow)}
+.d2 .hl{margin:0;font:900 clamp(40px,6.4cqw,92px)/.92 var(--d2-disp);font-variation-settings:"wdth" 130;letter-spacing:-.015em;text-wrap:balance}
+.d2 .ld{margin:20px 0 0;max-width:46ch;font:400 17px/1.55 var(--d2-text);color:color-mix(in srgb,var(--c-forest) 80%,transparent)}
+.d2 .hero-b{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:26px}
+.d2 .fa-row{display:flex;flex-wrap:wrap;row-gap:3px;margin-top:28px;padding-left:6px}
+.d2 .fa{display:inline-flex;align-items:baseline;gap:7px;height:50px;padding:13px 22px 0;margin-left:-6px;font:600 14px/1 var(--d2-text);white-space:nowrap}
+.d2 .fa b{font:900 24px/1 var(--d2-disp);font-variation-settings:"wdth" 150}
+.d2 .fa-sun{background:var(--c-sun)}
+.d2 .fa-spr{background:var(--c-sprout)}
+.d2 .fa-stb{background:var(--c-stubble)}
+.d2 .live{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:22px 0 0;font:500 14px/1.6 var(--d2-text);color:var(--c-furrow)}
+.d2 .live b{font:800 15px/1 var(--d2-disp);font-variation-settings:"wdth" 130;color:var(--c-forest)}
+.d2 .live-sun{width:12px;height:12px;border-radius:50%;background:var(--c-sun);box-shadow:2px 2px 0 var(--c-forest);margin-right:4px;flex:none}
+.d2 .s3{height:474px;--d2-rk:12px;background:var(--c-chalk)}
+.d2 .s3-fallback{position:absolute;inset:0;overflow:hidden;perspective:620px;perspective-origin:50% 8%}
+.d2 .land2d{position:absolute;left:-32%;bottom:-4%;width:164%;height:auto;aspect-ratio:1;transform-origin:50% 100%;transform:rotateX(54deg)}
+.d2 .ss-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:10px}
+@container (max-width:900px){
+  .d2 .site-screen .sn-links{display:none}
+  .d2 .site-screen .mb{display:inline-flex}
+  .d2 .site-screen .sn>.bt{margin-right:4px}
+  .d2 .hero{gap:24px;padding:24px 22px 34px 28px}
+}
+@container (max-width:760px){
+  .d2 .site-screen .sn{padding-left:20px}
+  .d2 .site-screen .sn>.bt{display:none}
+  .d2 .hero{grid-template-columns:minmax(0,1fr);padding:10px 20px 30px}
+  .d2 .s3{height:clamp(280px,62cqw,420px)}
+  .d2 .ld{font-size:16px}
+}
+@container (max-width:420px){
+  .d2 .hl{font-variation-settings:"wdth" 104}
+  .d2 .site-screen .lk-t{font-size:15px}
+  .d2 .hero .cp{padding-inline:14px}
+}
+</style>
+
+<style>
+/* ── „Unde mergem”: destination parcels with an aerial tile ────────────── */
+.d2 .um{padding:22px 28px 46px 44px}
+.d2 .um-h{margin:0 0 20px;font:900 clamp(28px,3.6cqw,40px)/1 var(--d2-disp);font-variation-settings:"wdth" 130;letter-spacing:-.01em}
+.d2 .um-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-bottom:26px}
+.d2 .dc{position:relative;display:flex;flex-direction:column;width:100%;min-width:0;border:0;padding:0;background:color-mix(in srgb,var(--c-stubble) 46%,var(--c-chalk));color:var(--c-forest);text-align:left;cursor:pointer;--d2-rk:11px;transition:transform var(--d2-rel-ms) var(--d2-rel)}
+.d2 .dc:active,.d2 .ph-tour:active{transform:translateY(2px);transition:transform 70ms linear}
+.d2 .dc-pic{position:relative;display:block;overflow:hidden}
+.d2 .dc-pic canvas{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.d2 .cloud{position:absolute;top:-20%;left:0;width:70%;height:140%;background:radial-gradient(closest-side,var(--c-forest),transparent);opacity:.14;transform:translateX(-110%);pointer-events:none}
+.d2 .dc:hover .cloud{animation:d2-cloud 2.4s linear 1}
+@keyframes d2-cloud{from{transform:translateX(-110%)}to{transform:translateX(160%)}}
+.d2 .dc-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 20px 22px}
+.d2 .dc-n{font:800 24px/1.05 var(--d2-disp);font-variation-settings:"wdth" 120}
+.d2 .dc-km{font:600 14px/1.3 var(--d2-text);color:var(--c-furrow)}
+.d2 .dc-l{margin:4px 0 10px;font:400 15px/1.5 var(--d2-text)}
+.d2 .tag{display:inline-flex;align-items:center;height:28px;padding:0 15px;font:700 13px/1 var(--d2-text);letter-spacing:.02em;white-space:nowrap;color:var(--c-forest);--d2-rk:6px}
+.d2 .tag-stb{background:var(--c-stubble)}
+.d2 .tag-wht{background:var(--c-wheat)}
+.d2 .tag-sun{background:var(--c-sun)}
+.d2 .tag-vin{background:var(--c-vine);color:var(--c-chalk)}
+.d2 .tag-frs{background:var(--c-forest);color:var(--c-chalk)}
+.d2 .tag-pop{background:var(--c-poppy);color:var(--c-chalk);font-size:15px}
+@container (max-width:760px){
+  .d2 .um{padding:10px 20px 36px}
+  .d2 .um-g{grid-template-columns:minmax(0,1fr)}
+  .d2 .um .dc-pic canvas{aspect-ratio:16/9}
+}
+@media (prefers-reduced-motion:reduce){
+  .d2 .dc:hover .cloud{animation:none}
+  .d2 .band,.d2 .tr-run{transition:none}
+}
+
+/* ── phone ─────────────────────────────────────────────────────────────── */
+.d2 .phone-screen{background:var(--c-chalk)}
+.d2 .phone-status{color:var(--c-forest)}
+.d2 .ph{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding-top:52px}
+.d2 .rv{clip-path:inset(-8px calc(var(--d2-cr)*1.1 - 8px) -8px calc(var(--d2-cl)*1.1 - 8px))}
+.d2 .ph-top{position:relative;z-index:25;flex:none;display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 4px 0 16px}
+.d2 .ph-top .lk-t{font-size:15px}
+.d2 .ph-top .mb{display:inline-flex;width:50px;height:44px;margin:0}
+.d2 .ph-hero{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:0 16px 5px}
+.d2 .ph-eb{margin:0 0 5px;font:600 13px/18px var(--d2-text);color:var(--c-furrow)}
+.d2 .ph-hl{margin:0;font:900 clamp(28px,10.6cqw,38px)/.95 var(--d2-disp);font-variation-settings:"wdth" 112;letter-spacing:-.015em}
+.d2 .ph-pic{position:relative;display:block;flex:1 1 0;min-height:30px;margin:9px -16px 8px;overflow:hidden;--d2-rk:8px}
+.d2 .ph-pic canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.d2 .ph-live{margin:0 0 8px;font-size:13px;line-height:18px}
+.d2 .ph-cta{align-self:flex-start;font-size:15px}
+.d2 .ph-cta>.fc{height:44px;padding:0 28px 0 18px}
+.d2 .ph-w{flex:none;display:flex;margin:0 12px}
+.d2 .ph-w>button{flex:1;min-width:0}
+.d2 .ph-dc{--d2-rk:7px}
+.d2 .ph-dc .dc-pic canvas{aspect-ratio:auto;height:54px}
+.d2 .sv{position:absolute;left:0;bottom:0;padding:4px 10px 4px 12px;background:var(--c-chalk);color:var(--c-forest);font:600 13px/1.25 var(--d2-text)}
+.d2 .ph-dc .dc-b{gap:3px;padding:9px 12px 10px}
+.d2 .ph-dc .dc-n{font-size:18px}
+.d2 .ph-dc .dc-l{margin:0;font-size:13px;line-height:18px}
+.d2 .ph-tour{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px 10px 12px;border:0;background:var(--c-wheat);color:var(--c-forest);text-align:left;cursor:pointer;font-family:var(--d2-text);transition:transform var(--d2-rel-ms) var(--d2-rel)}
+.d2 .ph-tour-a{display:grid;gap:6px;justify-items:start;padding-left:0}
+.d2 .ph-tour-n{font:800 16px/1 var(--d2-disp);font-variation-settings:"wdth" 108}
+.d2 .ph-price{display:grid;justify-items:end;gap:3px;font:600 13px/1 var(--d2-text);white-space:nowrap}
+.d2 .ph-price b{font:900 24px/1 var(--d2-disp);font-variation-settings:"wdth" 135;font-variant-numeric:tabular-nums}
+.d2 .ph-deps{flex:none;display:grid;gap:3px;margin:0 12px}
+.d2 .pd{display:grid;grid-template-columns:62px minmax(0,1fr);min-height:46px;background:color-mix(in srgb,var(--c-stubble) 46%,var(--c-chalk));--d2-rk:6px}
+.d2 .pd-d{display:grid;align-content:center;gap:2px;padding:0 6px 0 10px;background:var(--c-forest);color:var(--c-chalk);font:700 13px/1.15 var(--d2-text)}
+.d2 .pd-b{display:grid;align-content:center;gap:1px;padding:6px 14px 6px 10px;font:400 13px/17px var(--d2-text)}
+.d2 .pd-b b{font-weight:750}
+.d2 .pd-b .lo{color:var(--c-poppy);font-weight:750}
+.d2 .ph-bar{flex:none;display:flex;align-items:center;gap:12px;height:64px;padding:0 14px 2px 12px;background:var(--c-forest)}
+.d2 .ph-bar .bt{font-size:15px}
+.d2 .ph-bar .bt>.fc{height:42px;padding:0 24px 0 14px}
+.d2 .ph-bar .hg::before{display:none}
+.d2 .ph-bar .bt-chk>.fc{background:var(--c-chalk);color:var(--c-forest)}
+.d2 .ph-bar .bt-sun{flex:1}
+.d2 .ph-bar button:focus-visible{outline-color:var(--c-chalk)}
+.d2 .ph-cloud{position:absolute;z-index:5;top:10%;left:0;width:85%;height:56%;background:radial-gradient(closest-side,var(--c-forest),transparent);opacity:.14;transform:translateX(-125%);pointer-events:none}
+/* the menu: the fields are ploughed in, one band a link */
+.d2 .mn{display:none}
+.d2 .mn[data-open="true"]{display:flex;flex-direction:column}
+.d2 .mn-phone{position:absolute;inset:98px 0 0;z-index:20}
+.d2 .mn-b{flex:1;display:flex;align-items:flex-end;border:0;border-bottom:3px solid var(--c-chalk);padding:0 20px 14px;background:var(--c-stubble);color:var(--c-forest);font:800 24px/1 var(--d2-disp);font-variation-settings:"wdth" 120;text-align:left;cursor:pointer;clip-path:inset(0 var(--d2-cr) 0 var(--d2-cl))}
+.d2 .mn-b:nth-child(2),.d2 .mn-b:nth-child(6){background:var(--c-sprout)}
+.d2 .mn-b:nth-child(3){background:var(--c-wheat)}
+.d2 .mn-b:nth-child(4){background:var(--c-vine);color:var(--c-chalk)}
+.d2 .mn-b:nth-child(7){background:var(--c-sun);border-bottom:0}
+.d2 .mn-site .mn-b{flex:none;height:54px;align-items:center;padding-bottom:0;font-size:19px}
+@container (min-width:901px){.d2 .mn-site[data-open="true"]{display:none}}
+</style>
+
+<style>
+/* ── specimen ──────────────────────────────────────────────────────────── */
+.d2 .sp{display:grid;gap:38px;container-type:inline-size}
+.d2 .sp-lk{display:flex;align-items:center;gap:.32em;font:900 clamp(22px,8cqw,64px)/1 var(--d2-disp);font-variation-settings:"wdth" 150;white-space:nowrap}
+.d2 .sp-sun{width:.86em;height:.86em;border-radius:50%;background:var(--c-sun);box-shadow:.1em .1em 0 var(--c-forest);flex:none}
+.d2 .sp-note{margin:16px 0 0;font:500 14px/1.5 var(--d2-text);color:var(--c-furrow);max-width:52ch}
+.d2 .sp-type{display:grid;gap:12px;padding-top:26px;border-top:2px solid var(--c-forest)}
+.d2 .sp-h{margin:0;font:900 clamp(30px,6.2cqw,52px)/.98 var(--d2-disp);font-variation-settings:"wdth" 130;letter-spacing:-.012em;text-wrap:balance}
+.d2 .sp-s{margin:0;font:700 clamp(18px,3cqw,23px)/1.2 var(--d2-disp);font-variation-settings:"wdth" 108}
+.d2 .sp-p{margin:0;max-width:58ch;font:400 17px/1.6 var(--d2-text)}
+.d2 .sp-l{margin:4px 0 0;font:700 13px/1.4 var(--d2-text);letter-spacing:.12em;text-transform:uppercase;color:var(--c-furrow)}
+.d2 .sp-photo{display:grid;gap:12px}
+.d2 .qt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:3px;aspect-ratio:16/10;max-width:660px}
+.d2 .qt>span{position:relative;display:block;overflow:hidden;--d2-rk:10px}
+.d2 .qt-a{grid-row:1/3}
+.d2 .qt canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+
+/* ── buttons group ─────────────────────────────────────────────────────── */
+.d2 .hold{display:inline-grid;gap:10px;justify-items:start}
+.d2 .hint{font:600 13px/1 var(--d2-text);letter-spacing:.04em;color:var(--c-furrow)}
+.d2 .bt-pop>.fc{background:var(--c-poppy);color:var(--c-chalk);padding-bottom:0}
+.d2 .pl{position:absolute;left:0;right:0;height:calc(100%/6 + .6px);background:var(--c-furrow);clip-path:inset(0 100% 0 0)}
+.d2 .snd{width:min(100%,340px);container-type:inline-size}
+.d2 .bt-send{width:100%}
+.d2 .bt-send>.fc{justify-content:flex-start;gap:8px;padding:0 20px 12px 20px}
+.d2 .gw,.d2 .st{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.d2 .gw{background-color:var(--c-sprout);background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c-forest) 40%,transparent) 0 var(--d2-rw),transparent var(--d2-rw) 4px);background-size:100% 12px;background-position:left bottom;background-repeat:no-repeat}
+.d2 .st{background:var(--c-stubble)}
+.d2 .bale{display:block;width:20px;height:20px;flex:none}
+.d2 .st .bale{position:absolute;top:13px;right:16px}
+.d2 .st .bale:nth-child(2){right:40px}
+.d2 .st .bale:nth-child(3){right:64px}
+.d2 .bt-ok{position:relative;display:none;font-size:19px}
+.d2 .bt-send[data-state="load"] .gw,.d2 .bt-send[data-state="done"] .gw,.d2 .bt-send[data-state="done"] .st{clip-path:inset(0 0 0 0)}
+.d2 .bt-send[data-state="done"] .bt-ok{display:block}
+.d2 .bt-send[data-state="load"] .band,.d2 .bt-send[data-state="done"] .band{display:none}
+@container (max-width:330px){.d2 .st .bale:nth-child(3){display:none}}
+.d2 .bt-off{cursor:not-allowed}
+.d2 .bt-off::before{display:none}
+.d2 .bt-off>.fc{background:color-mix(in srgb,var(--c-stubble) 60%,var(--c-chalk));color:var(--c-furrow)}
+.d2 .bt-off .band{clip-path:none}
+.d2 .tgs{display:flex;gap:14px}
+.d2 .tg{color:var(--c-forest)}
+.d2 .tg[aria-pressed="true"]{color:var(--c-chalk)}
+.d2 .tg>.fc{display:grid;place-items:center;width:48px;height:48px;padding-right:6px;background:var(--c-forest);isolation:isolate;font-size:22px}
+.d2 .tg .cr::after{background-image:none}
+.d2 .sw-row{display:inline-flex;align-items:center;gap:14px;font:600 16px/1.25 var(--d2-text)}
+.d2 .sw{position:relative;flex:none;width:64px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+.d2 .sw-f{position:absolute;inset:0;background:var(--c-forest);--d2-rk:6px}
+.d2 .sw-a{position:absolute;inset:2px 50% 2px 2px;background:var(--c-chalk)}
+.d2 .sw-b{position:absolute;inset:2px 2px 2px 50%;background:var(--c-vine)}
+.d2 .sw-bale{position:absolute;left:5px;top:5px}
+.d2 .sw[aria-checked="true"] .sw-bale{transform:translateX(32px) rotate(183deg)}
+.d2 .sw:focus-visible,.d2 .ck:focus-visible{outline:2px dashed var(--c-forest);outline-offset:4px}
+.d2 .tags{display:flex;flex-wrap:wrap;gap:3px 0;padding-left:3px;max-width:420px}
+.d2 .tags .tag{margin-left:-3px}
+</style>
+
+<style>
+/* ── cards group ───────────────────────────────────────────────────────── */
+.d2 .sp-lock{min-width:0}
+.d2 .dcw{width:min(100%,340px)}
+.d2 .tcw{width:min(100%,690px);container-type:inline-size}
+.d2 .tc{display:flex;width:100%;--d2-rk:11px}
+.d2 .tc>.fc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);background:var(--c-forest)}
+.d2 .tc-pic{position:relative;display:block;min-height:250px;margin:2px 0 2px 2px;overflow:hidden}
+.d2 .tc-pic canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.d2 .tc-b{position:relative;display:grid;align-content:start;gap:16px;padding:26px 34px 26px 26px}
+.d2 .tc-n{margin:0;font:800 22px/1.14 var(--d2-disp);font-variation-settings:"wdth" 112}
+.d2 .tc-inc{margin:0;font:400 15px/1.5 var(--d2-text);color:var(--c-furrow)}
+.d2 .tc-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 18px;margin-top:4px}
+.d2 .tc-p{display:grid;gap:4px;margin:0;font:600 14px/1 var(--d2-text);color:var(--c-furrow)}
+.d2 .tc-p b{font:900 44px/.95 var(--d2-disp);font-variation-settings:"wdth" 150;color:var(--c-forest);white-space:nowrap}
+@container (max-width:520px){
+  .d2 .tc>.fc{grid-template-columns:minmax(0,1fr)}
+  .d2 .tc-pic{min-height:0;aspect-ratio:16/9;margin:2px 2.6px 0 2px}
+  .d2 .tc-b{padding:20px 22px 26px 20px}
+}
+.d2 .rev{display:flex;width:min(100%,430px);--d2-rk:12px}
+.d2 .rev>.fc{margin:0;padding:40px 28px 26px;background:var(--c-wheat);color:var(--c-forest)}
+.d2 .rev-q{margin:0 0 22px;font:500 19px/1.5 var(--d2-text)}
+.d2 .rev-s{display:flex;align-items:center;gap:13px;font:500 14px/1.4 var(--d2-text)}
+.d2 .rev-s b{font-weight:750}
+.d2 .tree{width:16px;height:16px;border-radius:50%;background:var(--c-vine);box-shadow:3px 3px 0 var(--c-forest);flex:none}
+.d2 .stat{display:grid;gap:3px;width:min(100%,330px);container-type:inline-size}
+.d2 .stat-top{display:flex;align-items:baseline;gap:10px;margin:0;padding:34px 30px 18px 24px;background:var(--c-sun);--d2-rk:12px}
+.d2 .stat-n{font:900 clamp(52px,24cqw,76px)/.9 var(--d2-disp);font-variation-settings:"wdth" 150;font-variant-numeric:tabular-nums}
+.d2 .stat-u{font:800 28px/1 var(--d2-disp);font-variation-settings:"wdth" 130}
+.d2 .stat-l{margin:0;padding:12px 28px 13px 24px;background:var(--c-stubble);font:600 15px/1.3 var(--d2-text)}
+.d2 .deps{display:grid;gap:3px;width:min(100%,640px);container-type:inline-size}
+.d2 .dp{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr) auto;align-items:center;gap:0 18px;min-height:68px;border:0;padding:0 28px 12px 0;background:color-mix(in srgb,var(--c-stubble) 46%,var(--c-chalk));color:var(--c-forest);text-align:left;cursor:pointer;font-family:var(--d2-text);--d2-rk:8px;transition:transform var(--d2-rel-ms) var(--d2-rel)}
+.d2 .dp:active{transform:translateY(2px);transition:transform 70ms linear}
+.d2 .dp-d{align-self:stretch;display:grid;align-content:center;gap:4px;margin-bottom:-12px;padding:0 12px 0 16px;background:var(--c-forest);color:var(--c-chalk);font:500 14px/1.1 var(--d2-text)}
+.d2 .dp-d b{font:800 15px/1.1 var(--d2-disp);font-variation-settings:"wdth" 108}
+.d2 .dp-t{padding-top:10px;font:700 16px/1.25 var(--d2-text)}
+.d2 .dp .tag{margin-top:10px}
+.d2 .dp .band{left:124px;transition-duration:420ms}
+.d2 .dp:hover .band,.d2 .dp:focus-visible .band{clip-path:inset(0 0 0 0)}
+@container (max-width:480px){
+  .d2 .dp{grid-template-columns:108px minmax(0,1fr);padding-right:18px}
+  .d2 .dp-d{grid-row:1/3}
+  .d2 .dp .tag{grid-column:2;justify-self:start;margin:6px 0 8px}
+  .d2 .dp .band{left:108px}
+}
+
+/* ── navigation group ──────────────────────────────────────────────────── */
+.d2 .navcell{width:100%}
+.d2 .nav-scroll{min-width:0;max-width:100%;overflow-x:auto;padding-bottom:6px}
+.d2 .sn-solo{width:880px;padding-left:4px}
+</style>
+
+<style>
+/* ── booking form: every field a seed row ──────────────────────────────── */
+.d2 .fm{display:grid;gap:24px;width:min(100%,520px)}
+.d2 .fm-h{margin:0;font:800 28px/1.05 var(--d2-disp);font-variation-settings:"wdth" 120}
+.d2 .fd{position:relative;display:grid;gap:6px;min-width:0}
+.d2 .lb{font:700 13px/1.3 var(--d2-text);letter-spacing:.1em;text-transform:uppercase;color:var(--c-furrow)}
+.d2 .fd input,.d2 .sl{width:100%;min-height:40px;border:0;border-radius:0;padding:4px 34px 4px 0;background:none;font:500 17px/1.3 var(--d2-text);color:var(--c-forest);outline:0;text-align:left}
+.d2 .sl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:2px;cursor:pointer}
+.d2 .sl-ch{font-size:20px}
+.d2 .sl[aria-expanded="true"] .sl-ch{transform:rotate(180deg)}
+.d2 .fd-line{position:relative;display:block;height:4px;margin-top:-4px;background:linear-gradient(var(--c-forest),var(--c-forest)) left bottom/100% 2px no-repeat}
+.d2 .fd-line::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--c-sun),var(--c-sun)) left top/100% 3px no-repeat,var(--c-forest);clip-path:inset(0 100% 0 0);transition:clip-path 180ms linear}
+.d2 .fd:focus-within .fd-line::after{clip-path:inset(0 0 0 0)}
+.d2 .fd[data-err="true"] .fd-line{background:linear-gradient(var(--c-poppy),var(--c-poppy)) left bottom/100% 2px no-repeat}
+.d2 .fd-msg{display:none;margin:2px 0 0;font:600 14px/1.3 var(--d2-text);color:var(--c-poppy)}
+.d2 .fd[data-err="true"] .fd-msg{display:block}
+.d2 .fd-ok{position:absolute;right:2px;bottom:3px;width:24px;height:24px;transform-origin:50% 100%;transform:scale(0);pointer-events:none}
+.d2 .fd[data-ok="true"] .fd-ok{transform:none}
+.d2 .fd[data-err="true"] .fd-ok{transform:scale(0)}
+.d2 .sl-list{display:none;gap:3px;margin-top:10px}
+.d2 .sl-list[data-open="true"]{display:grid}
+.d2 .so{position:relative;isolation:isolate;border:0;background:none;padding:12px 26px 20px 14px;font:600 15px/1.3 var(--d2-text);color:var(--c-forest);text-align:left;cursor:pointer}
+.d2 .so .cr{background:color-mix(in srgb,var(--c-stubble) 46%,var(--c-chalk))}
+.d2 .so[aria-checked="true"]{color:var(--c-chalk)}
+.d2 .so:active{transform:translateY(2px)}
+.d2 .stp{display:flex;align-items:center;gap:16px;padding-top:4px}
+.d2 .key>.fc{display:grid;place-items:center;width:44px;height:44px;padding-right:5px;background:var(--c-stubble);color:var(--c-forest);font-size:20px}
+.d2 .stp-n{min-width:2.2ch;text-align:center;font:900 34px/1 var(--d2-disp);font-variation-settings:"wdth" 150;font-variant-numeric:tabular-nums}
+.d2 .lang{padding-top:4px}
+.d2 .ckr{display:flex;align-items:center;gap:14px;font:500 17px/1.3 var(--d2-text)}
+.d2 .ckr label{cursor:pointer}
+.d2 .ck{position:relative;flex:none;width:32px;height:32px;border:0;padding:0;background:none;color:var(--c-chalk);cursor:pointer}
+.d2 .ck-f{position:absolute;inset:0;display:grid;place-items:center;padding-right:3px;background:var(--c-forest);isolation:isolate;--d2-rk:5px}
+.d2 .ck .cr::after{background-image:none}
+.d2 .ck-seed{position:absolute;inset:5px 8px 5px 5px;opacity:0}
+.d2 .ck-ok{font-size:19px;opacity:0}
+.d2 .ck[aria-pressed="true"] .ck-ok{opacity:1}
+
+/* ── itinerary and numbers ─────────────────────────────────────────────── */
+.d2 .itw{width:min(100%,520px)}
+.d2 .it{position:relative;display:grid;list-style:none;margin:0;padding:0}
+.d2 .it::before{content:"";position:absolute;left:8px;top:4px;bottom:10px;width:6px;background:repeating-linear-gradient(0deg,var(--c-forest) 0 7px,transparent 7px 11px) 0 0/2px 100% no-repeat,repeating-linear-gradient(0deg,var(--c-forest) 0 7px,transparent 7px 11px) 4px 5px/2px 100% no-repeat}
+.d2 .it li{position:relative;display:grid;grid-template-columns:54px 66px minmax(0,1fr);align-items:start;min-height:58px;padding-bottom:14px;font:400 16px/1.45 var(--d2-text)}
+.d2 .post{display:block;width:14px;height:30px;margin-left:30px}
+.d2 .it-t{padding-top:3px;font:800 17px/1.3 var(--d2-disp);font-variation-settings:"wdth" 112;font-variant-numeric:tabular-nums}
+.d2 .it-x{padding-top:3px}
+.d2 .it li[data-now="true"] .it-x{font-weight:750}
+.d2 .it-van{position:absolute;left:0;top:0;width:22px;height:30px}
+.d2 .seats{display:grid;gap:14px;width:min(100%,300px)}
+.d2 .se{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;height:88px;--d2-rk:8px}
+.d2 .se i{position:relative;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c-furrow) 46%,transparent) 0 1px,transparent 1px 4px),var(--c-wheat)}
+.d2 .se .cut{background:var(--c-stubble)}
+.d2 .se .cut::after{content:"";position:absolute;left:50%;top:22%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--c-wheat);box-shadow:inset 0 0 0 1.5px var(--c-forest)}
+.d2 .se .cut:nth-child(2n)::after{top:58%}
+.d2 .se .cut:nth-child(3n)::after{top:40%}
+.d2 .se-l{margin:0;font:500 16px/1.3 var(--d2-text)}
+.d2 .se-l b{font:900 22px/1 var(--d2-disp);font-variation-settings:"wdth" 150;margin-right:4px}
+.d2 .pr{display:grid;gap:14px;justify-items:start;width:min(100%,300px)}
+.d2 .pr-n{margin:0;font:900 56px/.9 var(--d2-disp);font-variation-settings:"wdth" 150;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d2 .pr-l{margin:0;font:500 15px/1.4 var(--d2-text);color:var(--c-furrow)}
+</style>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="d2-seed" viewBox="0 0 24 24"><path d="M12 22V10" style="fill:none;stroke:var(--c-vine);stroke-width:2;stroke-linecap:round"/><path d="M12 12C12 7 8.5 4.5 4 5c0 5 3 7.5 8 7z" style="fill:var(--c-vine)"/><path d="M12 15c0-4.5 3-7 8-6.5 0 4.5-3 7-8 6.5z" style="fill:var(--c-sprout)"/></symbol>
+  <symbol id="d2-post" viewBox="0 0 14 30"><path d="M2 29V7a5 5 0 0 1 10 0v22z" style="fill:var(--c-chalk);stroke:var(--c-forest);stroke-width:1.6;stroke-linejoin:round"/><path d="M2 11V7a5 5 0 0 1 10 0v4z" style="fill:var(--c-poppy);stroke:var(--c-forest);stroke-width:1.6;stroke-linejoin:round"/></symbol>
+  <symbol id="d2-van" viewBox="0 0 22 30"><rect x="3" y="1" width="16" height="28" rx="4" style="fill:var(--c-forest)"/><rect x="5.5" y="19.5" width="11" height="5" rx="1.5" style="fill:var(--c-chalk)"/><rect x="6" y="5" width="10" height="2" rx="1" style="fill:var(--c-chalk)"/></symbol>
+  <symbol id="d2-bale" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" style="fill:var(--c-wheat);stroke:var(--c-forest);stroke-width:1.6"/><path d="M12 12a1.5 1.5 0 0 1 3 0a3 3 0 0 1-6 0a4.5 4.5 0 0 1 9 0a6 6 0 0 1-12 0" style="fill:none;stroke:var(--c-forest);stroke-width:1.5;stroke-linecap:round"/></symbol>
+</svg>
+
+<header class="dir-head">
+  <span class="dir-num">02</span>
+  <h2 class="dir-name" id="d2-name">Ogor</h2>
+  <p class="dir-thesis">Moldova seen from above: a quilt of long narrow strip fields, each one ploughed, sown, grown and harvested in straight machine passes while cloud shadows drift across. Every block of the site is a parcel with one raked edge, and every change of state is a pass of the machine or a turn of the farm year.</p>
+  <p class="dir-facts">Anybody wide and black, Wix Madefor Text · four-sided parcels with one raked edge, 3 px chalk margins, flat hedge shadows · linear machine passes, boustrophedon reveals, seed-drill counts</p>
+</header>
+<div class="dir-pal"></div>
+<div class="dir-tokens"></div>
+<div class="dir-stage">
+  <div class="site">
+    <div class="site-screen">
+      <div class="sn" data-nav="site">
+        <span class="lk"><i class="lk-sun"></i><span class="lk-t">LINA’S TOUR</span></span>
+        <div class="sn-links" role="tablist" aria-label="Meniu principal">
+          <button class="nl lean-p" type="button"><i class="cr"></i>Destinații</button>
+          <button class="nl lean-p" type="button"><i class="cr"></i>Tururi</button>
+          <button class="nl lean-p" type="button"><i class="cr"></i>Drumul vinului</button>
+          <button class="nl lean-p" type="button"><i class="cr"></i>Tradiții</button>
+          <button class="nl lean-p" type="button"><i class="cr"></i>Galerie</button>
+          <button class="nl lean-p" type="button"><i class="cr"></i>Despre noi</button>
+        </div>
+        <button class="bt bt-sun bt-sm hg hg-r" type="button"><span class="fc lean-r"><span class="bt-t">Rezervă un tur</span><i class="band rw-wheat"></i></span></button>
+        <button class="mb" type="button" aria-label="Meniu" aria-expanded="false"><span class="mb-ic"><i></i><i></i><i></i></span></button>
+      </div>
+      <div class="mn mn-site" data-open="false"></div>
+      <div class="hero">
+        <div class="hero-t">
+          <p class="eb">Tururi ghidate · Republica Moldova</p>
+          <h3 class="hl">Moldova, brazdă cu brazdă.</h3>
+          <p class="ld">Crame săpate în calcar, mănăstiri în stâncă, sate cu porți deschise. Te luăm din Chișinău dimineața și te aducem înapoi seara, cu povești de dus acasă.</p>
+          <div class="hero-b">
+            <button class="bt bt-sun hg hg-r" type="button"><span class="fc lean-r"><span class="bt-t">Vezi tururile</span><i class="band rw-wheat"></i></span></button>
+            <button class="bt bt-fal hg hg-r" type="button"><span class="fc lean-r"><i class="in-r"><i class="band rw-furrow"></i></i><span class="bt-t">Harta destinațiilor</span></span></button>
+          </div>
+          <div class="fa-row">
+            <span class="fa fa-sun lean-p"><b>24</b> de destinații</span>
+            <span class="fa fa-spr lean-p"><b>12</b> tururi</span>
+            <span class="fa fa-stb lean-p">din <b>2016</b></span>
+          </div>
+          <p class="live"><i class="live-sun"></i><span>Acum la Chișinău</span><span>·</span><b data-live="time">14:32</b><span>·</span><span data-live="sun">apune la 16:15</span></p>
+        </div>
+        <div class="hero-s">
+          <div class="s3 lean-t"><div class="s3-fallback"><canvas class="land2d" width="800" height="800"></canvas></div></div>
+          <div class="ss-row">
+            <div class="cps ss" role="tablist" aria-label="Anotimp">
+              <button class="cp lean-p" type="button"><i class="cr"></i>Primăvară</button>
+              <button class="cp lean-p" type="button"><i class="cr"></i>Vară</button>
+              <button class="cp lean-p" type="button"><i class="cr"></i>Toamnă</button>
+              <button class="cp lean-p" type="button"><i class="cr"></i>Iarnă</button>
+            </div>
+            <button class="tr" type="button" id="d2-now"><span class="tr-t">Acum în Moldova: <span data-live="season">iarnă</span><i class="tr-run"></i></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="um">
+        <h3 class="um-h">Unde mergem</h3>
+        <div class="um-g">
+          <button class="dc lean-t" type="button">
+            <span class="dc-pic"><canvas data-tile="orhei"></canvas><i class="cloud"></i></span>
+            <span class="dc-b"><span class="dc-n">Orheiul Vechi</span><span class="dc-km">55 km din Chișinău</span><span class="dc-l">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</span><span class="tag tag-wht lean-p">Mănăstiri</span></span>
+          </button>
+          <button class="dc lean-u" type="button">
+            <span class="dc-pic"><canvas data-tile="cricova"></canvas><i class="cloud"></i></span>
+            <span class="dc-b"><span class="dc-n">Cricova</span><span class="dc-km">15 km din Chișinău</span><span class="dc-l">Un oraș sub pământ: 120 km de galerii, cu străzi numite după vinuri.</span><span class="tag tag-vin lean-p">Vin</span></span>
+          </button>
+          <button class="dc lean-t" type="button">
+            <span class="dc-pic"><canvas data-tile="soroca"></canvas><i class="cloud"></i></span>
+            <span class="dc-b"><span class="dc-n">Cetatea Soroca</span><span class="dc-km">160 km din Chișinău</span><span class="dc-l">Cetate rotundă de piatră pe malul Nistrului, ridicată între 1543 și 1546.</span><span class="tag tag-frs lean-p">Cetăți</span></span>
+          </button>
+        </div>
+        <button class="tr" type="button"><span class="tr-t">Toate cele 24 de destinații<i class="tr-run"></i></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="dir-row">
+    <div class="dir-phone-col">
+      <div class="phone"><div class="phone-screen">
+        <div class="phone-status"></div>
+        <div class="ph">
+          <div class="ph-top rv">
+            <span class="lk"><i class="lk-sun"></i><span class="lk-t">LINA’S TOUR</span></span>
+            <button class="mb" type="button" aria-label="Meniu" aria-expanded="false"><span class="mb-ic"><i></i><i></i><i></i></span></button>
+          </div>
+          <div class="ph-hero rv">
+            <p class="ph-eb">Tururi ghidate · Republica Moldova</p>
+            <h3 class="ph-hl">Moldova, brazdă cu brazdă.</h3>
+            <span class="ph-pic lean-u"><canvas data-tile="land"></canvas></span>
+            <p class="live ph-live"><i class="live-sun"></i><span>Acum la Chișinău</span><span>·</span><b data-live="time">14:32</b><span>·</span><span data-live="sun">apune la 16:15</span></p>
+            <button class="bt bt-sun hg hg-r ph-cta" type="button"><span class="fc lean-r"><span class="bt-t">Vezi tururile</span></span></button>
+          </div>
+          <div class="ph-w rv"><button class="dc ph-dc lean-t" type="button">
+            <span class="dc-pic"><canvas data-tile="orhei"></canvas><span class="sv">55 km din Chișinău</span></span>
+            <span class="dc-b"><span class="dc-n">Orheiul Vechi</span><span class="dc-l">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</span></span>
+          </button></div>
+          <div class="ph-w rv"><button class="ph-tour lean-r" type="button">
+            <span class="ph-tour-a"><span class="ph-tour-n">Drumul vinului</span><span class="tag tag-stb lean-p">1 zi</span></span>
+            <span class="ph-price"><span>de la</span><b><span class="ph-n">115</span> €</b></span>
+          </button></div>
+          <div class="ph-deps rv">
+            <div class="pd lean-r"><span class="pd-d"><span>Sâm,</span><span>12 dec</span></span><span class="pd-b"><b>Drumul vinului</b><span>08:30 · 6 locuri libere</span></span></div>
+            <div class="pd lean-r"><span class="pd-d"><span>Dum,</span><span>13 dec</span></span><span class="pd-b"><b>Orheiul Vechi și Butuceni</b><span>09:00 · <span class="lo">3 locuri libere</span></span></span></div>
+          </div>
+          <div class="ph-bar rv">
+            <button class="bt bt-chk hg hg-r" type="button"><span class="fc lean-r"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="bt-t">Sună</span></span></button>
+            <button class="bt bt-sun hg hg-r" type="button"><span class="fc lean-r"><span class="bt-t">Rezervă un tur</span></span></button>
+          </div>
+          <i class="ph-cloud"></i>
+        </div>
+        <div class="mn mn-phone" data-open="false"></div>
+      </div></div>
+      <button class="replay" type="button">Replay</button>
+    </div>
+    <div class="dir-specimen">
+      <div class="sp">
+        <div class="sp-lock">
+          <div class="sp-lk"><i class="sp-sun"></i><span>LINA’S TOUR</span></div>
+          <p class="sp-note">The logo itself is generated after the pick; this lockup sets its voice: a sun disc with a hedge shadow, the name in Anybody Black at full width.</p>
+        </div>
+        <div class="sp-type">
+          <p class="sp-h">Țara lui Ștefan, câmp cu câmp</p>
+          <p class="sp-s">O mănăstire în stâncă, o cramă sub pământ, un sat cu porți deschise</p>
+          <p class="sp-p">În țara lui Ștefan cel Mare, fiecare fâșie de câmp își are stăpânul și rodul ei. Pornim dimineața din Chișinău și ne oprim acolo unde Moldova se vede cel mai bine: la o mănăstire, într-o cramă, în sat.</p>
+          <p class="sp-l">Tururi ghidate · Țară, mănăstire, câmp</p>
+        </div>
+        <div class="sp-photo">
+          <div class="qt">
+            <span class="qt-a lean-u"><canvas data-tile="saharna"></canvas><span class="sv">Saharna</span></span>
+            <span class="lean-t"><canvas data-tile="vines"></canvas><span class="sv">Mileștii Mici</span></span>
+            <span class="lean-r"><canvas data-tile="land"></canvas><span class="sv">Mănăstirea Căpriana</span></span>
+          </div>
+          <p class="cell-cap">Photo treatment: full-colour photographs cut to parcel shapes and set edge to edge in quilts of three to five with 3 px chalk margins, each with a survey label at its lower left. Drawn aerial tiles stand here until the photographs are made.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dir-groups">
+  <section class="grp" data-grp="buttons"><h3 class="grp-h">Buttons</h3><p class="grp-note">Every button is a parcel with a raked right edge. Pressing sinks it 2 px into the soil and closes its hedge shadow in 70 ms; letting go is a spring. Hover is one machine pass along the bottom band, never under the lettering.</p><div class="grp-body">
+    <div class="cell"><button class="bt bt-sun hg hg-r" type="button"><span class="fc lean-r"><span class="bt-t">Rezervă un tur</span><i class="band rw-wheat"></i></span></button><p class="cell-cap">Primary: a sunflower parcel, forest lettering, 3 px hedge shadow. Hover draws wheat rows across the band in 260 ms, linear.</p></div>
+    <div class="cell"><button class="bt bt-fal hg hg-r" type="button"><span class="fc lean-r"><i class="in-r"><i class="band rw-furrow"></i></i><span class="bt-t">Vezi traseul</span></span></button><p class="cell-cap">Secondary: a fallow parcel, chalk inside a 2 px forest margin. Hover ploughs furrows across the band.</p></div>
+    <div class="cell"><button class="tr" type="button"><span class="tr-t">Toate destinațiile<i class="tr-run"></i></span></button><p class="cell-cap">Tertiary: lettering on a field track, two dashed ruts. Hover runs the ruts on 24 px to an arrowhead.</p></div>
+    <div class="cell"><div class="hold"><button class="bt bt-pop hg hg-r" type="button" id="d2-cancel"><span class="fc lean-r"><span class="bt-t">Anulează rezervarea</span></span></button><span class="hint">Ține apăsat</span></div><p class="cell-cap">Destructive: a poppy parcel. Holding ploughs it under, six furrow bands in boustrophedon order; letting go early turns them back, 60 ms a band.</p></div>
+    <div class="cell"><div class="snd"><button class="bt bt-sun bt-send hg hg-r" type="button" id="d2-send" data-state="idle"><span class="fc lean-r"><i class="gw"></i><i class="st"><svg class="bale" aria-hidden="true"><use href="#d2-bale"/></svg><svg class="bale" aria-hidden="true"><use href="#d2-bale"/></svg><svg class="bale" aria-hidden="true"><use href="#d2-bale"/></svg></i><svg class="ic bt-ok" aria-hidden="true"><use href="#i-check"/></svg><span class="bt-t">Trimite cererea</span><i class="band rw-wheat"></i></span></button></div><p class="cell-cap">Loading to done, on tap: sown, rows grow for 600 ms, ripen to wheat in 500 ms, then the return pass leaves stubble and three bales roll in.</p></div>
+    <div class="cell"><button class="bt bt-off hg hg-r" type="button" disabled><span class="fc lean-r"><span class="bt-t">Complet · 0 locuri</span><i class="band rw-sown"></i></span></button><p class="cell-cap">Disabled: pale stubble with a few seeds in the band, furrow lettering, no hedge shadow.</p></div>
+    <div class="cell"><div class="tgs">
+      <button class="tg hg hg-r" type="button" aria-label="Salvează turul" aria-pressed="false"><span class="fc lean-r"><i class="cr in-r"></i><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span></button>
+      <button class="tg hg hg-r" type="button" aria-label="Anunță-mă la plecări noi" aria-pressed="true"><span class="fc lean-r"><i class="cr in-r"></i><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span></button>
+    </div><p class="cell-cap">Icon toggles, 48 px: fallow when off, in crop when on, changed by a 160 ms pass.</p></div>
+    <div class="cell"><span class="sw-row"><button class="sw" type="button" role="switch" aria-checked="false" id="d2-sw" aria-labelledby="d2-sw-l"><span class="sw-f lean-r"><i class="sw-a"></i><i class="sw-b"></i></span><svg class="bale sw-bale" aria-hidden="true"><use href="#d2-bale"/></svg></button><span id="d2-sw-l">Transfer de la aeroport</span></span><p class="cell-cap">Switch: a parcel half fallow, half vine. The bale rolls to the half that is on without slipping: 32 px, 183°.</p></div>
+    <div class="cell"><div class="tags"><span class="tag tag-stb lean-p">1 zi</span><span class="tag tag-vin lean-p">Vin</span><span class="tag tag-wht lean-p">Mănăstiri</span><span class="tag tag-sun lean-p">Nou</span><span class="tag tag-pop lean-p">Ultimele 3 locuri</span></div><p class="cell-cap">Tags: strip parcels 28 px tall, coloured by theme; poppy only for last seats.</p></div>
+  </div></section>
+  <section class="grp" data-grp="cards"><h3 class="grp-h">Cards</h3><p class="grp-note">A card is a parcel with one raked edge and one ornament: its aerial tile, its tree mark or its numeral. Cards in a set sit 3 px apart like neighbouring fields; a card that stands alone throws a flat hedge shadow.</p><div class="grp-body">
+    <div class="cell"><div class="dcw"><button class="dc lean-t" type="button">
+      <span class="dc-pic"><canvas data-tile="orhei"></canvas><i class="cloud"></i></span>
+      <span class="dc-b"><span class="dc-n">Orheiul Vechi</span><span class="dc-km">55 km din Chișinău</span><span class="dc-l">Mănăstire săpată în stâncă, deasupra Răutului, și satul Butuceni la poale.</span><span class="tag tag-wht lean-p">Mănăstiri</span></span>
+    </button></div><p class="cell-cap">Destination: the aerial tile shows the place in plan, here the Răut wound round its ridge. Hover sends one cloud shadow across in 2.4 s; press is soil give.</p></div>
+    <div class="cell"><div class="tcw"><div class="tc hg hg-r hg-4"><div class="fc lean-r"><i class="in-r"></i>
+      <span class="tc-pic"><canvas data-tile="route"></canvas></span>
+      <div class="tc-b">
+        <h4 class="tc-n">Drumul vinului: Cricova și Mileștii Mici</h4>
+        <div class="tags"><span class="tag tag-stb lean-p">1 zi</span><span class="tag tag-stb lean-p">8 ore</span><span class="tag tag-stb lean-p">sâmbăta</span></div>
+        <p class="tc-inc">Transport, ghid, două degustări, prânz. Grup de cel mult 12.</p>
+        <div class="tc-foot">
+          <p class="tc-p"><span>de la</span><b>115 €</b><span>de persoană</span></p>
+          <button class="bt bt-sun hg hg-r" type="button"><span class="fc lean-r"><span class="bt-t">Rezervă un tur</span><i class="band rw-wheat"></i></span></button>
+        </div>
+      </div>
+    </div></div></div><p class="cell-cap">Tour: the route is a dashed track between two chalk rings on the tile; three facts on stubble parcels; the price numeral at full width.</p></div>
+    <div class="cell"><div class="rev hg hg-t hg-4"><blockquote class="fc lean-t">
+      <p class="rev-q">„Am coborât la Cricova crezând că e un beci. E un oraș. Lina știe fiecare stradă pe nume.”</p>
+      <footer class="rev-s"><i class="tree"></i><span><b>Ioana M., Cluj-Napoca</b> · Drumul vinului, octombrie 2026</span></footer>
+    </blockquote></div><p class="cell-cap">Review: a ripe wheat parcel with a leaning top edge, signed after a walnut tree and its shadow.</p></div>
+    <div class="cell"><div class="stat" id="d2-stat">
+      <p class="stat-top lean-t"><b class="stat-n">120</b><span class="stat-u">km</span></p>
+      <p class="stat-l lean-r">de galerii subterane la Cricova</p>
+    </div><p class="cell-cap">Stat: counted up at the seed-drill rate, one step every 30 ms, on a sunflower parcel; the label on a stubble strip.</p></div>
+    <div class="cell"><div class="deps">
+      <button class="dp lean-r" type="button"><span class="dp-d"><b>Sâm, 12 dec</b><span>08:30</span></span><span class="dp-t">Drumul vinului</span><span class="tag tag-stb lean-p">6 locuri libere</span><i class="band rw-stub"></i></button>
+      <button class="dp lean-r" type="button"><span class="dp-d"><b>Dum, 13 dec</b><span>09:00</span></span><span class="dp-t">Orheiul Vechi și Butuceni</span><span class="tag tag-pop lean-p">3 locuri libere</span><i class="band rw-stub"></i></button>
+    </div><p class="cell-cap">Departures: long strip parcels 3 px apart, the date on a forest block. Hover: a pass draws stubble rows along the strip in 420 ms.</p></div>
+  </div></section>
+  <section class="grp" data-grp="navigation"><h3 class="grp-h">Navigation</h3><p class="grp-note">The header is the first row of fields. One parcel is in crop at a time; choosing another harvests the old one in two passes and sows the new one, which grows from sprout to vine.</p><div class="grp-body">
+    <div class="cell navcell"><div class="nav-scroll"><div class="sn sn-solo">
+      <span class="lk"><i class="lk-sun"></i><span class="lk-t">LINA’S TOUR</span></span>
+      <div class="sn-links" role="tablist" aria-label="Meniu principal, exemplar">
+        <button class="nl lean-p" type="button"><i class="cr"></i>Destinații</button>
+        <button class="nl lean-p" type="button"><i class="cr"></i>Tururi</button>
+        <button class="nl lean-p" type="button"><i class="cr"></i>Drumul vinului</button>
+        <button class="nl lean-p" type="button"><i class="cr"></i>Tradiții</button>
+        <button class="nl lean-p" type="button"><i class="cr"></i>Galerie</button>
+        <button class="nl lean-p" type="button"><i class="cr"></i>Despre noi</button>
+      </div>
+      <button class="bt bt-sun bt-sm hg hg-r" type="button"><span class="fc lean-r"><span class="bt-t">Rezervă un tur</span><i class="band rw-wheat"></i></span></button>
+    </div></div><p class="cell-cap">Desktop header, 68 px: fallow links on a forest margin line, the active one in vine with three rows under its label. Pass: 260 ms, linear; growth: 600 ms.</p></div>
+    <div class="cell"><div class="cps flt" role="tablist" aria-label="Filtru după temă">
+      <button class="cp lean-p" type="button"><i class="cr"></i>Toate</button>
+      <button class="cp lean-p" type="button"><i class="cr"></i>Vin</button>
+      <button class="cp lean-p" type="button"><i class="cr"></i>Mănăstiri</button>
+      <button class="cp lean-p" type="button"><i class="cr"></i>Natură</button>
+      <button class="cp lean-p" type="button"><i class="cr"></i>Sate</button>
+    </div><p class="cell-cap">Filter as crop rotation: five parcels, one in crop. Changing it is a harvest pass on the old and a sow-and-grow pass on the new.</p></div>
+  </div></section>
+  <section class="grp" data-grp="form"><h3 class="grp-h">Booking form</h3><p class="grp-note">Each field is a seed row: a furrow with its label above. Focus opens the furrow to a sun line drawn by a 180 ms pass; a good answer sprouts a two-leaf seedling at the end of the row; a bad one turns the furrow poppy. Send it empty to see the error, then fill it and send again.</p><div class="grp-body">
+    <div class="cell"><form class="fm" id="d2-form" novalidate>
+      <h4 class="fm-h">Cere o rezervare</h4>
+      <div class="fd"><label class="lb" for="d2-f-name">Numele tău</label><input id="d2-f-name" type="text" autocomplete="off"><i class="fd-line"></i><svg class="fd-ok" aria-hidden="true"><use href="#d2-seed"/></svg></div>
+      <div class="fd"><label class="lb" for="d2-f-contact">Telefon sau e-mail</label><input id="d2-f-contact" type="text" autocomplete="off" aria-describedby="d2-f-contact-err"><i class="fd-line"></i><svg class="fd-ok" aria-hidden="true"><use href="#d2-seed"/></svg><p class="fd-msg" id="d2-f-contact-err">Scrie un telefon sau un e-mail.</p></div>
+      <div class="fd"><label class="lb" for="d2-f-tour">Turul</label>
+        <button class="sl" type="button" id="d2-f-tour" aria-expanded="false" aria-controls="d2-f-tour-list"><span class="sl-v">Drumul vinului: Cricova și Mileștii Mici</span><svg class="ic sl-ch" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <i class="fd-line"></i>
+        <div class="sl-list" id="d2-f-tour-list" role="radiogroup" aria-label="Turul" data-open="false">
+          <button class="so lean-r" type="button"><i class="cr"></i>Drumul vinului: Cricova și Mileștii Mici</button>
+          <button class="so lean-r" type="button"><i class="cr"></i>Orheiul Vechi și Butuceni</button>
+          <button class="so lean-r" type="button"><i class="cr"></i>Nordul cetăților: Soroca</button>
+          <button class="so lean-r" type="button"><i class="cr"></i>Moldova în 4 zile</button>
+        </div>
+      </div>
+      <div class="fd" data-ok="true"><label class="lb" for="d2-f-date">Data</label><input id="d2-f-date" type="text" autocomplete="off" value="12 decembrie 2026"><i class="fd-line"></i><svg class="fd-ok" aria-hidden="true"><use href="#d2-seed"/></svg></div>
+      <div class="fd"><label class="lb" for="d2-f-pers">Persoane</label>
+        <div class="stp" data-step="pers">
+          <button class="key hg hg-r" type="button" aria-label="Mai puține persoane"><span class="fc lean-r"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></span></button>
+          <output class="stp-n" id="d2-f-pers">2</output>
+          <button class="key hg hg-r" type="button" aria-label="Mai multe persoane"><span class="fc lean-r"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+        </div>
+      </div>
+      <div class="fd"><span class="lb" id="d2-f-lang-l">Limba ghidului</span>
+        <div class="cps lang" role="radiogroup" aria-labelledby="d2-f-lang-l">
+          <button class="cp lean-p" type="button" id="d2-f-lang-ro"><i class="cr"></i>Română</button>
+          <button class="cp lean-p" type="button" id="d2-f-lang-ru"><i class="cr"></i>Русский</button>
+          <button class="cp lean-p" type="button" id="d2-f-lang-en"><i class="cr"></i>English</button>
+        </div>
+      </div>
+      <div class="ckr"><button class="ck" type="button" id="d2-f-air" aria-pressed="false" aria-labelledby="d2-f-air-l"><span class="ck-f lean-r"><i class="cr in-r"></i><i class="ck-seed rw-sown"></i><svg class="ic ck-ok" aria-hidden="true"><use href="#i-check"/></svg></span></button><label for="d2-f-air" id="d2-f-air-l">Vreau transfer de la aeroport</label></div>
+      <div class="snd"><button class="bt bt-sun bt-send hg hg-r" type="submit" id="d2-f-send" data-state="idle"><span class="fc lean-r"><i class="gw"></i><i class="st"><svg class="bale" aria-hidden="true"><use href="#d2-bale"/></svg><svg class="bale" aria-hidden="true"><use href="#d2-bale"/></svg><svg class="bale" aria-hidden="true"><use href="#d2-bale"/></svg></i><svg class="ic bt-ok" aria-hidden="true"><use href="#i-check"/></svg><span class="bt-t">Trimite cererea</span><i class="band rw-wheat"></i></span></button></div>
+    </form><p class="cell-cap">The select opens as a stack of strip parcels, the chosen one in crop. The stepper keys are 44 px parcels; the checkbox is sown, then in crop. The submit runs sown, grown, ripe, harvested.</p></div>
+  </div></section>
+  <section class="grp" data-grp="itinerary"><h3 class="grp-h">Itinerary and numbers</h3><p class="grp-note">The day is a field track with a kilometre post at every stop and the van on the track at the current one. Numbers count the way a seed drill drops seed: one step every 30 ms, never eased.</p><div class="grp-body">
+    <div class="cell"><div class="itw"><ol class="it">
+      <li><svg class="post" aria-hidden="true"><use href="#d2-post"/></svg><span class="it-t">08:30</span><span class="it-x">Te luăm de la hotel</span></li>
+      <li><svg class="post" aria-hidden="true"><use href="#d2-post"/></svg><span class="it-t">09:15</span><span class="it-x">Cricova: cu trenulețul electric prin galerii</span></li>
+      <li data-now="true"><svg class="it-van" aria-hidden="true"><use href="#d2-van"/></svg><svg class="post" aria-hidden="true"><use href="#d2-post"/></svg><span class="it-t">11:00</span><span class="it-x">Degustare: patru vinuri și un spumant</span></li>
+      <li><svg class="post" aria-hidden="true"><use href="#d2-post"/></svg><span class="it-t">13:00</span><span class="it-x">Prânz moldovenesc: zeamă, plăcinte, sarmale</span></li>
+      <li><svg class="post" aria-hidden="true"><use href="#d2-post"/></svg><span class="it-t">15:00</span><span class="it-x">Mileștii Mici: Colecția de Aur</span></li>
+      <li><svg class="post" aria-hidden="true"><use href="#d2-post"/></svg><span class="it-t">17:30</span><span class="it-x">Înapoi în Chișinău</span></li>
+    </ol></div><p class="cell-cap">Itinerary, Drumul vinului: two dashed ruts, a poppy-capped post per stop. On entry the van drives down from the first stop at a constant 600 ms a stop.</p></div>
+    <div class="cell"><div class="seats">
+      <div class="se lean-r" role="img" aria-label="6 din 12 locuri ocupate"><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i class="cut"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="se-l"><b>6 din 12</b> locuri ocupate</p>
+    </div><p class="cell-cap">Seats: a field of twelve swaths. Six are harvested, stubble with a bale each; six still stand in wheat.</p></div>
+    <div class="cell"><div class="pr">
+      <p class="pr-n"><span id="d2-price">115</span> €</p>
+      <div class="stp" data-step="price">
+        <button class="key hg hg-r" type="button" aria-label="Mai puține persoane"><span class="fc lean-r"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></span></button>
+        <output class="stp-n" id="d2-price-n">1</output>
+        <button class="key hg hg-r" type="button" aria-label="Mai multe persoane"><span class="fc lean-r"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+      </div>
+      <p class="pr-l"><span id="d2-price-l">1 persoană</span> · de la 115 € de persoană</p>
+    </div><p class="cell-cap">A number that changes: the stepper takes the price 115 € → 230 € → 345 € and the digits tick over at the drill rate.</p></div>
+  </div></section>
+  <section class="grp" data-grp="motion"><h3 class="grp-h">Motion</h3><div class="mt-wrap"><table class="mt"><thead><tr><th>Motion</th><th>Duration</th><th>Curve</th><th>Physics</th></tr></thead><tbody>
+    <tr><td>Machine pass</td><td>260 ms button · 420 ms card</td><td>linear</td><td>Constant speed, never eased: hover bands, parcels going into crop, the tertiary ruts running on 24 px in 90 ms.</td></tr>
+    <tr><td>Boustrophedon reveal</td><td>90 ms a band in · 60 ms out</td><td>linear</td><td>Odd passes run left to right, even passes right to left: phone entry, the seven-band menu (630 ms), the select stack.</td></tr>
+    <tr><td>Soil give and release</td><td>70 ms down · <span id="d2-mt-spring">480</span> ms up</td><td>linear · spring</td><td>The parcel sinks 2 px and its hedge shadow closes to 0; release is a spring, stiffness 420, damping 26, ζ ≈ 0.63, one small overshoot.</td></tr>
+    <tr><td>Growth and ripening</td><td>600 ms · 500 ms</td><td>ease-out · linear</td><td>Rows thicken from 1 px to 3 px while sprout goes to vine; vine ripens to wheat at a constant rate.</td></tr>
+    <tr><td>Bale roll</td><td>220 ms</td><td>ease-in-out</td><td>Rolls without slipping, turning distance ÷ radius: 30 px on a 10 px radius is 172°; the switch travels 32 px, 183°.</td></tr>
+    <tr><td>Cloud shadow</td><td>2.4 s a tile · 20 s the land</td><td>linear</td><td>A soft forest patch at 14% opacity (16% in 3D) on a straight line: one pass per hover, one on phone entry, continuous over the hero.</td></tr>
+    <tr><td>Seed-drill count</td><td>30 ms a step</td><td>steps()</td><td>Digits tick at a constant rate, at most 26 steps: prices, the stepper, 120 km.</td></tr>
+    <tr><td>Season change</td><td>720 ms</td><td>linear</td><td>Eight bands of 90 ms repaint the land far to near in boustrophedon order; the camera keeps trucking, 40 s there and back, 35° above the horizon.</td></tr>
+    <tr><td>Van on the track</td><td>600 ms a stop</td><td>linear</td><td>Drives from the first kilometre post to the current stop at constant speed and stops dead.</td></tr>
+  </tbody></table></div></section>
+</div>
+
+<script>
+const q = (s, el) => (el || root).querySelector(s);
+const qa = (s, el) => Array.from((el || root).querySelectorAll(s));
+const PASS = 260;        // machine pass across a button, ms
+const BAND = 90;         // one band of a boustrophedon reveal, ms
+const TAU = Math.PI * 2;
+const release = rt.spring({ stiffness: 420, damping: 26 });
+root.style.setProperty('--d2-rel', release.easing);
+root.style.setProperty('--d2-rel-ms', release.duration + 'ms');
+
+// A value driven over ms by requestAnimationFrame; lands at once under reduced motion.
+function tween(ms, fn, done) {
+  if (rt.reduced) { fn(1); if (done) done(); return; }
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / ms);
+    fn(p);
+    if (p < 1) requestAnimationFrame(step); else if (done) done();
+  };
+  requestAnimationFrame(step);
+}
+
+// ── the parcel painter: one function paints the 3D land, its still and every aerial tile ──
+const CROPS = {
+  spring: ['furrow', 'sprout', 'sprout', 'furrow', 'sown', 'sprout', 'vine', 'stubble'],
+  summer: ['sun', 'wheat', 'vine', 'sprout', 'wheat', 'vine', 'sun', 'sprout', 'stubble'],
+  autumn: ['wheat', 'stubble', 'furrow', 'bales', 'vine', 'furrow', 'wheat', 'stubble'],
+  winter: ['snow', 'frost', 'snow', 'rime', 'frost', 'snow'],
+};
+function cropLook(crop) {
+  switch (crop) {
+    case 'sun': return { base: rt.hex('sun'), row: rt.mix('sun', 'furrow', 0.3), step: 7, lw: 1.6 };
+    case 'wheat': return { base: rt.hex('wheat'), row: rt.mix('wheat', 'furrow', 0.28), step: 5, lw: 1.2 };
+    case 'vine': return { base: rt.hex('vine'), row: rt.mix('vine', 'forest', 0.55), step: 9, lw: 3.2 };
+    case 'sprout': return { base: rt.hex('sprout'), row: rt.mix('sprout', 'vine', 0.55), step: 7, lw: 2 };
+    case 'furrow': return { base: rt.hex('furrow'), row: rt.mix('furrow', 'forest', 0.5), step: 6, lw: 3 };
+    case 'sown': return { base: rt.mix('furrow', 'stubble', 0.22), row: rt.hex('sprout'), step: 8, lw: 1.6, dots: true };
+    case 'bales': return { base: rt.hex('stubble'), row: rt.mix('stubble', 'furrow', 0.22), step: 6, lw: 1.2, bales: true };
+    case 'snow': return { base: rt.hex('chalk'), row: rt.mix('chalk', 'furrow', 0.34), step: 9, lw: 1 };
+    case 'frost': return { base: rt.mix('chalk', 'stubble', 0.55), row: rt.mix('stubble', 'furrow', 0.4), step: 8, lw: 1 };
+    case 'rime': return { base: rt.hex('stubble'), row: rt.mix('stubble', 'furrow', 0.45), step: 7, lw: 1.2 };
+    default: return { base: rt.hex('stubble'), row: rt.mix('stubble', 'furrow', 0.22), step: 6, lw: 1.2 };
+  }
+}
+// One field: its crop colour, then its rows along its long side.
+function field(g, crop, x, y, w, h, grow, rnd) {
+  const k = cropLook(crop);
+  if (grow < 1) { g.fillStyle = rt.hex('furrow'); g.fillRect(x, y, w, h); g.globalAlpha = grow; }
+  g.fillStyle = k.base; g.fillRect(x, y, w, h); g.globalAlpha = 1;
+  const along = w >= h; const across = along ? h : w; const length = along ? w : h;
+  g.strokeStyle = k.row; g.fillStyle = k.row; g.lineWidth = k.lw * (0.35 + 0.65 * grow);
+  g.beginPath();
+  for (let a = k.step / 2; a < across; a += k.step) {
+    if (k.dots) {
+      for (let b = k.step / 2; b < length; b += k.step * 0.8) g.rect((along ? x + b : x + a) - 1, (along ? y + a : y + b) - 1, 2, 2);
+    } else if (along) { g.moveTo(x, y + a); g.lineTo(x + w, y + a); } else { g.moveTo(x + a, y); g.lineTo(x + a, y + h); }
+  }
+  if (k.dots) g.fill(); else g.stroke();
+  if (k.bales) {
+    const n = Math.max(2, Math.floor(length / 52));
+    for (let i = 0; i < n; i++) {
+      const b = ((i + 0.3 + rnd() * 0.4) / n) * length; const a = across * (0.3 + rnd() * 0.4);
+      g.beginPath(); g.arc(along ? x + b : x + a, along ? y + a : y + b, 3.4, 0, TAU);
+      g.fillStyle = rt.hex('wheat'); g.fill(); g.lineWidth = 1; g.strokeStyle = rt.hex('furrow'); g.stroke();
+    }
+  }
+}
+// The field road of the big land, in 0..1 of the square: shared by the painter and the 3D trees.
+const TREES = 26;
+const roadAt = (t) => [t, 0.63 - 0.2 * t + 0.035 * Math.sin(t * 5.2 + 0.8)];
+const treeAt = (i) => { const p = roadAt((i + 0.5) / TREES); return [p[0], p[1] - 0.011]; };
+
+// o: { lw, lh logical size · seed · season · depth · strip · gap · force · grow · road · river · crowns · mark }
+function paint(g, pw, ph, o) {
+  const LW = o.lw; const LH = o.lh; const rnd = rt.rand(o.seed);
+  const grow = o.grow === undefined ? 1 : o.grow;
+  const winter = o.season === 'winter';
+  const list = CROPS[o.season];
+  g.save();
+  g.setTransform(pw / LW, 0, 0, ph / LH, 0, 0);
+  g.lineCap = 'butt';
+  g.fillStyle = winter ? rt.mix('chalk', 'furrow', 0.3) : rt.hex('chalk');
+  g.fillRect(0, 0, LW, LH);
+  const blocks = [];
+  const split = (x, y, w, h, d) => {
+    if (d === 0) { blocks.push([x, y, w, h]); return; }
+    const r = 0.36 + rnd() * 0.28;
+    if (w * (0.8 + rnd() * 0.4) > h) { split(x, y, w * r, h, d - 1); split(x + w * r, y, w * (1 - r), h, d - 1); } else { split(x, y, w, h * r, d - 1); split(x, y + h * r, w, h * (1 - r), d - 1); }
+  };
+  split(0, 0, LW, LH, o.depth);
+  blocks.forEach((b, bi) => {
+    const x = b[0] + o.gap; const y = b[1] + o.gap; const w = b[2] - o.gap * 2; const h = b[3] - o.gap * 2;
+    const slant = bi % 3 === 1 ? (rnd() - 0.5) * 0.6 : 0;     // the third direction: some blocks lie askew
+    const vert = rnd() < (w > h ? 0.72 : 0.28);                // strips stand side by side along x
+    const ext = slant ? Math.max(w, h) * 0.45 : 0;
+    const span = (vert ? w : h) + ext * 2;
+    const n = Math.max(2, Math.round(span / (o.strip * (0.7 + rnd() * 0.7))));
+    const wt = []; let sum = 0;
+    for (let i = 0; i < n; i++) { const v = 0.6 + rnd() * 0.9; wt.push(v); sum += v; }
+    g.save();
+    g.beginPath(); g.rect(x, y, w, h); g.clip();
+    if (slant) { g.translate(x + w / 2, y + h / 2); g.rotate(slant); g.translate(-(x + w / 2), -(y + h / 2)); }
+    let p = (vert ? x : y) - ext;
+    for (let i = 0; i < n; i++) {
+      const sw = (span * wt[i]) / sum;
+      const crop = o.force && rnd() < 0.72 ? o.force : list[Math.floor(rnd() * list.length)];
+      if (vert) field(g, crop, p, y - ext, sw - o.gap * 0.8, h + ext * 2, grow, rnd); else field(g, crop, x - ext, p, w + ext * 2, sw - o.gap * 0.8, grow, rnd);
+      p += sw;
+    }
+    g.restore();
+    if (winter) { g.strokeStyle = rt.hex('forest'); g.lineWidth = 2.2; g.strokeRect(x, y, w, h); }
+  });
+  if (o.river) river(g, [[-12, 0.56 * LH], [0.22 * LW, 0.52 * LH], [0.3 * LW, 0.3 * LH], [0.44 * LW, -12]], LW * 0.02, winter);
+  if (o.road) road(g, LW, LH, winter, o.crowns);
+  if (o.mark) landmark(g, o.mark, LW, LH);
+  g.restore();
+}
+// A river: a forest ribbon with a green bank, through 3n + 1 bezier points.
+function river(g, p, width, winter) {
+  const trace = () => { g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let i = 1; i + 2 < p.length; i += 3) g.bezierCurveTo(p[i][0], p[i][1], p[i + 1][0], p[i + 1][1], p[i + 2][0], p[i + 2][1]); };
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = winter ? rt.mix('chalk', 'stubble', 0.7) : rt.mix('sprout', 'vine', 0.45); g.lineWidth = width * 1.7; trace(); g.stroke();
+  g.strokeStyle = rt.hex('forest'); g.lineWidth = width; trace(); g.stroke();
+}
+// The field road with its walnut trees: long shadows always, crowns only where no 3D tree stands.
+function road(g, LW, LH, winter, crowns) {
+  const trace = () => { g.beginPath(); for (let i = 0; i <= 40; i++) { const p = roadAt(i / 40); if (i) g.lineTo(p[0] * LW, p[1] * LH); else g.moveTo(p[0] * LW, p[1] * LH); } };
+  g.lineCap = 'butt';
+  g.strokeStyle = rt.mix('stubble', 'furrow', 0.4); g.lineWidth = LW * 0.0085; trace(); g.stroke();
+  g.strokeStyle = winter ? rt.mix('chalk', 'stubble', 0.4) : rt.mix('chalk', 'stubble', 0.75); g.lineWidth = LW * 0.005; trace(); g.stroke();
+  const r = LW * 0.0054;
+  for (let i = 0; i < TREES; i++) {
+    const t = treeAt(i); const x = t[0] * LW; const y = t[1] * LH;
+    g.fillStyle = rt.rgba('forest', 0.34);
+    g.beginPath(); g.ellipse(x + r * 1.7, y - r * 1.25, r * 2.3, r * 0.82, -0.64, 0, TAU); g.fill();
+    if (!crowns) continue;
+    g.fillStyle = winter ? rt.mix('forest', 'furrow', 0.45) : rt.hex('vine'); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    g.fillStyle = winter ? rt.hex('furrow') : rt.mix('vine', 'sprout', 0.55); g.beginPath(); g.arc(x - r * 0.3, y - r * 0.3, r * 0.42, 0, TAU); g.fill();
+  }
+}
+function ring(g, x, y, r, w) {
+  g.beginPath(); g.arc(x, y, r, 0, TAU); g.strokeStyle = rt.hex('forest'); g.lineWidth = w + 3; g.stroke();
+  g.beginPath(); g.arc(x, y, r, 0, TAU); g.strokeStyle = rt.hex('chalk'); g.lineWidth = w; g.stroke();
+}
+// One landmark drawn in plan on a tile about 400 × 300.
+function landmark(g, kind, W, H) {
+  const F = rt.hex('forest'); const C = rt.hex('chalk');
+  g.lineJoin = 'round';
+  if (kind === 'orhei') {            // the Răut wound tight round a stubble ridge, a chalk cross on top
+    g.save(); g.translate(W * 0.6, H * 0.52); g.rotate(-0.42);
+    g.fillStyle = rt.hex('stubble'); g.beginPath(); g.ellipse(0, 0, W * 0.2, H * 0.13, 0, 0, TAU); g.fill();
+    g.strokeStyle = rt.mix('stubble', 'furrow', 0.4); g.lineWidth = 1.2; g.beginPath(); g.ellipse(0, 0, W * 0.13, H * 0.07, 0, 0, TAU); g.stroke();
+    g.restore();
+    river(g, [[-12, H * 0.74], [W * 0.3, H * 0.8], [W * 0.8, H * 0.98], [W * 0.88, H * 0.54], [W * 0.94, H * 0.16], [W * 0.62, H * 0.1], [W * 0.42, H * 0.26], [W * 0.28, H * 0.38], [W * 0.18, H * 0.26], [W * 0.24, -12]], 11, false);
+    const cx = W * 0.6; const cy = H * 0.5;
+    const cross = () => { g.beginPath(); g.moveTo(cx, cy - 8); g.lineTo(cx, cy + 9); g.moveTo(cx - 6, cy - 2.5); g.lineTo(cx + 6, cy - 2.5); };
+    g.lineCap = 'round'; g.strokeStyle = F; g.lineWidth = 6.5; cross(); g.stroke(); g.strokeStyle = C; g.lineWidth = 2.8; cross(); g.stroke();
+  }
+  if (kind === 'cricova') {          // a quarry mouth in the vines: limestone lip, soil, the dark way in
+    const x = W * 0.62; const y = H * 0.56;
+    const P = [[-46, -22], [30, -34], [52, 4], [22, 36], [-40, 26]];
+    const poly = (s) => { g.beginPath(); P.forEach((p, i) => { if (i) g.lineTo(x + p[0] * s, y + p[1] * s); else g.moveTo(x + p[0] * s, y + p[1] * s); }); g.closePath(); };
+    g.fillStyle = rt.hex('stubble'); poly(1); g.fill(); g.strokeStyle = rt.mix('stubble', 'furrow', 0.5); g.lineWidth = 1.5; g.stroke();
+    g.fillStyle = rt.hex('furrow'); poly(0.66); g.fill();
+    g.fillStyle = F; poly(0.36); g.fill();
+    g.lineCap = 'butt'; g.setLineDash([7, 5]); g.strokeStyle = C; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(-5, H * 0.92); g.quadraticCurveTo(W * 0.3, H * 0.9, x - 42, y + 22); g.stroke(); g.setLineDash([]);
+  }
+  if (kind === 'soroca') {           // the Nistru as a broad band, the fortress as a chalk ring with five towers
+    river(g, [[W * 0.52, -12], [W * 0.6, H * 0.34], [W * 0.82, H * 0.5], [W + 12, H * 0.86]], 58, false);
+    const x = W * 0.32; const y = H * 0.56;
+    const towers = (r, fill) => { g.fillStyle = fill; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i * TAU) / 5; g.beginPath(); g.arc(x + Math.cos(a) * 23, y + Math.sin(a) * 23, r, 0, TAU); g.fill(); } };
+    g.fillStyle = F; g.beginPath(); g.arc(x, y, 26, 0, TAU); g.fill(); towers(11, F);
+    g.fillStyle = C; g.beginPath(); g.arc(x, y, 23.5, 0, TAU); g.fill(); towers(8.5, C);
+    g.fillStyle = rt.hex('stubble'); g.beginPath(); g.arc(x, y, 14, 0, TAU); g.fill();
+    g.strokeStyle = F; g.lineWidth = 1.5; g.stroke();
+  }
+  if (kind === 'route') {            // a dashed track between two chalk rings: Cricova, Mileștii Mici
+    const a = [W * 0.24, H * 0.72]; const b = [W * 0.76, H * 0.3];
+    const trace = () => { g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(W * 0.34, H * 0.22, b[0], b[1]); };
+    g.lineCap = 'butt'; g.strokeStyle = F; g.lineWidth = 7; trace(); g.stroke();
+    g.setLineDash([9, 7]); g.strokeStyle = C; g.lineWidth = 3; trace(); g.stroke(); g.setLineDash([]);
+    ring(g, a[0], a[1], 9, 4.5); ring(g, b[0], b[1], 9, 4.5);
+  }
+  if (kind === 'river') river(g, [[-12, H * 0.3], [W * 0.3, H * 0.2], [W * 0.5, H * 0.8], [W + 12, H * 0.62]], 16, false);
+}
+
+// ── aerial tiles: every canvas[data-tile], sized by one ResizeObserver ──
+const TILE = {
+  orhei: { seed: 31, mark: 'orhei' }, cricova: { seed: 12, mark: 'cricova', force: 'vine' }, soroca: { seed: 57, mark: 'soroca' },
+  route: { seed: 84, mark: 'route', force: 'vine' }, saharna: { seed: 23, mark: 'river' }, vines: { seed: 44, force: 'vine' }, land: { seed: 5 },
+};
+function paintTile(cv, grow) {
+  const k = TILE[cv.dataset.tile] || TILE.land;
+  paint(cv.getContext('2d'), cv.width, cv.height, { lw: 400, lh: (400 * cv.height) / cv.width, seed: k.seed, season: 'summer', depth: 2, strip: 38, gap: 2.4, force: k.force, mark: k.mark, grow });
+}
+const tileRO = new ResizeObserver((ents) => {
+  ents.forEach((en) => {
+    const cv = en.target; const r = en.contentRect;
+    if (r.width < 8 || r.height < 8) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(r.width * dpr); const h = Math.round(r.height * dpr);
+    if (Math.abs(w - cv.width) < 3 && Math.abs(h - cv.height) < 3) return;
+    cv.width = w; cv.height = h;
+    paintTile(cv, 1);
+  });
+});
+qa('canvas[data-tile]').forEach((cv) => tileRO.observe(cv));
+
+// ── the land: the still, the season, the 3D stage ────────────────────────
+let season = 'summer';
+let land3d = null;
+const landOpts = (s, crowns) => ({ lw: 1024, lh: 1024, seed: 7, season: s, depth: 3, strip: 58, gap: 3.4, road: true, river: true, crowns });
+const stillG = q('.land2d').getContext('2d');
+paint(stillG, 800, 800, landOpts(season, true));
+
+const stage = rt.stage3d(q('.s3'), (ctx) => {
+  const T = ctx.THREE; const cam = ctx.camera;
+  const LWD = 42; const LDP = 42.5; const ZC = -8.75;       // land width, depth and centre z, world units
+  const hgt = (x, z) => 0.42 * Math.sin(x * 0.31 + 1.3) + 0.3 * Math.sin(z * 0.37 + 0.4) + 0.24 * Math.sin((x + z) * 0.23 + 2.1) + 0.16 * Math.sin((x - z * 1.3) * 0.52 + 4) + 0.08 * Math.sin(x * 0.9 + z * 0.7);
+  const sun = new T.Vector3(-0.55, 0.62, 0.56).normalize();   // low in the south-west
+
+  // The land: a plane laid flat (x east, y up, z south), displaced into hills,
+  // with the light baked into vertex colours so the unlit map keeps the palette.
+  const geo = new T.PlaneGeometry(LWD, LDP, 110, 80);
+  const pos = geo.attributes.position; const shade = [];
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i); const z = ZC - pos.getY(i); const e = 0.1;
+    const nx = -(hgt(x + e, z) - hgt(x - e, z)) / (2 * e); const nz = -(hgt(x, z + e) - hgt(x, z - e)) / (2 * e);
+    const lit = (nx * sun.x + sun.y + nz * sun.z) / Math.sqrt(nx * nx + 1 + nz * nz);
+    const f = rt.clamp(0.9 + (lit - sun.y) * 0.9, 0.78, 1);
+    pos.setXYZ(i, x, hgt(x, z), z);
+    shade.push(f, f, f);
+  }
+  pos.needsUpdate = true;
+  geo.setAttribute('color', new T.Float32BufferAttribute(shade, 3));
+  geo.computeBoundingSphere();
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 1024;
+  const g = cv.getContext('2d');
+  paint(g, 1024, 1024, landOpts(season, false));
+  const tex = ctx.texture(cv);
+  ctx.scene.add(new T.Mesh(geo, new T.MeshBasicMaterial({ map: tex, vertexColors: true, side: T.DoubleSide })));
+
+  // Walnut trees along the road: low icosahedra in vine, shaded the same way.
+  const ico = new T.IcosahedronGeometry(0.2, 0);
+  const ip = ico.attributes.position; const vine = ctx.color('vine'); const tint = [];
+  for (let i = 0; i < ip.count; i++) {
+    const f = rt.clamp(0.82 + 0.3 * ((ip.getX(i) * sun.x + ip.getY(i) * sun.y + ip.getZ(i) * sun.z) / 0.2), 0.6, 1.08);
+    tint.push(vine.r * f, vine.g * f, vine.b * f);
+  }
+  ico.setAttribute('color', new T.Float32BufferAttribute(tint, 3));
+  const treeMat = new T.MeshBasicMaterial({ vertexColors: true });
+  const trees = new T.InstancedMesh(ico, treeMat, TREES);
+  const dummy = new T.Object3D(); const rr = rt.rand(19);
+  for (let i = 0; i < TREES; i++) {
+    const uv = treeAt(i); const x = (uv[0] - 0.5) * LWD; const z = ZC + (uv[1] - 0.5) * LDP; const s = 0.85 + rr() * 0.45;
+    dummy.position.set(x, hgt(x, z) + 0.15 * s, z);
+    dummy.scale.set(s, s * 0.82, s);
+    dummy.rotation.y = rr() * 3;
+    dummy.updateMatrix();
+    trees.setMatrixAt(i, dummy.matrix);
+  }
+  trees.instanceMatrix.needsUpdate = true;
+  ctx.scene.add(trees);
+  const setTrees = (key) => { const v = key === 'winter' ? 0.42 : 1; treeMat.color.setRGB(v, v, v); };   // bare and dark in winter
+  setTrees(season);
+
+  // Cloud shadows: three soft forest patches on a sheet draped just above the hills.
+  const cc = document.createElement('canvas'); cc.width = 512; cc.height = 512;
+  const cg = cc.getContext('2d');
+  [[140, 140, 115], [360, 300, 140], [170, 410, 95]].forEach((c) => {
+    const gr = cg.createRadialGradient(c[0], c[1], c[2] * 0.2, c[0], c[1], c[2]);
+    gr.addColorStop(0, rt.rgba('forest', 0.16)); gr.addColorStop(1, rt.rgba('forest', 0));
+    cg.fillStyle = gr; cg.fillRect(c[0] - c[2], c[1] - c[2], c[2] * 2, c[2] * 2);
+  });
+  const ctex = ctx.texture(cc, { repeat: true });
+  ctex.repeat.set(1.5, 1.5);
+  const clouds = new T.Mesh(geo, new T.MeshBasicMaterial({ map: ctex, transparent: true, depthWrite: false }));
+  clouds.scale.set(1.02, 1, 1.02);
+  clouds.position.y = 0.4;
+  clouds.renderOrder = 2;
+  ctx.scene.add(clouds);
+
+  // The camera: south of the land, 35° above the horizon, trucking sideways; the pointer leans it.
+  const EL = (35 * Math.PI) / 180; const DIST = 22.7; const TZ = -1;
+  const HALF = Math.tan((20 * Math.PI) / 180);              // 40° across, whatever the frame's shape
+  let lx = 0; let ly = 0;
+  const frame = (dt, t) => {
+    const p = ctx.pointer; const k = Math.min(1, dt * 3);
+    lx += ((p.inside ? p.x : 0) - lx) * k;
+    ly += ((p.inside ? p.y : 0) - ly) * k;
+    const truck = (Math.asin(Math.sin((t / 40) * TAU) * 0.97) / Math.asin(0.97)) * 1.5;   // 40 s there and back, linear with a soft turn
+    cam.position.set(truck + lx * 1.5, DIST * Math.sin(EL) + ly * 0.8, TZ + DIST * Math.cos(EL));
+    cam.lookAt(truck, 0.3, TZ);
+    ctex.offset.set(0.2 + (t * 1.5) / 20, 0.1 + (t * 0.35) / 20);                          // a shadow crosses the land in 20 s
+  };
+  const resize = (w, h) => {
+    cam.fov = rt.clamp((2 * Math.atan(HALF / (w / h)) * 180) / Math.PI, 22, 52);
+    cam.updateProjectionMatrix();
+  };
+  land3d = { g, tex, setTrees };
+  return { frame, resize };
+});
+
+// Season change: the new painting is laid over the old in eight bands, far to near, boustrophedon.
+const nextCv = document.createElement('canvas'); nextCv.width = 1024; nextCv.height = 1024;
+let seasonRun = 0;
+function bandsCopy(g, src, size, p) {
+  const n = 8; const sb = src.height / n; const db = size / n;
+  for (let k = 0; k < n; k++) {
+    const a = rt.clamp(p * n - k, 0, 1);
+    if (a <= 0) break;
+    const sx = k % 2 ? src.width * (1 - a) : 0; const dx = k % 2 ? size * (1 - a) : 0;
+    g.drawImage(src, sx, k * sb, src.width * a, sb, dx, k * db, size * a, db);
+  }
+}
+function setSeason(key) {
+  if (key === season) return;
+  season = key; seasonRun += 1; const run = seasonRun;
+  paint(nextCv.getContext('2d'), 1024, 1024, landOpts(key, false));
+  tween(8 * BAND, (p) => {
+    if (run !== seasonRun) return;
+    bandsCopy(stillG, nextCv, 800, p);
+    if (land3d) { bandsCopy(land3d.g, nextCv, 1024, p); land3d.tex.needsUpdate = true; }
+  }, () => {
+    if (run !== seasonRun) return;
+    paint(stillG, 800, 800, landOpts(key, true));
+    if (land3d) land3d.setTrees(key);
+    stage.redraw();
+  });
+}
+
+// ── passes shared by the parts ───────────────────────────────────────────
+// In crop / harvested. On: a pass sows the parcel and it grows sprout → vine.
+// Off: one pass cuts the vine to stubble, the return pass clears the stubble.
+function cropPass(host, on, ms) {
+  const cr = host.querySelector('.cr');
+  if (!cr) return;
+  const d = ms || PASS;
+  if (on) {
+    rt.anim(cr, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: d, easing: 'linear', pseudoElement: '::after' });
+    rt.anim(cr, [{ backgroundColor: rt.hex('sprout') }, { backgroundColor: rt.hex('vine') }], { duration: 600, easing: rt.ease.out, pseudoElement: '::after' });
+    rt.anim(host, [{ color: rt.hex('forest') }, { color: rt.hex('chalk') }], { duration: d, easing: 'linear' });
+  } else {
+    rt.anim(cr, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: d, easing: 'linear', pseudoElement: '::after' });
+    rt.anim(cr, [{ clipPath: 'inset(0 0 0 0)', offset: 0 }, { clipPath: 'inset(0 0 0 0)', offset: 0.5 }, { clipPath: 'inset(0 100% 0 0)', offset: 1 }], { duration: d * 2, easing: 'linear', pseudoElement: '::before' });
+    rt.anim(host, [{ color: rt.hex('chalk') }, { color: rt.hex('forest') }], { duration: d, easing: 'linear' });
+  }
+}
+// A row of selectable parcels: harvest the old one, sow the new one.
+function cropRadio(items, initial, role, onPick) {
+  return rt.radio(items, (i, prev) => {
+    cropPass(items[prev], false);
+    cropPass(items[i], true);
+    if (onPick) onPick(i);
+  }, initial, { role });
+}
+// Boustrophedon: odd passes left to right, even passes right to left, through the registered insets.
+const passIn = (i) => (i % 2 ? [{ '--d2-cl': '100%' }, { '--d2-cl': '0%' }] : [{ '--d2-cr': '100%' }, { '--d2-cr': '0%' }]);
+const passOut = (i) => (i % 2 ? [{ '--d2-cl': '0%' }, { '--d2-cl': '100%' }] : [{ '--d2-cr': '0%' }, { '--d2-cr': '100%' }]);
+// Seed-drill count: one step every 30 ms, never eased.
+const drillRuns = new WeakMap();
+function drill(el, from, to, fmt) {
+  const f = fmt || ((v) => String(v));
+  const run = (drillRuns.get(el) || 0) + 1;
+  drillRuns.set(el, run);
+  if (rt.reduced || from === to) { el.textContent = f(to); return; }
+  const steps = Math.min(Math.abs(to - from), 26);
+  let i = 0;
+  const tick = () => {
+    if (drillRuns.get(el) !== run) return;
+    i += 1;
+    el.textContent = f(Math.round(from + ((to - from) * i) / steps));
+    if (i < steps) setTimeout(tick, 30);
+  };
+  el.textContent = f(from);
+  setTimeout(tick, 30);
+}
+
+// ── header, season switch, live strip ────────────────────────────────────
+qa('.sn-links').forEach((list) => cropRadio(qa('.nl', list), 0, 'tab'));
+const SEASON_KEYS = ['spring', 'summer', 'autumn', 'winter'];
+let nowKey = 'winter';
+const seasonRadio = cropRadio(qa('.ss .cp'), 1, 'tab', (i) => setSeason(SEASON_KEYS[i]));
+rt.press(q('#d2-now'), { tap: () => seasonRadio.select(SEASON_KEYS.indexOf(nowKey)) });
+rt.clock((info) => {
+  nowKey = info.seasonKey;
+  qa('[data-live="time"]').forEach((n) => { n.textContent = info.time; });
+  qa('[data-live="sun"]').forEach((n) => { n.textContent = info.sunLine; });
+  qa('[data-live="season"]').forEach((n) => { n.textContent = info.season; });
+});
+
+// ── the menu: seven bands ploughed in, 90 ms each; out in reverse, 60 ms each ──
+const LINKS = ['Destinații', 'Tururi', 'Drumul vinului', 'Tradiții', 'Galerie', 'Despre noi', 'Rezervă un tur'];
+function menu(panel, button) {
+  const bands = LINKS.map((label) => panel.appendChild(rt.el('button', { class: 'mn-b', type: 'button' }, label)));
+  const clear = () => bands.forEach((b) => b.getAnimations().forEach((a) => a.cancel()));
+  let open = false; let run = 0;
+  const set = async (v) => {
+    if (v === open) return;
+    open = v; run += 1; const mine = run;
+    button.setAttribute('aria-expanded', String(v));
+    button.setAttribute('aria-label', v ? 'Închide meniul' : 'Meniu');
+    clear();
+    if (v) {
+      panel.setAttribute('data-open', 'true');
+      bands.forEach((b, i) => rt.anim(b, passIn(i), { duration: BAND, delay: i * BAND, easing: 'linear', fill: 'backwards' }));
+      return;
+    }
+    const n = bands.length;
+    bands.forEach((b, i) => rt.anim(b, passOut(i), { duration: 60, delay: (n - 1 - i) * 60, easing: 'linear', fill: 'both' }));
+    await rt.wait(n * 60 + 20);
+    if (mine !== run) return;
+    panel.setAttribute('data-open', 'false');
+    clear();
+  };
+  rt.press(button, { tap: () => set(!open) });
+  bands.forEach((b) => rt.press(b, { tap: () => set(false) }));
+}
+menu(q('.mn-site'), q('.site-screen .mb'));
+menu(q('.mn-phone'), q('.ph-top .mb'));
+
+// ── phone: entry choreography ────────────────────────────────────────────
+const phone = q('.phone-screen');
+let entryRun = 0;
+rt.onEnter(phone, async () => {
+  entryRun += 1; const mine = entryRun;
+  const blocks = qa('.rv', phone);
+  const tile = q('.ph-dc canvas', phone);
+  blocks.forEach((b, i) => rt.anim(b, passIn(i), { duration: BAND, delay: i * BAND, easing: 'linear', fill: 'backwards' }));
+  paintTile(tile, 0);                                            // bare soil until the passes are through
+  await rt.wait(blocks.length * BAND);
+  if (mine !== entryRun) return;
+  tween(600, (p) => { if (mine === entryRun) paintTile(tile, 1 - Math.pow(1 - p, 3)); });   // crops sprout
+  rt.anim(q('.ph-cloud', phone), [{ transform: 'translateX(-125%)' }, { transform: 'translateX(150%)' }], { duration: 2400, delay: 600, easing: 'linear' });
+  await rt.wait(600);
+  if (mine === entryRun) drill(q('.ph-n', phone), 0, 115);
+});
+
+// ── buttons ──────────────────────────────────────────────────────────────
+// Destructive: holding ploughs the poppy parcel under, six bands in boustrophedon order.
+{
+  const btn = q('#d2-cancel'); const face = q('.fc', btn); const label = q('.bt-t', btn); const hint = q('.hint', btn.parentNode);
+  const idle = label.textContent; let locked = false;
+  const bands = [0, 1, 2, 3, 4, 5].map((k) => face.insertBefore(rt.el('i', { class: 'pl', style: `top:${(k * 100) / 6}%` }), label));
+  const cut = (k, a) => (k % 2 ? `inset(0 0 0 ${(100 - a * 100).toFixed(1)}%)` : `inset(0 ${(100 - a * 100).toFixed(1)}% 0 0)`);
+  const plough = (p) => bands.forEach((b, k) => { b.style.clipPath = cut(k, rt.clamp(p * 6 - k, 0, 1)); });
+  const turnBack = (p) => {
+    const n = Math.ceil(p * 6);
+    bands.forEach((b, k) => {
+      if (k >= n) return;
+      const from = cut(k, rt.clamp(p * 6 - k, 0, 1));
+      b.style.clipPath = cut(k, 0);
+      rt.anim(b, [{ clipPath: from }, { clipPath: cut(k, 0) }], { duration: 60, delay: (n - 1 - k) * 60, easing: 'linear', fill: 'backwards' });
+    });
+  };
+  rt.hold(btn, {
+    ms: 1400,
+    progress: (p) => { if (!locked) plough(p); },
+    cancel: (p) => { if (!locked) turnBack(p); },
+    done: async () => {
+      if (locked) return;
+      locked = true; label.textContent = 'Rezervare anulată'; hint.style.visibility = 'hidden';
+      await rt.wait(2600);
+      label.textContent = idle; hint.style.visibility = ''; turnBack(1); locked = false;
+    },
+  });
+}
+// Loading → done: sown, grown, ripe, harvested with three bales.
+async function sendPlay(btn) {
+  if (btn.dataset.state !== 'idle') return;
+  const label = q('.bt-t', btn); const gw = q('.gw', btn); const st = q('.st', btn); const idle = label.textContent;
+  btn.dataset.state = 'load'; label.textContent = 'Se trimite…';
+  rt.anim(gw, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: PASS, easing: 'linear' });
+  rt.anim(gw, [{ '--d2-rw': '1px' }, { '--d2-rw': '3px' }], { duration: 600, delay: PASS, easing: rt.ease.out, fill: 'backwards' });
+  rt.anim(gw, [{ backgroundColor: rt.hex('sprout') }, { backgroundColor: rt.hex('wheat') }], { duration: 500, delay: PASS + 600, easing: 'linear', fill: 'both' });
+  await rt.wait(PASS + 1100);
+  btn.dataset.state = 'done'; label.textContent = 'Trimis · te sunăm azi';
+  rt.anim(st, [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: PASS, easing: 'linear' });
+  qa('.bale', st).forEach((b, i) => rt.anim(b, [{ transform: 'translateX(-30px) rotate(-172deg)' }, { transform: 'translateX(0) rotate(0deg)' }], { duration: 220, delay: PASS + i * 70, easing: rt.ease.inOut, fill: 'backwards' }));
+  await rt.wait(3200);
+  gw.getAnimations().forEach((a) => a.cancel());
+  btn.dataset.state = 'idle'; label.textContent = idle;
+}
+rt.press(q('#d2-send'), { tap: () => sendPlay(q('#d2-send')) });
+qa('.tg').forEach((b) => rt.toggle(b, (on) => cropPass(b, on, 160), b.getAttribute('aria-pressed') === 'true'));
+{
+  const bale = q('.sw-bale');
+  const off = { transform: 'translateX(0) rotate(0deg)' }; const on = { transform: 'translateX(32px) rotate(183deg)' };
+  rt.toggle(q('#d2-sw'), (v) => rt.anim(bale, v ? [off, on] : [on, off], { duration: 235, easing: rt.ease.inOut }), false);
+}
+
+// ── cards, filter, numbers ───────────────────────────────────────────────
+cropRadio(qa('.flt .cp'), 0, 'tab');
+rt.onEnter(q('#d2-stat'), () => drill(q('.stat-n'), 0, 120));
+function stepper(wrap, min, max, start, onChange) {
+  const keys = qa('.key', wrap); const out = q('.stp-n', wrap); let v = start;
+  const go = (d) => {
+    const next = rt.clamp(v + d, min, max);
+    if (next === v) return;
+    drill(out, v, next);
+    onChange(next, v);
+    v = next;
+  };
+  rt.press(keys[0], { tap: () => go(-1) });
+  rt.press(keys[1], { tap: () => go(1) });
+}
+stepper(q('[data-step="pers"]'), 1, 12, 2, () => {});
+stepper(q('[data-step="price"]'), 1, 12, 1, (n, was) => {
+  drill(q('#d2-price'), was * 115, n * 115);
+  q('#d2-price-l').textContent = n === 1 ? '1 persoană' : `${n} persoane`;
+});
+q('#d2-mt-spring').textContent = String(release.duration);
+{
+  const van = q('.it-van'); const stops = qa('.it li');
+  rt.onEnter(q('.it'), () => {
+    const d = stops[2].offsetTop - stops[0].offsetTop;
+    rt.anim(van, [{ transform: `translateY(${-d}px)` }, { transform: 'translateY(0)' }], { duration: 1200, easing: 'linear' });
+  });
+}
+
+// ── booking form ─────────────────────────────────────────────────────────
+{
+  const form = q('#d2-form'); const contact = q('#d2-f-contact');
+  const contactOk = (s) => /\S+@\S+\.\S+/.test(s) || s.replace(/\D/g, '').length >= 6;
+  const setOk = (inp, ok) => {
+    const fd = inp.closest('.fd'); const was = fd.dataset.ok === 'true';
+    fd.dataset.ok = String(ok);
+    if (ok && !was) rt.anim(q('.fd-ok', fd), [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 600, easing: rt.ease.out });   // the seedling comes up
+  };
+  const setErr = (inp, bad) => { inp.closest('.fd').dataset.err = String(bad); inp.setAttribute('aria-invalid', String(bad)); };
+  qa('input', form).forEach((inp) => {
+    inp.addEventListener('input', () => {
+      const s = inp.value.trim();
+      if (inp === contact) { const ok = contactOk(s); setOk(inp, ok); if (ok) setErr(inp, false); } else setOk(inp, s.length >= 2);
+    });
+  });
+  contact.addEventListener('blur', () => { if (contact.value.trim() && !contactOk(contact.value)) setErr(contact, true); });
+  // the select: a stack of strip parcels, ploughed in band by band
+  const sl = q('#d2-f-tour'); const list = q('#d2-f-tour-list'); const opts = qa('.so', list); let open = false;
+  const setOpen = (v) => {
+    open = v; sl.setAttribute('aria-expanded', String(v)); list.dataset.open = String(v);
+    if (v) opts.forEach((o, i) => rt.anim(o, [{ clipPath: i % 2 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: BAND, delay: i * BAND, easing: 'linear', fill: 'backwards' }));
+  };
+  rt.press(sl, { tap: () => setOpen(!open) });
+  cropRadio(opts, 0, 'radio', (i) => { q('.sl-v', sl).textContent = opts[i].textContent; setTimeout(() => setOpen(false), rt.reduced ? 0 : 620); });
+  cropRadio(qa('.lang .cp', form), 0, 'radio');
+  const ck = q('#d2-f-air');
+  rt.toggle(ck, (on) => {
+    const cr = q('.cr', ck);
+    if (!on) { cropPass(ck, false, 160); return; }
+    // sown first (seed dots, one pass), then in crop with a check
+    rt.anim(q('.ck-seed', ck), [{ opacity: 1, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)', offset: 0.45 }, { opacity: 1, clipPath: 'inset(0 0 0 0)', offset: 0.9 }, { opacity: 0, clipPath: 'inset(0 0 0 0)' }], { duration: 360, easing: 'linear' });
+    rt.anim(cr, [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 160, delay: 200, easing: 'linear', fill: 'backwards', pseudoElement: '::after' });
+    rt.anim(cr, [{ backgroundColor: rt.hex('sprout') }, { backgroundColor: rt.hex('vine') }], { duration: 600, delay: 200, easing: rt.ease.out, fill: 'backwards', pseudoElement: '::after' });
+    rt.anim(q('.ck-ok', ck), [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: 360, easing: 'linear', fill: 'backwards' });
+  }, false);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const good = contactOk(contact.value.trim());
+    setErr(contact, !good);
+    if (!good) { contact.focus(); return; }
+    sendPlay(q('#d2-f-send'));
+  });
+}
+</script>
