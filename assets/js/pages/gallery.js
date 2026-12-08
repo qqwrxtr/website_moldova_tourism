@@ -13,7 +13,6 @@ import { initUI, openSheet } from '../site.js';
 import { GALLERY, GALLERY_THEMES, GALLERY_SEASONS, photoKey } from '../data/gallery.js';
 import { THEME_TAG, destinationById } from '../data/destinations.js';
 import { toursAt } from '../data/tours.js';
-import { MODELS } from '../3d/models.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
@@ -24,34 +23,28 @@ const TILE_LEANS = ['lean-r', 'lean-u', 'lean-l', 'lean-t'];
 const SEASON_TAG = { primavara: 'tag-sprout', vara: 'tag-sun', toamna: 'tag-wheat', iarna: 'tag-stubble' };
 const ROW_MS = 420;   // one machine pass across the whole quilt width
 
-// "1 desen", "2 desene", "20 de desene": the Romanian count.
-const word = (n) => (n === 1 ? 'desen' : n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de desene' : 'desene');
+// "1 imagine", "2 imagini", "20 de imagini": the Romanian count.
+const word = (n) => (n === 1 ? 'imagine' : n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? 'de imagini' : 'imagini');
 // "„A”", "„A” și „B”", "„A”, „B” și „C”"
 const quoteList = (names) => {
   const q = names.map((n) => `„${n}”`);
   return q.length < 2 ? q.join('') : `${q.slice(0, -1).join(', ')} și ${q[q.length - 1]}`;
 };
 
-// The drawing itself: a print sheet or a painted aerial tile, in a photo slot.
-function artHTML(item, cls, lean) {
-  const slot = `class="aerial ${cls} ${lean}" data-photo="${photoKey(item)}"`;
-  const cloud = '<span class="cloud" aria-hidden="true"></span>';
-  if (item.kind === 'print') {
-    return `<span ${slot}><span class="print" data-print="${item.print}"><span class="print-sheet ${item.tone || ''}"><svg class="print-art" aria-hidden="true"></svg></span></span>${cloud}</span>`;
-  }
-  const season = GALLERY_SEASONS[item.season].paint;
-  return `<span ${slot}><canvas data-tile="${item.tile}" data-seed="${item.seed}" data-season="${season}"></canvas>${cloud}</span>`;
+// The image itself: a photo slot, filled by site.js from data/photos.js.
+function artHTML(item, cls, lean, sizes, eager) {
+  const extra = `${sizes ? ` data-sizes="${sizes}"` : ''}${eager ? ' data-eager="1"' : ''}`;
+  return `<span class="aerial ${cls} ${lean}" data-photo="${photoKey(item)}"${extra}><span class="cloud" aria-hidden="true"></span></span>`;
 }
 
 function cellHTML(item, i) {
   const place = destinationById(item.place);
-  const isPrint = item.kind === 'print';
-  const lean = isPrint ? 'lean-t' : TILE_LEANS[i % TILE_LEANS.length];
-  const label = `${item.title}. ${place ? `${place.name}, ` : ''}${GALLERY_SEASONS[item.season].when}. ${isPrint ? 'Planșă' : 'Vedere de sus'}.`;
-  const mark = isPrint ? `<span class="gal-mark" aria-hidden="true">Planșă ${esc(MODELS[item.print].edition)}</span>` : '';
+  const lean = TILE_LEANS[i % TILE_LEANS.length];
+  const label = `${item.title}. ${place ? `${place.name}, ` : ''}${GALLERY_SEASONS[item.season].when}.`;
+  const sizes = item.span ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw';
   return `<li class="gal-cell pass-l"${item.span ? ` data-span="${item.span}"` : ''}>`
     + `<button class="gal-item aerial-hover" type="button" aria-haspopup="dialog" aria-controls="gal-lightbox" aria-label="${esc(label)}" data-i="${i}">`
-    + `${artHTML(item, 'gal-art', lean)}${mark}<span class="survey" aria-hidden="true">${esc(item.title)}</span></button></li>`;
+    + `${artHTML(item, 'gal-art', lean, sizes)}<span class="survey" aria-hidden="true">${esc(item.title)}</span></button></li>`;
 }
 
 function initGallery() {
@@ -149,10 +142,8 @@ function initLightbox(grid, cells, visible) {
     const season = GALLERY_SEASONS[item.season];
     L('title').textContent = item.title;
     L('tags').innerHTML = `<span class="tag ${THEME_TAG[item.theme] || 'tag-stubble'} lean-p">${GALLERY_THEMES[item.theme]}</span>`
-      + `<span class="tag ${SEASON_TAG[item.season]} lean-p">${season.label}</span>`
-      + `<span class="tag tag-forest lean-p">${item.kind === 'print' ? 'Planșă' : 'Vedere de sus'}</span>`;
-    const m = item.kind === 'print' ? MODELS[item.print] : null;
-    L('hand').textContent = m ? `${m.caption} · ${m.edition} · Lina, ${season.when}` : `Desenat de Lina, ${season.when}`;
+      + `<span class="tag ${SEASON_TAG[item.season]} lean-p">${season.label}</span>`;
+    L('hand').textContent = `${place ? place.name : item.title}, ${season.when}`;
     L('line').textContent = place ? place.line : '';
     const tours = toursAt(item.place);
     const toursEl = L('tours');
@@ -174,7 +165,7 @@ function initLightbox(grid, cells, visible) {
     L('pos').textContent = String(Math.max(0, list.indexOf(i)) + 1);
     L('total').textContent = String(list.length);
     const holder = document.createElement('div');
-    holder.innerHTML = artHTML(item, 'gal-lb-art', 'lean-t');
+    holder.innerHTML = artHTML(item, 'gal-lb-art', 'lean-t', '(min-width: 1024px) 70vw, 100vw', true);
     const node = holder.firstElementChild;
     if (art) {
       // give the old canvas's bitmap back before it leaves the page

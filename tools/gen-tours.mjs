@@ -45,7 +45,7 @@ function card(t, n) {
   return `<li class="tour-cell">
   <article class="tour-card hedge hedge-r hedge-4 aerial-hover" aria-labelledby="${id}">
     <div class="face lean-r"><span class="fallow-r"></span>
-      <span class="tour-pic aerial"><canvas data-tile="route" data-seed="${t.seed}"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. ${pad2(n)} · ${esc(stopsWord(t))}</span></span>
+      <span class="tour-pic aerial" data-photo="${t.photo}"><canvas data-tile="route" data-seed="${t.seed}"></canvas><span class="cloud" aria-hidden="true"></span><span class="survey">Nr. ${pad2(n)} · ${esc(stopsWord(t))}</span></span>
       <div class="tour-body">
         <span class="tags">${factTags(t)}</span>
         <h3 class="tour-name" id="${id}"><a href="../${t.slug}/">${esc(t.name)}</a></h3>

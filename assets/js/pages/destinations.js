@@ -7,10 +7,8 @@ import { openSheet, initUI } from '../site.js';
 import { DESTINATIONS, THEMES, THEME_TAG, destinationById, kmLabel } from '../data/destinations.js';
 import { toursAt, durationLabel } from '../data/tours.js';
 import { TOWNS } from '../data/moldova.js';
-import { MODELS } from '../3d/models.js';
 import { mountMap, landCanvas, pinSpots, toXZ, BOX, BORDER } from '../3d/map.js';
 
-const TONE = { manastiri: ' tone-wheat', cetati: ' tone-forest' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const countFor = (key) => (key === 'toate' ? DESTINATIONS.length : DESTINATIONS.filter((d) => d.theme === key).length);
 const unitFor = (n) => (n === 1 ? 'loc' : n >= 20 ? 'de locuri' : 'locuri');
@@ -243,10 +241,8 @@ function fillSheet(d) {
   const set = (k, html) => { const n = $(`[data-fisa="${k}"]`, sheet); if (n) n.innerHTML = html; return n; };
   set('eyebrow', `Fișa locului · ${esc(THEMES[d.theme])}`);
   $('[data-fisa="name"]', sheet).textContent = d.name;
-  const m = d.model && MODELS[d.model];
-  const media = set('media', m
-    ? `<figure class="print" data-print="${esc(d.model)}"><div class="print-sheet lean-t${TONE[d.theme] || ''}"><svg class="print-art" aria-hidden="true"></svg></div><figcaption class="print-cap"><span>${esc(m.caption)}</span><span>${esc(m.edition)}</span><span>Lina</span></figcaption></figure>`
-    : `<span class="aerial aerial-16x9" data-photo="${esc(d.id)}"><canvas data-tile="${esc(d.tile)}" data-seed="${d.seed}"></canvas><span class="cloud" aria-hidden="true"></span></span>`);
+  // every place has its photograph (data/photos.js); the slot loads it at once
+  const media = set('media', `<span class="aerial aerial-16x9" data-photo="${esc(d.id)}" data-eager="1" data-sizes="(min-width: 640px) 600px, 100vw"><span class="cloud" aria-hidden="true"></span></span>`);
   set('tags', `<span class="tag ${THEME_TAG[d.theme]} lean-p">${esc(THEMES[d.theme])}</span><span class="tag tag-stubble lean-p">${esc(kmLabel(d))}</span>`);
   set('season', esc(d.season));
   set('facts', d.facts.map((f) => `<li class="lean-r">${esc(f)}</li>`).join(''));

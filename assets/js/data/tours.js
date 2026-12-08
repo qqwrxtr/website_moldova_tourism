@@ -12,7 +12,7 @@ export const TOURS = [
     name: 'Drumul vinului: Cricova și Mileștii Mici',
     short: 'Două orașe de vin sub pământ într-o singură zi: galeriile Cricovei, străbătute cu trenulețul electric, și Colecția de Aur de la Mileștii Mici.',
     days: 1, hours: 8, nights: 0, price: 115, group: 12, departs: 'sâmbăta',
-    themes: ['vin'], seed: 84, featured: true,
+    themes: ['vin'], seed: 84, photo: 'gal-cricova-galerie', featured: true,
     stops: ['cricova', 'milestii-mici'],
     itinerary: [
       ['08:30', 'Te luăm de la hotel'],
@@ -32,7 +32,7 @@ export const TOURS = [
     name: 'Orheiul Vechi și Butuceni',
     short: 'Mănăstirea săpată în stâncă deasupra Răutului, satul Butuceni cu porțile lui vechi și un prânz într-o gospodărie.',
     days: 1, hours: 9, nights: 0, price: 85, group: 12, departs: 'duminica',
-    themes: ['manastiri', 'sate'], seed: 31, featured: true,
+    themes: ['manastiri', 'sate'], seed: 31, photo: 'orheiul-vechi', featured: true,
     stops: ['orheiul-vechi', 'butuceni'],
     itinerary: [
       ['09:00', 'Plecăm din Chișinău'],
@@ -52,7 +52,7 @@ export const TOURS = [
     name: 'Nordul cetăților: Soroca',
     short: 'Cetatea rotundă de piatră de pe Nistru, Lumânarea Recunoștinței deasupra orașului și o oprire la Saharna pe drum.',
     days: 1, hours: 12, nights: 0, price: 95, group: 12, departs: 'sâmbăta, o dată la două săptămâni',
-    themes: ['cetati', 'manastiri'], seed: 57, featured: true,
+    themes: ['cetati', 'manastiri'], seed: 57, photo: 'gal-soroca-cetatea', featured: true,
     stops: ['saharna', 'cetatea-soroca', 'lumanarea-recunostintei'],
     itinerary: [
       ['07:30', 'Plecăm din Chișinău spre nord'],
@@ -72,7 +72,7 @@ export const TOURS = [
     name: 'Moldova în 4 zile',
     short: 'Vinul de sub pământ, mănăstirile din stâncă, cetatea de pe Nistru și castelul din vii, cu trei nopți la pensiuni de familie.',
     days: 4, hours: 0, nights: 3, price: 590, group: 10, departs: 'joia',
-    themes: ['vin', 'manastiri', 'cetati', 'sate'], seed: 7, featured: false,
+    themes: ['vin', 'manastiri', 'cetati', 'sate'], seed: 7, photo: 'gal-orhei-raut-primavara', featured: false,
     stops: ['cricova', 'curchi', 'orheiul-vechi', 'butuceni', 'chateau-vartely', 'saharna', 'tipova', 'cetatea-soroca', 'castel-mimi', 'purcari'],
     dayPlan: [
       { title: 'Ziua 1 · Chișinău și Cricova', items: [['09:00', 'Te luăm de la hotel sau de la aeroport'], ['10:00', 'Cricova: galeriile cu trenulețul electric'], ['13:00', 'Prânz și degustare'], ['16:00', 'Centrul Chișinăului, pe jos'], ['19:00', 'Cină și noapte în Chișinău']] },
@@ -91,7 +91,7 @@ export const TOURS = [
     name: 'Mănăstirile Codrilor: Căpriana și Hâncu',
     short: 'Două mănăstiri vechi în pădurile din inima Moldovei, cu o plimbare prin Codri și prânz într-un sat de pădure.',
     days: 1, hours: 8, nights: 0, price: 80, group: 12, departs: 'sâmbăta',
-    themes: ['manastiri', 'natura'], seed: 61, featured: false,
+    themes: ['manastiri', 'natura'], seed: 61, photo: 'gal-capriana-toamna', featured: false,
     stops: ['capriana', 'hancu'],
     itinerary: [
       ['09:00', 'Plecăm din Chișinău spre Codri'],
@@ -111,7 +111,7 @@ export const TOURS = [
     name: 'Saharna și Țipova: mănăstiri pe Nistru',
     short: 'Defileul Saharnei cu cascadele lui și mănăstirea săpată în stânca Nistrului de la Țipova, într-o zi de mers pe jos.',
     days: 1, hours: 10, nights: 0, price: 90, group: 12, departs: 'duminica, din aprilie până în octombrie',
-    themes: ['manastiri', 'natura'], seed: 28, featured: false,
+    themes: ['manastiri', 'natura'], seed: 28, photo: 'gal-saharna-primavara', featured: false,
     stops: ['saharna', 'tipova'],
     itinerary: [
       ['08:00', 'Plecăm din Chișinău spre Nistru'],
@@ -131,7 +131,7 @@ export const TOURS = [
     name: 'Sudul vinului: Castel Mimi și Purcari',
     short: 'Castelul din viile de la Bulboaca și crama de la Purcari, fondată în 1827, cu două degustări și prânz între vii.',
     days: 1, hours: 10, nights: 0, price: 125, group: 12, departs: 'vinerea',
-    themes: ['vin'], seed: 73, featured: false,
+    themes: ['vin'], seed: 73, photo: 'gal-castel-mimi-toamna', featured: false,
     stops: ['castel-mimi', 'purcari'],
     itinerary: [
       ['09:00', 'Te luăm de la hotel'],
@@ -151,7 +151,7 @@ export const TOURS = [
     name: 'Chișinăul pe jos',
     short: 'Patru ore prin centrul orașului: Catedrala, Arcul de Triumf, parcul, piața și cafeneaua unde ne oprim mereu.',
     days: 1, hours: 4, nights: 0, price: 35, group: 12, departs: 'în fiecare zi, la 10:00',
-    themes: ['oras'], seed: 3, featured: false,
+    themes: ['oras'], seed: 3, photo: 'gal-chisinau-vara', featured: false,
     stops: ['chisinau'],
     itinerary: [
       ['10:00', 'Ne vedem la Arcul de Triumf'],
@@ -171,7 +171,7 @@ export const TOURS = [
     name: 'Prutul de Jos: pelicanii de la Beleu',
     short: 'O zi spre sud, la lacul rămas din limanul Dunării, unde se adună pelicanii, cu prânz găgăuz la Comrat la întoarcere.',
     days: 1, hours: 13, nights: 0, price: 110, group: 10, departs: 'sâmbăta, în aprilie, mai, septembrie și octombrie',
-    themes: ['natura', 'sate'], seed: 19, featured: false,
+    themes: ['natura', 'sate'], seed: 19, photo: 'gal-beleu-primavara', featured: false,
     stops: ['prutul-de-jos', 'comrat'],
     itinerary: [
       ['07:00', 'Plecăm din Chișinău spre sud'],
@@ -191,7 +191,7 @@ export const TOURS = [
     name: 'Codrii și cel mai înalt deal',
     short: 'Pădurile Rezervației Codrii, cu muzeul naturii, și urcușul pe Dealul Bălănești, cel mai înalt punct al țării.',
     days: 1, hours: 9, nights: 0, price: 75, group: 12, departs: 'duminica, din aprilie până în octombrie',
-    themes: ['natura'], seed: 37, featured: false,
+    themes: ['natura'], seed: 37, photo: 'gal-codrii-primavara', featured: false,
     stops: ['rezervatia-codrii', 'dealul-balanesti'],
     itinerary: [
       ['08:30', 'Plecăm din Chișinău spre Codri'],
@@ -211,7 +211,7 @@ export const TOURS = [
     name: 'Nordul îndepărtat: Duruitoarea, Țaul și Rudi',
     short: 'Două zile în nord: defileul din recifele unei mări vechi, parcul de la Țaul și punctul Struve de la Rudi, în Patrimoniul Mondial UNESCO.',
     days: 2, hours: 0, nights: 1, price: 260, group: 10, departs: 'sâmbăta, din mai până în octombrie',
-    themes: ['natura', 'manastiri'], seed: 41, featured: false,
+    themes: ['natura', 'manastiri'], seed: 41, photo: 'gal-rudi-toamna', featured: false,
     stops: ['defileul-duruitoarea', 'parcul-taul', 'rudi', 'cetatea-soroca'],
     dayPlan: [
       { title: 'Ziua 1 · Duruitoarea și Țaul', items: [['07:30', 'Plecăm din Chișinău spre nord'], ['11:00', 'Defileul Duruitoarea și peștera'], ['13:30', 'Prânz pe drum'], ['15:30', 'Parcul Țaul, cu conacul și lacul'], ['19:30', 'Cină și noapte la Soroca']] },
@@ -228,7 +228,7 @@ export const TOURS = [
     name: 'Spre sud: Manuc Bei și Comrat',
     short: 'Palatul lui Manuc Bei de la Hâncești și o zi la Comrat, în Găgăuzia, cu limba, bucătăria și catedrala ei.',
     days: 1, hours: 10, nights: 0, price: 85, group: 12, departs: 'vinerea, din aprilie până în octombrie',
-    themes: ['sate'], seed: 95, featured: false,
+    themes: ['sate'], seed: 95, photo: 'gal-comrat-toamna', featured: false,
     stops: ['manuc-bei', 'comrat'],
     itinerary: [
       ['08:30', 'Plecăm din Chișinău'],
