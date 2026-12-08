@@ -3,7 +3,7 @@
 
 import {
   reduced, ROOT, anim, wait, press, hold, toggle, radio, onEnter, clock, el, $, $$, icon,
-  hex, ease, PASS, BAND, passIn, passOut, cropPass, cropRadio, drill, wobble,
+  hex, ease, PASS, BAND, passIn, passOut, cropPass, cropRadio, drill,
 } from './core.js';
 import { initTiles } from './paint.js';
 import { PHOTOS } from './data/photos.js';
@@ -293,6 +293,4 @@ initUI(document);
 initLive();
 initCookie();
 $$('[data-year]').forEach((n) => { n.textContent = String(new Date().getFullYear()); });
-// a little life in the lockup: the sun gives way when pressed
-$$('.lockup').forEach((l) => l.addEventListener('pointerdown', () => { const s = l.querySelector('.lockup-sun'); if (s) wobble(s, { fn: 'rotate', amp: 14, hz: 2.4, zeta: 0.2, ms: 700 }); }));
 void icon; void onEnter; void radio;

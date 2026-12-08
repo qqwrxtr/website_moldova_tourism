@@ -5,3 +5,4 @@ node_modules/
 .env.*
 .vercel/
 design/directions/out/
+design/site/assets-raw/
