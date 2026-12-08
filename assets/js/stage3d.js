@@ -7,7 +7,7 @@
 // frame(0, 0) must already draw a complete picture: under reduced motion it is
 // the only frame. Returns { redraw(), ready: Promise<ctx> }.
 
-import { reduced, clamp, hex, rgba, mix } from './core.js?v=cede9893';
+import { reduced, clamp, hex, rgba, mix } from './core.js?v=552e91da';
 
 // three.js 0.187, hosted with the site; loaded once, on demand, by relative path
 // (no import map, so no inline script and a strict Content-Security-Policy).

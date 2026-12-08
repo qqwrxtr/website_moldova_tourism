@@ -2,12 +2,12 @@
 // the road log, the 24 cards grouped by theme and the place sheet.
 // The cards are written in the page; this module only filters, picks and opens.
 
-import { $, $$, ROOT, anim, wait, press, cropPass, drill, passIn, passOut, PASS, BAND, hex, rgba, mix, clamp } from '../core.js?v=cede9893';
-import { openSheet, initUI } from '../site.js?v=cede9893';
-import { DESTINATIONS, THEMES, THEME_TAG, destinationById, kmLabel } from '../data/destinations.js?v=cede9893';
-import { toursAt, durationLabel } from '../data/tours.js?v=cede9893';
-import { TOWNS } from '../data/moldova.js?v=cede9893';
-import { mountMap, landCanvas, pinSpots, toXZ, BOX, BORDER } from '../3d/map.js?v=cede9893';
+import { $, $$, ROOT, anim, wait, press, cropPass, drill, passIn, passOut, PASS, BAND, hex, rgba, mix, clamp } from '../core.js?v=552e91da';
+import { openSheet, initUI } from '../site.js?v=552e91da';
+import { DESTINATIONS, THEMES, THEME_TAG, destinationById, kmLabel } from '../data/destinations.js?v=552e91da';
+import { toursAt, durationLabel } from '../data/tours.js?v=552e91da';
+import { TOWNS } from '../data/moldova.js?v=552e91da';
+import { mountMap, landCanvas, pinSpots, toXZ, BOX, BORDER } from '../3d/map.js?v=552e91da';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const countFor = (key) => (key === 'toate' ? DESTINATIONS.length : DESTINATIONS.filter((d) => d.theme === key).length);

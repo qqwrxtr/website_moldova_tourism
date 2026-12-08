@@ -4,7 +4,7 @@
      Never wider than its column: „Moldova,” is about 6.3 em, so the size also
      stops at 15 % of the column's width (cqi), whatever the window. */
   .hero-copy { container-type: inline-size; }
-  .hero-title { font-size: min(clamp(48px, 6.6vw, 104px), 15cqi); line-height: .9; }
+  .hero-title { font-size: min(clamp(48px, 6.6vw, 104px), calc(100cqi / 6.8)); line-height: 1.03; }
   @media (max-width: 420px) { .hero-title { font-variation-settings: "wdth" 106; } }
 
   /* the hero photograph: Orheiul Vechi, one picture a season; the new season
@@ -26,14 +26,14 @@
   .model-hint .ic { font-size: 18px; color: var(--c-wheat); }
 
   /* four seasons: one parcel each, in its crop colour, rows in a band at the foot */
-  .season { position: relative; isolation: isolate; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; min-width: 0; padding: 34px 22px 40px; color: var(--c-forest); }
+  .season { position: relative; isolation: isolate; container-type: inline-size; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; min-width: 0; padding: 34px 22px 40px; color: var(--c-forest); }
   .season > :not(.fallow-t, .band) { position: relative; }
   .season-spring { background: var(--c-sprout); }
   .season-summer { background: var(--c-sun); }
   .season-autumn { background: var(--c-wheat); }
   .season-winter { background: var(--c-forest); }
   .season-months { margin: 0; font: 700 13px/1.4 var(--f-text); letter-spacing: .12em; text-transform: uppercase; }
-  .season-name { margin: 0; font: 900 clamp(28px, 2.6vw, 38px)/1 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.01em; }
+  .season-name { margin: 0; font: 900 clamp(28px, 2.6vw, 38px)/1 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.01em; font-size: min(clamp(28px, 2.6vw, 38px), calc(100cqi / 8.3)); }
   .season-text { margin: 0 0 6px; font: 400 15px/1.55 var(--f-text); }
   .season .track { justify-self: start; align-self: end; }
   .season .band { height: 14px; }
@@ -45,5 +45,5 @@
   .on-dark .seats-field { height: 64px; }
 
   /* closing band */
-  .closing-title { font-size: clamp(36px, 5.4vw, 80px); line-height: .95; }
+  .closing-title { font-size: min(clamp(36px, 5.4vw, 80px), calc(100cqi / 6.9)); line-height: 1.03; }
 }

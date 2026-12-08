@@ -50,14 +50,16 @@
   .list-count b { font: 900 30px/1 var(--f-display); font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; color: var(--c-forest); }
   .theme-group { display: grid; gap: 22px; margin-top: clamp(48px, 7vw, 96px); }
   .theme-group[hidden] { display: none; }
-  .group-head { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 4px 18px; padding-bottom: 18px; }
+  .group-head { position: relative; container-type: inline-size; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 4px 18px; padding-bottom: 18px; }
   .group-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-furrow) 60%, transparent) 0 1px, transparent 1px 4px); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
   .theme-group[data-theme="vin"] .group-head::after { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-chalk) 62%, var(--c-vine)) 0 1.5px, var(--c-vine) 1.5px 4px); }
   .theme-group[data-theme="natura"] .group-head::after { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c-vine) 55%, transparent) 0 2px, transparent 2px 7px); }
   .theme-group[data-theme="cetati"] .group-head::after { background: repeating-linear-gradient(0deg, var(--c-furrow) 0 3px, color-mix(in srgb, var(--c-furrow) 58%, var(--c-forest)) 3px 6px); }
   .theme-group[data-theme="oras"] .group-head::after { background: radial-gradient(circle, var(--c-furrow) 1.2px, transparent 1.7px) 2px 1px / 9px 6px; }
   .group-num { grid-row: 1 / 3; font: 900 clamp(64px, 9vw, 120px)/.8 var(--f-display); font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-  .group-name { margin: 0; font: 900 clamp(26px, 3vw, 40px)/.98 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.01em; }
+  .group-name { margin: 0; font: 900 clamp(26px, 3vw, 40px)/.98 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.01em; font-size: min(clamp(26px, 3vw, 40px), calc(100cqi / 9.1)); }
+  /* phones: the number above the name, so „Cetăți și monumente” keeps the full width */
+  @media (max-width: 639px) { .group-head { grid-template-columns: minmax(0, 1fr); } .group-num { grid-row: auto; } }
   .group-km { margin: 0; font: 800 15px/1.2 var(--f-display); font-variation-settings: "wdth" 150; color: var(--c-furrow); }
   .group-line { grid-column: 1 / -1; margin: 10px 0 0; max-width: 46ch; font: 400 16px/1.5 var(--f-text); color: color-mix(in srgb, var(--c-forest) 84%, transparent); }
   .group-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; min-width: 0; }
@@ -86,7 +88,7 @@
   .fisa-media .aerial { --rk: 14px; }
   .fisa-media .print { gap: 10px; }
   .fisa-body { display: grid; justify-items: start; gap: 18px; padding: 26px clamp(20px, 5vw, 40px) 56px; }
-  .fisa-name { margin: 0; font: 900 clamp(36px, 7vw, 58px)/.94 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.015em; }
+  .fisa-name { margin: 0; font: 900 clamp(36px, 7vw, 58px)/1.03 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.015em; }
   .fisa-season { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px; width: 100%; padding: 16px 28px 18px 18px; background: var(--c-field); font: 500 16px/1.45 var(--f-text); --rk: 10px; }
   .fisa-season-ic { margin-top: 2px; font-size: 26px; color: var(--c-furrow); }
   .fisa-label { font: 700 13px/1.3 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--c-furrow); }

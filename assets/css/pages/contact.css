@@ -33,7 +33,7 @@
   .form[data-sent="true"] > :not(.form-sent) { display: none; }
   .form-sent { gap: 30px; outline: 0; }
   .sent-face { display: grid; gap: 22px; padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px) clamp(30px, 4vw, 44px); background: var(--c-vine); color: var(--c-chalk); }
-  .sent-title { margin: 0; font: 900 clamp(38px, 5.4vw, 72px)/.92 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.015em; }
+  .sent-title { margin: 0; font: 900 clamp(38px, 5.4vw, 72px)/1.03 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.015em; }
   .sent-sum { display: grid; margin: 0; }
   .sent-sum > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 20px; padding: 12px 0; border-top: 2px dashed color-mix(in srgb, var(--c-chalk) 45%, transparent); }
   @media (min-width: 560px) { .sent-sum > div { grid-template-columns: 12ch minmax(0, 1fr); } }

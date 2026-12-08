@@ -2,12 +2,12 @@
 // facts, the season parcels and the van on the Drumul vinului day.
 // site.js is imported first so every [data-plots] row is already wired (row.plots).
 
-import { reduced, $, $$, anim, onEnter, drill, wait, chisinau, passReveal, PASS, ROOT } from '../core.js?v=cede9893';
-import '../site.js?v=cede9893';
-import { SEASON_KEYS } from '../paint.js?v=cede9893';
-import { mountDioramas } from '../3d/dioramas.js?v=cede9893';
-import { MODELS } from '../3d/models.js?v=cede9893';
-import { destinationById, kmLabel } from '../data/destinations.js?v=cede9893';
+import { reduced, $, $$, anim, onEnter, drill, wait, chisinau, passReveal, PASS, ROOT } from '../core.js?v=552e91da';
+import '../site.js?v=552e91da';
+import { SEASON_KEYS } from '../paint.js?v=552e91da';
+import { mountDioramas } from '../3d/dioramas.js?v=552e91da';
+import { MODELS } from '../3d/models.js?v=552e91da';
+import { destinationById, kmLabel } from '../data/destinations.js?v=552e91da';
 
 const VAN_MS_PER_STOP = 600;   // the van drives at a constant speed: one stop every 600 ms
 const LAND_FADE_MS = 600;      // the hero's season change, as long as og-land-in in acasa.css

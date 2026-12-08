@@ -15,6 +15,9 @@ const SPRITE = `${R}assets/icons/sprite.svg`;
 
 // ── helpers ──────────────────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// The title's longest word in em of Anybody 900 at wdth 130: about .9em a letter at
+// most (Moldova .88, Duruitoarea, .81). .tour-h1 sizes itself so that word fits.
+const fitEm = (s) => Math.max(...String(s).split(/\s+/).map((w) => Math.ceil(w.length * 9) / 10), 5);
 const use = (id, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="${SPRITE}#${id}"/></svg>`;
 const pad2 = (n) => String(n).padStart(2, '0');
 const WEEKDAYS = ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'];
@@ -118,7 +121,7 @@ function head(t) {
     <div class="mt-10 grid items-end gap-12 lg:grid-cols-12 lg:gap-14">
       <div class="min-w-0 lg:col-span-7">
         <span class="tags"><span class="tag tag-stubble lean-p">${esc(durationLabel(t))}</span>${t.themes.map(themeTag).join('')}</span>
-        <h1 class="display tour-h1" id="tur-titlu">${esc(t.name)}</h1>
+        <h1 class="display tour-h1" id="tur-titlu" style="--fit: ${fitEm(t.name)}">${esc(t.name)}</h1>
         <p class="lede mt-6">${esc(t.short)}</p>
         <div class="facts mt-9">
           ${facts}

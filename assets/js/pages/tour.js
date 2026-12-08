@@ -3,11 +3,11 @@
 // their seats on a field of swaths; the two toggles are kept in this browser.
 // The page's <main data-tour="slug"> says which tour this is.
 
-import { $, $$, ROOT, anim, tween, onEnter, reduced, hex, rgba, mix, clamp, passReveal, BAND } from '../core.js?v=cede9893';
-import { tourBySlug } from '../data/tours.js?v=cede9893';
-import { destinationById } from '../data/destinations.js?v=cede9893';
-import { RIVERS, project } from '../data/moldova.js?v=cede9893';
-import { OUTLINE } from '../data/moldova-outline.js?v=cede9893';
+import { $, $$, ROOT, anim, tween, onEnter, reduced, hex, rgba, mix, clamp, passReveal, BAND } from '../core.js?v=552e91da';
+import { tourBySlug } from '../data/tours.js?v=552e91da';
+import { destinationById } from '../data/destinations.js?v=552e91da';
+import { RIVERS, project } from '../data/moldova.js?v=552e91da';
+import { OUTLINE } from '../data/moldova-outline.js?v=552e91da';
 
 const main = $('main[data-tour]');
 const tour = main ? tourBySlug(main.dataset.tour) : null;

@@ -31,6 +31,7 @@
   --rel-ms: 380ms;
   --gutter: clamp(16px, 4vw, 56px);
   --max: 1320px;
+  --head-h: 75px;      /* the sticky header: 72px of plots and its 3px dashed edge */
 }
 
 @property --cl { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
@@ -59,7 +60,7 @@
   .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 
   /* type */
-  .display { font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 130; letter-spacing: -.015em; line-height: .94; }
+  .display { font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 130; letter-spacing: -.015em; line-height: 1.03; }   /* 1.03, not tighter: commas, ș ț and g p (.17–.24em below) would touch the next line’s ascenders (.785em) */
   .display-wide { font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; }
   .display-mid { font-family: var(--f-display); font-weight: 800; font-variation-settings: "wdth" 115; letter-spacing: -.005em; }
   .eyebrow { font: 700 13px/1.4 var(--f-text); letter-spacing: .12em; text-transform: uppercase; color: var(--c-furrow); }
@@ -147,7 +148,8 @@
   .track-label { position: relative; display: inline-block; }
   .track-label::after, .track-run { background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 0 0 / 100% 2px no-repeat, repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px) 5px 4px / 100% 2px no-repeat; }
   .track-label::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 6px; }
-  .track-run { position: absolute; left: 100%; bottom: -10px; width: 24px; height: 6px; clip-path: inset(-6px 100% -6px 0); transition: clip-path 90ms linear; }
+  /* the run continues the label's dashed rule into the link's right padding (44px), so it never reaches past the link */
+  .track-run { position: absolute; left: calc(100% - 44px); bottom: 4px; width: 24px; height: 6px; clip-path: inset(-6px 100% -6px 0); transition: clip-path 90ms linear; }
   .track-run::after { content: ""; position: absolute; left: 100%; top: -4px; width: 10px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
   .track:hover .track-run, .track:focus-visible .track-run { clip-path: inset(-6px -12px -6px 0); }
   .track:active .track-label { transform: translateY(2px); }
@@ -222,14 +224,22 @@
 
   /* ── page head: a title band for the inner pages ─────────────────────── */
   .page-head { padding-block: clamp(40px, 7vw, 96px) clamp(28px, 4vw, 48px); }
-  .page-title { margin: 14px 0 0; font: 900 clamp(44px, 8vw, 120px)/.9 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.02em; }
+  .page-title { margin: 14px 0 0; font: 900 clamp(44px, 8vw, 120px)/1.03 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.02em; font-size: min(clamp(44px, 8vw, 120px), calc(100cqi / 7.95)); }
+  .page-title-long { font-size: min(clamp(44px, 8vw, 120px), calc(100cqi / 12.9)); }
   .crumbs { display: flex; flex-wrap: wrap; gap: 6px 10px; font: 600 14px/1.4 var(--f-text); color: var(--c-furrow); }
   .crumbs a { text-decoration: none; }
   .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   /* section rhythm */
   .section { padding-block: clamp(56px, 8vw, 120px); }
-  .section-title { margin: 0; font: 900 clamp(32px, 4.6vw, 64px)/.95 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.015em; }
+  .section-title { margin: 0; font: 900 clamp(32px, 4.6vw, 64px)/1.03 var(--f-display); font-variation-settings: "wdth" 130; letter-spacing: -.015em; font-size: min(clamp(32px, 4.6vw, 64px), calc(100cqi / 9)); }
+  .section-title-long { font-size: min(clamp(32px, 4.6vw, 64px), calc(100cqi / 12.1)); }
+  /* Display headings fit their column. Each heading's parent is a size container
+     (cqi), and each heading's size stops where its longest word fills that width:
+     the divisor is that word's width in em, measured in Anybody at the heading's
+     axis and spacing (Destinații 7.2, patrimoniul 8.8, Confidențialitate 12.6). */
+  :is(div, header, section, article, li):has(> :is(.page-title, .section-title, .closing-title, .tour-h1, .vin-close-title, .descent-h1, .nf-title, .legal-h)) { container-type: inline-size; }
+  .nf-title { font-size: min(clamp(52px, 10vw, 148px), calc(100cqi / 6.75)); }
   .on-dark { background: var(--c-forest); color: var(--c-chalk); }
   .on-dark .eyebrow { color: var(--c-wheat); }
   .on-dark .lede { color: color-mix(in srgb, var(--c-chalk) 82%, transparent); }
@@ -317,8 +327,8 @@
   .tree-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--c-vine); box-shadow: 3px 3px 0 var(--c-forest); flex: none; }
 
   .stat-card { display: grid; gap: 3px; container-type: inline-size; }
-  .stat-top { display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 34px 30px 18px 24px; background: var(--c-sun); --rk: 12px; }
-  .stat-num { font: 900 clamp(52px, 24cqw, 84px)/.9 var(--f-display); font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; }
+  .stat-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 0; padding: 34px 30px 18px 24px; background: var(--c-sun); --rk: 12px; }
+  .stat-num { font: 900 clamp(40px, calc((100cqw - 60px) / 4.3), 84px)/.9 var(--f-display); font-variation-settings: "wdth" 150; font-variant-numeric: tabular-nums; }
   .stat-unit { font: 800 28px/1 var(--f-display); font-variation-settings: "wdth" 130; }
   .stat-label { margin: 0; padding: 12px 28px 13px 24px; background: var(--c-stubble); font: 600 15px/1.3 var(--f-text); }
 

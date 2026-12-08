@@ -5,7 +5,7 @@
 import {
   reduced, anim, wait, onEnter, rand, hex, rgba, icon, press, chisinau, drill,
   BAND, PASS, passIn, passOut, $, $$,
-} from '../core.js?v=cede9893';
+} from '../core.js?v=552e91da';
 
 const LINEAR = 'linear';
 

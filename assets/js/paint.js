@@ -2,7 +2,7 @@
 // aerial tile. Strip fields after the land reform: long narrow parcels in two
 // or three directions, rows along each one's long side, chalk margins between.
 
-import { hex, mix, rgba, rand } from './core.js?v=cede9893';
+import { hex, mix, rgba, rand } from './core.js?v=552e91da';
 
 const TAU = Math.PI * 2;
 export const CROPS = {
